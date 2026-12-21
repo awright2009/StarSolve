@@ -64,3 +64,8 @@ Without OPENCV_ROOT CMake uses an installed OpenCV 4 package. CMake looks for Ei
 ## Optional deep index rebuild
 
 The included deep.bin is ready to use. For a rebuild, download the two AT-HYG 3.2 parts linked in NOTICE.md to a scratch directory as sky1.gz and sky2.gz. Copy prepare_catalog.py, build_patterns.py and pack_deep.py there. With Python 3.12, NumPy, pandas and SciPy installed, run these scripts in that order and put deep.bin beside the executable. Allow several GB of working memory. The normal CMake build uses the packaged indexes. Run tests/auto.py with NumPy and opencv-python to test the executable against simulated catalog fields and two negative controls.
+
+
+## Download
+
+ai.awright2009.com has the processed bin files and windows executables
