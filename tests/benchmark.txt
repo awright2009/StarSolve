@@ -1,0 +1,62 @@
+Seed 12345 indexed 175728 patterns
+Known solved 5/5 outside tolerance 0 mean/max arcsec 3.7134038e-11/5.8383757e-11 mean/max focal % 0/0 precision 1 recall 1 mean RMS px 4.2766338e-13
+Blind clean solved 11/11 outside tolerance 0 mean/max arcsec 4.3517499e-11/9.6205344e-11 mean/max focal % 2.3213754e-14/8.8817842e-14 precision 1 recall 1 mean RMS px 3.9122131e-13
+Partial support solved 1/1 outside tolerance 0 mean/max arcsec 51.383155/51.383155 mean/max focal % 0.029434281/0.029434281 precision 1 recall 1 mean RMS px 2.1441977
+Miss seed 12398
+Miss seed 12494
+Miss seed 12914
+Miss seed 12938
+Miss seed 13154
+Miss seed 13837
+Miss seed 14108
+Miss seed 14320
+Miss seed 14645
+Miss seed 14883
+Miss seed 14905
+Miss seed 14927
+Miss seed 15044
+Miss seed 15148
+Miss seed 15238
+Miss seed 15549
+Miss seed 15570
+Miss seed 15667
+Miss seed 15682
+Miss seed 15897
+Miss seed 16096
+Miss seed 16111
+Miss seed 16161
+Miss seed 16708
+Miss seed 16796
+Miss seed 16801
+Miss seed 17032
+Miss seed 17368
+Miss seed 17395
+Miss seed 17447
+Miss seed 17506
+Miss seed 17705
+Miss seed 18076
+Miss seed 18406
+Miss seed 18727
+Miss seed 18784
+Miss seed 18792
+Miss seed 19446
+Miss seed 19475
+Miss seed 19562
+Miss seed 19688
+Miss seed 19767
+Miss seed 19801
+Miss seed 19828
+Miss seed 19930
+Miss seed 19943
+Miss seed 20258
+Miss seed 20510
+Miss seed 20749
+Miss seed 20916
+Miss seed 21079
+Miss seed 21202
+Miss seed 21878
+Miss seed 21956
+Miss seed 22012
+Blind noisy solved 9945/10000 outside tolerance 0 mean/max arcsec 26.430417/307.49216 mean/max focal % 0.011031883/0.14701682 precision 0.99603221 recall 0.99079489 mean RMS px 1.7378261
+Negative false accepts 0/74 ambiguous detected 1 total seconds 56.978901
+Rendered seed 12345 solved 100/100 outside tolerance 0 mean arcsec 23.8598 mean focal % 0.00893872 mean RMS px 1.74831 precision 0.992911 recall 0.965963 negative false accepts 0/5 seconds 27.7316

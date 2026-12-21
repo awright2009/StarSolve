@@ -1,1 +1,66 @@
-# StarSolve
+# StarSolve 0.3 • Windows x64
+
+Offline blind plate solving for rectilinear sky photos. Extract the entire ZIP and keep StarSolve.exe, opencv_world4100.dll hipparcos.bin and deep.bin together. The included index is ready to use. Windows needs the Microsoft Visual C++ 2015–2022 x64 runtime. No Python, online service or catalog download is required to solve photos.
+
+## Automatic wide and narrow search
+
+Drag one JPEG, TIFF or PNG onto StarSolve.exe. The same program handles telescope and ordinary sky photographs. Keep both .bin files beside the executable. The program tries the low-memory wide search first and loads the larger AT-HYG index only if the first search finds no verified solution. No target, pointing, focal length, Python or network access is required. An ambiguous solution is rejected. The second pass needs roughly 400 MB of additional RAM. The console and JSON search field indicate the final search used.
+
+For automatic mode omit --catalog. An explicit --catalog selects only a custom wide catalog. --threshold and --fit-lens apply to the wide pass. The telescope pass uses its own local peak detector and centered pinhole model. In narrow results the numeric ID is an AT-HYG ID and the name contains a proper name or TYC/AT designation. Do not mix these IDs with the HIP constellation edge file. The supplied real examples are wide field. Personal telescope images are excluded.
+
+## First solve
+
+Open PowerShell in the extracted folder and run
+
+    .\StarSolve.exe examples\sky40.tiff --output check.png --json check.json
+    .\StarSolve.exe "C:\photos\sky.jpg" --magnitudes --labels 30
+
+The first command should report 26 matches near RA 230.668°, Dec +11.036°. By default a separate PNG named like sky_solved.png appears beside the input. Choose a writable destination. Existing output files can be replaced. Input and output paths must be distinct. Pixel coordinates refer to the stored raster, without EXIF autorotation. JPEG, PNG and 8/16-bit TIFF are the primary formats. The annotated image is an 8-bit preview, contrast stretched for 16-bit input.
+
+* --catalog PATH selects another binary index. Otherwise StarSolve checks the working directory then the executable folder.
+* --labels N limits text labels. --named-only hides unnamed labels. --magnitudes includes apparent magnitudes. Circles still mark all verified centroids. --edges pairs.csv draws lines only between matched endpoints of supplied catalog ID pairs, two integers per line without a header. No constellation geometry is inferred. N and E arrows give sky directions at center.
+* --threshold 5 controls detection in robust noise standard deviations. Try 4 for faint skies or increase it for excessive clutter. Automatic solving starts with 8 to 100 degrees horizontal and falls back to a narrow search of approximately 0.5 to 11 degrees. It needs at least 12 well-distributed stars. This range is a search bound, not a coverage guarantee.
+* --try-mirror checks both horizontal parities. --fit-lens attempts mild radial and principal-point refinement after acquisition with at least 30 associations. These switches cost time. Severe distortion, large crops, unusually dense star fields, streaks and fisheye lenses can defeat acquisition.
+* The text and optional JSON give degrees, pixels, pixel RMS, matched IDs, camera-to-sky rotation, Hamilton quaternion in w,x,y,z order and verification statistics. Null means unavailable or singular. Seconds exclude annotation and final file output. Exit codes are 0 verified or test passed, 1 unsolved or test failed, 2 invalid argument, 3 I/O or processing failure. Unsolved PNGs have no proposed star labels.
+
+## Local sky and inferred site
+
+    .\StarSolve.exe examples\sky60.tiff --utc 2026-12-18T03:30:00Z --lat 32.87 --lon -97.25 --json local.json
+    .\StarSolve.exe photo.jpg --utc 2026-12-18T03:30:00Z --up-camera 0,-1,0
+
+These are illustrative inputs. Supply the real exposure instant and east-positive site longitude. Use Z or an explicit offset such as -06:00. A calibrated vertical in physical camera axes allows an approximate site estimate with time. The example up vector is valid only for an exactly level, upright camera. If both site and vertical are given the site drives horizontal coordinates, and JSON also contains the vertical estimate. No time or location is inferred from EXIF. J2000 directions are approximately precessed to mean of date before using GMST. UTC approximates UT1. Proper motion, aberration, nutation, refraction and precise Earth orientation are omitted. No mount control is included.
+
+## Simulation and checks
+
+    .\StarSolve.exe --synthetic --seed 12345 --fov 60 --noise 0.5 --dropout 0.2 --false-stars 10
+    .\StarSolve.exe --synthetic --noise 0 --distortion 0.012 --dx 8 --dy -6 --fit-lens --raw lens.png
+    .\StarSolve.exe --test 10000 --seed 12345
+    .\StarSolve.exe --test-images 100 --seed 12345
+
+Synthetic mode saves a 16-bit original (synthetic.png unless --raw is supplied), reopens it, detects stars and annotates a copy. It uses an artificial 10,000-star catalog. Its images are not real sky fields. FOV is horizontal in degrees, 15 to 100. Noise is per-axis centroid sigma in pixels. --read-noise is sensor noise sigma in counts, --hot-pixels sets isolated saturated pixels. The two tests exercise direct centroids and rendered PNGs respectively. See tests/benchmark.txt and AGENTS.md for measured outcomes.
+
+## Import or rebuild a catalog
+
+    .\StarSolve.exe --import hygdata_v41.csv --catalog custom.bin --max-mag 7.5
+
+Use [HYG v4.1](https://github.com/astronexus/HYG-Database/tree/main/hyg/CURRENT) or a UTF-8 CSV without BOM with the exact header below. Include at least 12 stars and enough sky coverage for actual solving.
+
+    id,ra_deg,dec_deg,mag,name
+    32349,101.287155,-16.716116,-1.46,Sirius
+
+IDs are positive unique 32-bit integers. Use epoch and equinox J2000, decimal degrees, apparent visual magnitude and optional names on a single line. The application assumes HIP IDs for unnamed labels. HYG uses RA hours, converted during import. The bundled index filters for HIP entries through magnitude 7.5 and retains the first record for each HIP ID. Use trusted indexes only. See NOTICE.md for provenance, licenses and source hashes.
+
+## Build from source
+
+Tested with Visual Studio 2022 x64, CMake 3.29, Eigen 3.4.0 and OpenCV 4.10.0. The solver uses C++14, and the executable uses C++17 for filesystem support. Extract the [OpenCV Windows package](https://github.com/opencv/opencv/releases/tag/4.10.0) and point OPENCV_ROOT to its build directory.
+
+    cmake -S . -B build -G "Visual Studio 17 2022" -A x64 -DOPENCV_ROOT=C:/opencv/build
+    cmake --build build --config Release
+    ctest --test-dir build -C Release --output-on-failure
+
+Without OPENCV_ROOT CMake uses an installed OpenCV 4 package. CMake looks for Eigen, then downloads a hash-pinned archive. For offline configuration add -DEIGEN_DIR=C:/path/to/eigen-3.4.0 containing Eigen/Core. Python 3.9+ is optional for integration tests. Run tests/integration.py with an optional executable path. Use Release for benchmarks. See AGENTS.md for architecture and limitations.
+
+
+## Optional deep index rebuild
+
+The included deep.bin is ready to use. For a rebuild, download the two AT-HYG 3.2 parts linked in NOTICE.md to a scratch directory as sky1.gz and sky2.gz. Copy prepare_catalog.py, build_patterns.py and pack_deep.py there. With Python 3.12, NumPy, pandas and SciPy installed, run these scripts in that order and put deep.bin beside the executable. Allow several GB of working memory. The normal CMake build uses the packaged indexes. Run tests/auto.py with NumPy and opencv-python to test the executable against simulated catalog fields and two negative controls.
