@@ -1,4 +1,4 @@
-# StarSolve 0.3 • Windows x64
+# StarSolve 0.4 • Windows x64
 
 Offline blind plate solving for rectilinear sky photos. Extract the entire ZIP and keep StarSolve.exe, opencv_world4100.dll hipparcos.bin and deep.bin together. The included index is ready to use. Windows needs the Microsoft Visual C++ 2015–2022 x64 runtime. No Python, online service or catalog download is required to solve photos.
 
@@ -7,6 +7,20 @@ Offline blind plate solving for rectilinear sky photos. Extract the entire ZIP a
 Drag one JPEG, TIFF or PNG onto StarSolve.exe. The same program handles telescope and ordinary sky photographs. Keep both .bin files beside the executable. The program tries the low-memory wide search first and loads the larger AT-HYG index only if the first search finds no verified solution. No target, pointing, focal length, Python or network access is required. An ambiguous solution is rejected. The second pass needs roughly 400 MB of additional RAM. The console and JSON search field indicate the final search used.
 
 For automatic mode omit --catalog. An explicit --catalog selects only a custom wide catalog. --threshold and --fit-lens apply to the wide pass. The telescope pass uses its own local peak detector and centered pinhole model. In narrow results the numeric ID is an AT-HYG ID and the name contains a proper name or TYC/AT designation. Do not mix these IDs with the HIP constellation edge file. The supplied real examples are wide field. Personal telescope images are excluded.
+
+## GoPro HERO13 photos
+
+Run this from the extracted directory using an original 5568 × 4872, 8-bit HERO13 Black 8:7 photo.
+
+~~~powershell
+.\StarSolve.exe GPAD1993.JPG --preprocess --labels 20 --output labeled.png --json solution.json
+~~~
+
+This optional profile uses an empirical lens calibration for one shooting mode. It checks the stored dimensions, not EXIF or camera model. Other crops, lenses, orientations or digital stabilization settings may give incorrect results. Leave the flag off for ordinary and telescope photos.
+
+The detector works on a bilinearly rectified 1200 × 1200 central view in memory. Only this region participates in wide-field matching. The annotated PNG retains the original full frame, colors and lens distortion. Stars, labels, connecting lines and orientation markers are placed on that frame. The input file stays unchanged.
+
+In JSON, width, height, x, y, focal length, FOV, camera center and pixel residuals describe the rectified solve. The extra source_width, source_height and each match's source_x and source_y describe the original raster in zero-based pixels. No raw-image pinhole FOV is implied. Run `python preprocess_test.py StarSolve.exe GPAD1993.JPG` with NumPy and OpenCV Python to check a known solvable frame.
 
 ## First solve
 

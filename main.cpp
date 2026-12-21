@@ -15,7 +15,7 @@ namespace sky {int runRendered(int,unsigned);}
 
 struct Args{
     std::string input,out,index,json,csv,edges,utc,raw,deep;
-    bool custom=false;
+    bool custom=false,preprocess=false;
     bool mirror=false,lens=false,synthetic=false,mag=false,unnamed=true,hasLat=false,hasLon=false,vertical=false;
     int rendered=0,tests=0,labels=45,hot=50;
     unsigned seed=12345;
@@ -40,6 +40,7 @@ static Args parse(int argc,char** argv){
         std::string k=argv[i];
         if(k=="--help"){
             std::cout<<R"(StarSolve photo.jpg [--catalog hipparcos.bin] [--output result.png] [--json result.json]
+  --preprocess  GoPro HERO13 5568x4872, solve center and label original photo
   --labels N --magnitudes --named-only --edges hip_pairs.csv --threshold 5 --try-mirror --fit-lens
   --utc YYYY-MM-DDTHH:MM:SSZ [--lat degrees --lon east_degrees] [--up-camera x,y,z]
 StarSolve --import stars.csv --catalog hipparcos.bin [--max-mag 7.5]
@@ -52,6 +53,7 @@ StarSolve --test-images N [--seed N]
             std::exit(0);
         }
         if(k=="--try-mirror"){a.mirror=true;continue;}
+        if(k=="--preprocess"){a.preprocess=true;continue;}
         if(k=="--fit-lens"){a.lens=true;continue;}
         if(k=="--synthetic"){a.synthetic=true;continue;}
         if(k=="--magnitudes"){a.mag=true;continue;}
@@ -96,7 +98,7 @@ StarSolve --test-images N [--seed N]
         else if(k=="--dy")a.sim.dy=number(v);
         else throw std::invalid_argument("Unknown option "+k);
     }
-    if(a.synthetic+!a.input.empty()+!a.csv.empty()+(a.tests>0)+(a.rendered>0)!=1||a.hasLat!=a.hasLon||
+    if((a.preprocess&&a.input.empty())||a.synthetic+!a.input.empty()+!a.csv.empty()+(a.tests>0)+(a.rendered>0)!=1||a.hasLat!=a.hasLon||
        fabs(a.lat)>pi/2||fabs(a.lon)>pi||a.sigma<=0||a.readNoise<0||a.sim.fov<15*degree||
        a.sim.fov>100*degree||a.sim.noise<0||a.sim.dropout<0||a.sim.dropout>1||
        (!a.synthetic&&!a.raw.empty()))throw std::invalid_argument("Invalid options, see --help");
@@ -158,7 +160,7 @@ static void report(const Args& a,const Catalog& cat,size_t patterns,bool deep,co
     std::string frame=a.synthetic?"synthetic J2000 axes":"J2000";
     std::string status=s.solved?"SUCCESS":(s.ambiguous?"AMBIGUOUS":"UNSOLVED");
     int w=image.gray.cols,h=image.gray.rows;
-    std::cout<<std::setprecision(11)<<"StarSolve 0.3  "<<a.input<<"  "<<w<<" x "<<h<<"\n"
+    std::cout<<std::setprecision(11)<<"StarSolve 0.4  "<<a.input<<"  "<<w<<" x "<<h<<"\n"
              <<(deep?"AT-HYG narrow ":"wide ")<<frame<<" UTC "<<(a.utc.empty()?"unavailable":a.utc)<<"\nDetected "<<obs.size()
              <<" matched "<<s.matches.size()<<" patterns "<<patterns<<" quads "<<s.quads
              <<" candidates "<<s.candidates<<" solve pipeline seconds "<<elapsed<<"\n"<<status<<"\n";
@@ -166,6 +168,11 @@ static void report(const Args& a,const Catalog& cat,size_t patterns,bool deep,co
      <<",\"search\":"<<quote(deep?"narrow":"wide")<<",\"frame\":"<<quote(frame)<<",\"time\":"<<(a.utc.empty()?"null":quote(a.utc))
      <<",\"width\":"<<w<<",\"height\":"<<h<<",\"detected\":"<<obs.size()
      <<",\"quads\":"<<s.quads<<",\"candidates\":"<<s.candidates<<",\"seconds\":"<<elapsed;
+    if(a.preprocess){
+        j<<",\"preprocess\":\"hero13_8x7\",\"source_width\":"<<image.color.cols
+         <<",\"source_height\":"<<image.color.rows<<",\"projection\":\"rectified center\"";
+        std::cout<<"GoPro HERO13: rectified center coordinates; PNG uses original pixels\n";
+    }
     if(s.solved){
         auto c=s.camera;Q q=c.orientation;M r=q.toRotationMatrix();
         auto pos=pointing(q);
@@ -218,13 +225,19 @@ static void report(const Args& a,const Catalog& cat,size_t patterns,bool deep,co
          <<",\"site_source\":"<<(a.hasLat?"\"provided\"":s.locationValid?"\"vertical\"":"null");
         if(s.localValid)panel.push_back(cv::format("Az %.3f   El %+.3f   HR %+.2f deg",az/degree,el/degree,hr/degree));
     }
+    if(a.preprocess)panel.insert(panel.begin(),"HERO13 / rectified center 1200 x 1200");
     j<<",\"matches\":[";
     bool first=true;
     for(auto m:s.matches){
         auto& star=cat[m.catalogIndex];auto& o=obs[m.observedIndex];
         std::cout<<(star.name.empty()?"HIP":star.name)<<" "<<star.id<<" "<<star.magnitude<<" "<<o.x<<" "<<o.y<<" "<<m.residual<<"\n";
         j<<(first?"":",")<<"{\"id\":"<<star.id<<",\"name\":"<<quote(star.name)<<",\"mag\":"<<star.magnitude
-         <<",\"x\":"<<o.x<<",\"y\":"<<o.y<<",\"residual_px\":"<<m.residual<<"}";
+         <<",\"x\":"<<o.x<<",\"y\":"<<o.y<<",\"residual_px\":"<<m.residual;
+        if(a.preprocess){
+            auto p=image.sourcePoint(o.x,o.y);
+            j<<",\"source_x\":"<<p.x<<",\"source_y\":"<<p.y;
+        }
+        j<<"}";
         first=false;
     }
     j<<"]}\n";
@@ -260,7 +273,7 @@ int main(int argc,char** argv)try{
         if(!in)throw std::runtime_error("Cannot open "+a.index+" (see --import)");
         solver=std::make_unique<Solver>(in);
     }
-    Photo photo(a.input);
+    Photo photo(a.input,a.preprocess);
     auto obs=photo.detect(a.sigma);
     Options opt;
     if(!a.synthetic){opt.minFov=8*degree;opt.maxBright=14;opt.gate=3;}
@@ -281,7 +294,7 @@ int main(int argc,char** argv)try{
         s.candidates=candidates;s.quads=quads;
     }
     DeepResult narrow;
-    if(!s.solved&&!s.ambiguous&&!a.synthetic&&!a.custom){
+    if(!s.solved&&!s.ambiguous&&!a.synthetic&&!a.custom&&!a.preprocess){
         if(!fs::exists(a.deep))std::cerr<<"Missing deep.bin, only wide search available\n";
         else{
             auto peaks=detectPeaks(photo.gray);

@@ -51,11 +51,40 @@ static double percentile(std::vector<float>& a,double p){
     std::nth_element(a.begin(),i,a.end());
     return *i;
 }
-Photo::Photo(const std::string& path){
+// Empirical HERO13 Black 8:7 photo profile. Use the same mapping for
+// inverse image sampling and for projecting measured stars onto the JPEG.
+cv::Point2f Photo::sourcePoint(double u,double v)const{
+    if(!goPro)return {float(u),float(v)};
+    float x=(float(u)-599.5f)*(2200.f/1200.f);
+    float y=(float(v)-599.5f)*(2200.f/1200.f);
+    float dx=x/2276.f,dy=y/2276.f;
+    float a=1.f+.242f*(dx*dx+dy*dy);
+    x=x*a+1.8f;
+    y=y*a+2.25f;
+    float r=std::hypot(x,y)/2900.f;
+    float scale=r>0?std::atan(r)/r:1.f;
+    return {2783.5f+x*scale,2435.5f+y*scale};
+}
+
+Photo::Photo(const std::string& path,bool preprocess):goPro(preprocess){
     cv::Mat raw=cv::imread(path,cv::IMREAD_UNCHANGED);
     if(raw.empty())throw std::runtime_error("Unreadable image");
     if(raw.channels()==4)cv::cvtColor(raw,raw,cv::COLOR_BGRA2BGR);
     if(raw.channels()==1)cv::cvtColor(raw,raw,cv::COLOR_GRAY2BGR);
+    if(goPro){
+        if(raw.size()!=cv::Size(5568,4872)||raw.type()!=CV_8UC3)
+            throw std::invalid_argument("--preprocess requires a 5568 x 4872 8-bit GoPro HERO13 photo");
+        color=raw;
+        cv::Mat map(1200,1200,CV_32FC2),view;
+        for(int y=0;y<map.rows;y++){
+            auto row=map.ptr<cv::Point2f>(y);
+            for(int x=0;x<map.cols;x++)row[x]=sourcePoint(x,y);
+        }
+        cv::remap(color,view,map,cv::noArray(),cv::INTER_LINEAR);
+        cv::cvtColor(view,gray,cv::COLOR_BGR2GRAY);
+        gray.convertTo(gray,CV_32F);
+        return;
+    }
     cv::cvtColor(raw,gray,cv::COLOR_BGR2GRAY);
     gray.convertTo(gray,CV_32F);
     if(raw.depth()==CV_8U)color=raw;
@@ -117,7 +146,7 @@ void Photo::annotate(const std::string& path,const Solution& s,const Catalog& ca
         });
         for(auto m:sorted){
             auto& o=obs[m.observedIndex];
-            points[cat[m.catalogIndex].id]={cvRound(o.x),cvRound(o.y)};
+            points[cat[m.catalogIndex].id]=goPro?cv::Point(sourcePoint(o.x,o.y)):cv::Point(cvRound(o.x),cvRound(o.y));
         }
         if(!lines.empty()){
             std::ifstream in(lines);
@@ -146,7 +175,7 @@ void Photo::annotate(const std::string& path,const Solution& s,const Catalog& ca
                 used.push_back(bounds);text(name,{x,p.y},white);limit--;break;
             }
         }
-        cv::Point center(W/2,H/2);
+        cv::Point center=goPro?cv::Point(sourcePoint(s.camera.cx,s.camera.cy)):cv::Point(W/2,H/2);
         cv::drawMarker(img,center,blue,cv::MARKER_CROSS,18);
         auto pos=pointing(s.camera.orientation);
         if(pos.raRollValid)for(int k=0;k<2;k++){
