@@ -1,0 +1,32 @@
+<map id="sky::anonymous_namespace{deep::cpp}::search" name="sky::anonymous_namespace{deep::cpp}::search">
+<area shape="rect" id="Node000001" title="Search the quad bins for a field supported by independent observations." alt="" coords="5,171,197,213"/>
+<area shape="poly" id="edge7_Node000001_Node000001" title=" " alt="" coords="56,170,54,161,61,152,77,146,101,144,127,146,143,154,138,156,125,152,101,149,78,151,64,156,59,162,61,170"/>
+<area shape="rect" id="Node000002" href="$namespacesky.html#a42c5e6238d67d4c8859bbc1629c1f9af" title="Fit a proper rotation to four corresponding direction pairs." alt="" coords="294,29,387,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="119,169,172,117,206,89,243,66,281,53,277,56,246,70,209,94,175,121,123,172"/>
+<area shape="rect" id="Node000003" href="$namespacesky_1_1anonymous__namespace_02deep_8cpp_03.html#a6f325ff06e8a8f1a0d504e4979156437" title="Order quad vertices by the sum of incident edge lengths." alt="" coords="245,104,436,147"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="179,168,249,150,245,153,181,173"/>
+<area shape="rect" id="Node000004" href="$structsky_1_1anonymous__namespace_02deep_8cpp_03_1_1_index.html#a8b27305ca0cf78a62be42443bd02ab25" title="Select up to 2600 bright stars around a candidate optical axis." alt="" coords="245,171,436,213"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="196,190,231,191,226,193,198,194"/>
+<area shape="rect" id="Node000005" href="$structsky_1_1_camera.html#ac5c8a5b675a2fd79d4c4f3574716d2ec" title="Undo parity and radial distortion to recover a camera ray." alt="" coords="279,237,402,264"/>
+<area shape="poly" id="edge6_Node000001_Node000005" title=" " alt="" coords="191,211,270,232,265,234,191,217"/>
+<area shape="rect" id="Node000006" href="$namespacesky.html#abb2eba2dd495bb713cb0940992b0b409" title="Refine a narrow&#45;field candidate with progressively tighter match radii." alt="" coords="284,312,397,339"/>
+<area shape="poly" id="edge8_Node000001_Node000006" title=" " alt="" coords="139,211,246,274,301,304,296,305,243,278,138,217"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="306,29,301,21,305,11,318,5,340,3,364,5,378,14,373,15,362,10,340,8,320,10,309,15,306,20,312,29"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="303,103,301,94,307,85,321,79,340,77,362,80,376,88,371,89,360,85,340,83,322,85,311,89,306,95,308,104"/>
+<area shape="poly" id="edge19_Node000006_Node000006" title=" " alt="" coords="307,311,301,303,305,294,318,287,340,285,364,288,378,297,372,297,362,293,340,291,320,293,309,297,306,303,312,312"/>
+<area shape="rect" id="Node000007" href="$namespacesky.html#afba9fdf56134bc6fcee100113f8ebe8b" title="Assign detections to projected stars in order of increasing residual." alt="" coords="484,237,590,264"/>
+<area shape="poly" id="edge9_Node000006_Node000007" title=" " alt="" coords="377,309,483,271,488,269,379,314"/>
+<area shape="rect" id="Node000010" href="$namespacesky.html#a66e196337fd6a995787590c8c2039c7c" title="Reduce reprojection error by fitting orientation and optionally focal length." alt="" coords="496,312,578,339"/>
+<area shape="poly" id="edge15_Node000006_Node000010" title=" " alt="" coords="397,323,483,325,478,326,398,328"/>
+<area shape="rect" id="Node000011" href="$namespacesky.html#ac2bfd33acaf935733ad75f71ad390867" title="Test the number and spatial spread of matches outside the seed quad." alt="" coords="490,387,584,413"/>
+<area shape="poly" id="edge17_Node000006_Node000011" title=" " alt="" coords="378,337,488,381,483,381,377,342"/>
+<area shape="poly" id="edge10_Node000007_Node000007" title=" " alt="" coords="512,236,508,229,511,219,521,213,537,211,555,213,565,222,560,222,553,218,537,216,523,218,515,222,513,228,517,238"/>
+<area shape="rect" id="Node000008" href="$namespacesky.html#a06a67c951411ed27d8c6c7180a15de9e" title="Measure all distinct pairs in a four&#45;ray pattern." alt="" coords="638,237,724,264"/>
+<area shape="poly" id="edge11_Node000007_Node000008" title=" " alt="" coords="590,248,625,250,620,251,591,253"/>
+<area shape="poly" id="edge14_Node000008_Node000008" title=" " alt="" coords="658,236,654,229,657,219,666,213,681,211,697,213,707,223,702,222,695,218,681,216,668,218,661,222,659,228,663,238"/>
+<area shape="rect" id="Node000009" href="$namespacesky.html#ace67cf312ef33e36aac1d185d4880b09" title="Measure the smaller angle between two directions." alt="" coords="772,237,853,264"/>
+<area shape="poly" id="edge12_Node000008_Node000009" title=" " alt="" coords="724,248,759,250,753,251,724,253"/>
+<area shape="poly" id="edge13_Node000009_Node000009" title=" " alt="" coords="789,236,785,229,788,219,797,213,812,211,829,213,838,223,833,222,826,218,812,216,799,218,792,222,790,228,794,238"/>
+<area shape="poly" id="edge16_Node000010_Node000010" title=" " alt="" coords="512,310,508,303,511,294,521,288,537,285,555,288,565,297,560,296,553,293,537,291,523,293,515,297,513,303,517,313"/>
+<area shape="poly" id="edge18_Node000011_Node000011" title=" " alt="" coords="512,385,508,378,511,368,521,362,537,360,555,363,565,372,560,371,553,368,537,365,523,367,515,372,513,378,517,388"/>
+</map>

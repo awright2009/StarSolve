@@ -1,0 +1,7 @@
+<map id="count" name="count">
+<area shape="rect" id="Node000001" title="Validate a nonnegative integer option." alt="" coords="107,29,160,56"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="148,13,144,10,133,8,124,10,118,14,117,20,120,30,115,28,112,20,114,11,121,5,133,3,146,5,154,14"/>
+<area shape="rect" id="Node000002" href="$main_8cpp.html#abba95d26042297750eac547171b38fed" title="Validate command&#45;line options and resolve input and output paths." alt="" coords="5,29,59,56"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="88,43,59,45,59,40,93,42"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="47,14,42,10,32,8,22,10,17,14,16,20,19,29,13,29,10,20,12,11,20,5,32,3,45,5,52,13"/>
+</map>

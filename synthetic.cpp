@@ -1,6 +1,22 @@
+/**
+ * @file synthetic.cpp
+ * @brief Repeatable synthetic catalogs and simulated star observations.
+ *
+ * An independent projection model produces detections and truth IDs for checking
+ * pointing, matching and robustness to clutter.
+ */
+
 #include "sky.h"
 #include <random>
 namespace sky {
+/**
+ * @brief Sample random stellar directions and magnitudes across the sphere.
+ *
+ * @param[in] seed (`unsigned`) Random number seed.
+ * @param[in] n (`int`) Number of stars to generate.
+ *
+ * @return (`Catalog`) Synthetic stars sorted brightest first.
+ */
 Catalog generateCatalog(unsigned seed,int n){
     Catalog c;
     std::mt19937 rng(seed);
@@ -12,6 +28,16 @@ Catalog generateCatalog(unsigned seed,int n){
     std::sort(c.begin(),c.end(),[](const CatalogStar&a,const CatalogStar&b){return a.magnitude<b.magnitude;});
     return c;
 }
+/**
+ * @brief Project stars with simulated noise, dropout, distortion and false detections.
+ *
+ * @param[in] c (`const Catalog&`) Source stars.
+ * @param[in] seed (`unsigned`) Random number seed.
+ * @param[in] s (`Simulation`) Field of view, projection offsets and noise settings.
+ * @param[in] attitude (`const Q*`) Optional camera orientation, or null for a random rotation.
+ *
+ * @return (`Frame`) Camera truth and brightness-ranked observations with corresponding truth IDs.
+ */
 Frame simulate(const Catalog& c,unsigned seed,Simulation s,const Q* attitude){
     std::mt19937 rng(seed);
     auto u=[&](){return (rng()+.5)/4294967296.;};

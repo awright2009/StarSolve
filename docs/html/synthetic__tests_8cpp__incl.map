@@ -1,0 +1,33 @@
+<map id="tests/synthetic_tests.cpp" name="tests/synthetic_tests.cpp">
+<area shape="rect" id="Node000001" title="Regression checks for blind solving, known focal lengths and navigation." alt="" coords="568,5,736,32"/>
+<area shape="rect" id="Node000002" href="$astronomy_8h.html" title="Sidereal time, celestial pointing and local sky coordinates." alt="" coords="407,80,500,107"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="615,33,503,77,501,72,620,32"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="523,80,594,107"/>
+<area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="638,31,588,73,586,68,634,34"/>
+<area shape="rect" id="Node000014" title=" " alt="" coords="619,80,685,107"/>
+<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="654,30,654,66,650,63,651,35"/>
+<area shape="rect" id="Node000015" title=" " alt="" coords="710,80,770,107"/>
+<area shape="poly" id="edge14_Node000001_Node000015" title=" " alt="" coords="668,30,716,70,711,70,667,35"/>
+<area shape="rect" id="Node000016" title=" " alt="" coords="794,80,833,107"/>
+<area shape="poly" id="edge15_Node000001_Node000016" title=" " alt="" coords="681,30,782,77,777,77,680,35"/>
+<area shape="rect" id="Node000003" href="$sky_8h.html" title="Public types and interfaces for plate solving and synthetic observations." alt="" coords="383,155,436,181"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="448,106,427,143,423,139,444,109"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="460,155,538,181"/>
+<area shape="poly" id="edge11_Node000002_Node000012" title=" " alt="" coords="462,105,485,142,480,141,460,110"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="5,229,102,256"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="383,177,118,231,117,226,382,172"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="125,229,240,256"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="386,178,237,227,236,222,380,178"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="264,229,318,256"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="391,181,325,223,323,219,386,183"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="342,229,400,256"/>
+<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="405,180,386,218,383,214,400,183"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="423,229,473,256"/>
+<area shape="poly" id="edge7_Node000003_Node000008" title=" " alt="" coords="418,180,437,217,432,215,415,184"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="498,229,558,256"/>
+<area shape="poly" id="edge8_Node000003_Node000009" title=" " alt="" coords="431,179,497,221,492,221,429,184"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="582,229,640,256"/>
+<area shape="poly" id="edge9_Node000003_Node000010" title=" " alt="" coords="437,176,570,226,565,226,436,182"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="663,229,737,256"/>
+<area shape="poly" id="edge10_Node000003_Node000011" title=" " alt="" coords="436,175,449,179,547,203,650,228,645,228,546,208,447,184,436,181"/>
+</map>

@@ -1,0 +1,10 @@
+<map id="sky::generateCatalog" name="sky::generateCatalog">
+<area shape="rect" id="Node000001" title="Sample random stellar directions and magnitudes across the sphere." alt="" coords="178,67,323,93"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="280,51,271,48,250,45,231,47,221,52,219,57,224,67,219,65,213,58,217,48,230,42,250,40,272,43,285,52"/>
+<area shape="rect" id="Node000002" href="$namespacesky.html#ab9f693bb3d613f01d39f0131640d585c" title="Measure pose and identification accuracy on rendered frames." alt="" coords="5,29,130,56"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="164,64,130,58,130,53,169,62"/>
+<area shape="rect" id="Node000003" href="$namespacesky.html#aca1a75334fa69b4926322c8ad8afb7d2" title="Run synthetic solve and navigation checks against known answers." alt="" coords="17,104,118,131"/>
+<area shape="poly" id="edge4_Node000001_Node000003" title=" " alt="" coords="165,97,119,110,117,105,170,96"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="97,15,88,10,67,8,49,10,38,15,36,20,41,28,36,29,31,21,34,11,47,5,68,3,89,5,102,13"/>
+<area shape="poly" id="edge5_Node000003_Node000003" title=" " alt="" coords="97,89,88,85,67,83,49,85,38,89,36,95,41,103,36,104,31,95,34,86,47,79,68,77,89,80,102,89"/>
+</map>

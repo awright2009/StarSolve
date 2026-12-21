@@ -1,3 +1,11 @@
+/**
+ * @file solver.cpp
+ * @brief Four-star pattern matching, camera fitting and solution verification.
+ *
+ * Build a search tree of angular separations, propose rotations from matching
+ * quads and test each pose against independent detections.
+ */
+
 #include "sky.h"
 #include <numeric>
 #include <set>
@@ -7,17 +15,40 @@ namespace sky {
 using Four=std::array<int,4>;
 using Rays=std::array<V,4>;
 using Six=std::array<double,6>;
+/**
+ * @brief Measure all distinct pairs in a four-ray pattern.
+ *
+ * @param[in] r (`const Rays&`) Four unit directions.
+ *
+ * @return (`Six`) Six angular separations in radians in pair traversal order.
+ */
 static Six edges(const Rays& r){
     Six e;
     int k=0;
     for(int i=0;i<4;i++)for(int j=0;j<i;j++)e[k++]=angle(r[i],r[j]);
     return e;
 }
+/**
+ * @brief Visit increasing index quadruples until the visitor accepts one.
+ *
+ * @tparam F Quad visitor type.
+ * @param[in] n (`int`) Size of the zero-based index set.
+ * @param[in] visit (`F`) Callback taking a Four and returning true to stop.
+ *
+ * @par Return value
+ * None (void).
+ */
 template<class F> void enumerate(int n,F visit){
     for(int d=3;d<n;d++)for(int c=2;c<d;c++)
     for(int b=1;b<c;b++)for(int a=0;a<b;a++)
         if(visit(Four{a,b,c,d}))return;
 }
+/**
+ * @brief Validate and sort stars by magnitude and build a multiscale pattern index.
+ *
+ * @param[in] c (`Catalog`) Catalog with unique IDs, finite magnitudes and unit directions.
+ * @param[in] narrow (`bool`) Include the additional five-degree cap radius.
+ */
 Solver::Solver(Catalog c,bool narrow):stars(std::move(c)){
     std::set<uint32_t> unique;
     for(auto& s:stars)
@@ -56,6 +87,16 @@ Solver::Solver(Catalog c,bool narrow):stars(std::move(c)){
     }
     build(0,patterns.size(),0);
 }
+/**
+ * @brief Partition patterns recursively by the median along successive edge dimensions.
+ *
+ * @param[in] lo (`size_t`) First pattern index in the range.
+ * @param[in] hi (`size_t`) One past the last pattern index.
+ * @param[in] depth (`int`) Tree level used to choose the split coordinate.
+ *
+ * @par Return value
+ * None (void).
+ */
 void Solver::build(size_t lo,size_t hi,int depth){
     if(lo>=hi)return;
     size_t m=(lo+hi)/2;
@@ -68,6 +109,14 @@ void Solver::build(size_t lo,size_t hi,int depth){
 }
 
 // Proper rotation only. H maps camera directions into catalog space.
+/**
+ * @brief Fit a proper rotation to four corresponding direction pairs.
+ *
+ * @param[in] rays (`const Rays&`) Four camera rays.
+ * @param[in] targets (`const Rays&`) Catalog directions in matching order.
+ *
+ * @return (`Q`) Normalized camera-to-celestial quaternion.
+ */
 Q attitude(const Rays& rays,const Rays& targets){
     M h=M::Zero();
     for(int i=0;i<4;i++)h+=targets[i]*rays[i].transpose();
@@ -76,6 +125,16 @@ Q attitude(const Rays& rays,const Rays& targets){
     if((u*vt).determinant()<0)u.col(2)*=-1;
     return Q(u*vt).normalized();
 }
+/**
+ * @brief Assign detections to projected stars in order of increasing residual.
+ *
+ * @param[in,out] s (`Solution&`) Candidate pose whose matches and RMS residual are replaced.
+ * @param[in] cat (`const Catalog&`) Reference stars.
+ * @param[in] obs (`const Observations&`) Detected image points.
+ * @param[in] gate (`double`) Maximum match distance in pixels.
+ *
+ * @return (`int`) Number of catalog stars projected inside the frame.
+ */
 static int associate(Solution& s,const Catalog& cat,const Observations& obs,double gate){
     auto& cam=s.camera;
     M rt=cam.orientation.toRotationMatrix().transpose();
@@ -104,6 +163,18 @@ static int associate(Solution& s,const Catalog& cat,const Observations& obs,doub
     s.rms=sqrt(err/std::max<size_t>(1,s.matches.size()));
     return visible;
 }
+/**
+ * @brief Test the number and spatial spread of matches outside the seed quad.
+ *
+ * @param[in,out] s (`Solution&`) Candidate receiving the independent count and chance estimate when evaluated.
+ * @param[in] obs (`const Observations&`) Measured image points.
+ * @param[in] seed (`const Four&`) Observation indices used to propose the pose.
+ * @param[in] target (`const Four&`) Catalog indices of the seed stars.
+ * @param[in] visible (`int`) Number of projected stars in the frame.
+ * @param[in] gate (`double`) Matching radius in pixels.
+ *
+ * @return (`bool`) True if independent matches pass the spread and chance thresholds.
+ */
 static bool support(Solution& s,const Observations& obs,const Four& seed,const Four& target,int visible,double gate){
     auto& cam=s.camera;
     int mask=0,k=0;
@@ -125,6 +196,17 @@ static bool support(Solution& s,const Observations& obs,const Four& seed,const F
     s.logChance=k*(1+log(lambda/k))-lambda;
     return k>lambda&&s.logChance< -20;
 }
+/**
+ * @brief Reduce reprojection error by fitting orientation and optionally focal length.
+ *
+ * @param[in,out] s (`Solution&`) Matched solution whose camera is updated.
+ * @param[in] cat (`const Catalog&`) Reference stars for the matches.
+ * @param[in] obs (`const Observations&`) Measured image points.
+ * @param[in] fixed (`bool`) Hold the focal length constant.
+ *
+ * @par Return value
+ * None (void).
+ */
 static void refine(Solution& s,const Catalog& cat,const Observations& obs,bool fixed){
     auto& cam=s.camera;
     for(int iter=0;iter<8;iter++){
@@ -153,6 +235,15 @@ static void refine(Solution& s,const Catalog& cat,const Observations& obs,bool f
 }
 // Local calibration after pose acquisition. Center increments are scaled by f.
 // Disallow folds and weakly constrained updates beyond modest crops.
+/**
+ * @brief Jointly fit pose, focal length, principal point and radial distortion.
+ *
+ * @param[in,out] s (`Solution&`) Trial solution updated in place, to be discarded on failure.
+ * @param[in] cat (`const Catalog&`) Matched reference catalog.
+ * @param[in] obs (`const Observations&`) Measured image points.
+ *
+ * @return (`bool`) True if the fit passes the conditioning and lens checks.
+ */
 static bool calibrate(Solution& s,const Catalog& cat,const Observations& obs){
     Camera& c=s.camera;
     if(s.matches.size()<30)return false;
@@ -191,6 +282,17 @@ static bool calibrate(Solution& s,const Catalog& cat,const Observations& obs){
     }
     return true;
 }
+/**
+ * @brief Refine a narrow-field candidate with progressively tighter match radii.
+ *
+ * @param[in,out] s (`Solution&`) Candidate pose, matches and verification statistics.
+ * @param[in] cat (`const Catalog&`) Local catalog around the proposed field.
+ * @param[in] obs (`const Observations&`) Detected peaks.
+ * @param[in] seed (`const Four&`) Observation indices of the four seed stars.
+ * @param[in] ref (`const Four&`) Corresponding local catalog indices.
+ *
+ * @return (`bool`) True for a supported fit with at least 15 matches and at most 1.1 pixels RMS.
+ */
 bool verifyDeep(Solution& s,const Catalog& cat,const Observations& obs,const Four& seed,const Four& ref){
     int visible=associate(s,cat,obs,6);
     if(!support(s,obs,seed,ref,visible,6))return false;
@@ -202,6 +304,16 @@ bool verifyDeep(Solution& s,const Catalog& cat,const Observations& obs,const Fou
     return s.matches.size()>=15&&s.rms<=1.1&&support(s,obs,seed,ref,visible,1.7);
 }
 
+/**
+ * @brief Identify a star field from image detections and estimate the camera pose.
+ *
+ * @param[in] obs (`const Observations&`) Detected stars in image coordinates.
+ * @param[in] width (`int`) Image width in pixels.
+ * @param[in] height (`int`) Image height in pixels.
+ * @param[in] opt (`Options`) Focal constraints, seed count, matching radius and lens fit settings.
+ *
+ * @return (`Solution`) Pose, matches and diagnostics. Check solved and ambiguous before using the pose.
+ */
 Solution Solver::solve(const Observations& obs,int width,int height,Options opt)const{
     if(width<=0||height<=0||!(opt.minFov>0&&opt.minFov<opt.maxFov&&opt.maxFov<pi)||
        !(opt.gate>0&&std::isfinite(opt.gate))||!(opt.knownFocal>=0&&std::isfinite(opt.knownFocal)))

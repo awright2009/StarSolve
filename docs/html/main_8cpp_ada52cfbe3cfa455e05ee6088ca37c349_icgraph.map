@@ -1,0 +1,11 @@
+<map id="number" name="number">
+<area shape="rect" id="Node000001" title="Parse a numeric option and reject trailing text or nonfinite values." alt="" coords="208,55,272,81"/>
+<area shape="poly" id="edge5_Node000001_Node000001" title=" " alt="" coords="256,38,251,35,240,33,230,35,224,40,223,46,226,56,221,53,218,46,220,37,228,30,240,28,253,31,261,40"/>
+<area shape="rect" id="Node000002" href="$main_8cpp.html#acbb34b29b531380bde9746f2585fcbb1" title="Validate a nonnegative integer option." alt="" coords="107,29,160,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="190,57,160,52,161,46,196,57"/>
+<area shape="rect" id="Node000003" href="$main_8cpp.html#abba95d26042297750eac547171b38fed" title="Validate command&#45;line options and resolve input and output paths." alt="" coords="5,55,59,81"/>
+<area shape="poly" id="edge6_Node000001_Node000003" title=" " alt="" coords="193,71,59,71,59,65,193,65"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="148,13,144,10,133,8,124,10,118,14,117,20,120,30,115,28,112,20,114,11,121,5,133,3,146,5,154,14"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="89,54,60,64,58,59,94,52"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="47,39,42,35,32,33,22,35,17,40,16,46,19,54,13,55,10,46,12,37,20,30,32,28,45,31,52,39"/>
+</map>

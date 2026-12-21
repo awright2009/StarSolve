@@ -1,0 +1,11 @@
+<map id="astronomy.h" name="astronomy.h">
+<area shape="rect" id="Node000001" title="Sidereal time, celestial pointing and local sky coordinates." alt="" coords="121,5,213,32"/>
+<area shape="rect" id="Node000002" href="$imaging_8cpp.html" title="Image preparation, star centroid measurements and labeled output." alt="" coords="5,80,97,107"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="132,43,73,81,70,77,135,38"/>
+<area shape="rect" id="Node000003" href="$navigation_8h.html" title="Timestamp conversion and precession for observation&#45;time pointing." alt="" coords="121,80,213,107"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="168,46,169,81,165,79,166,50"/>
+<area shape="rect" id="Node000005" href="$synthetic__tests_8cpp.html" title="Regression checks for blind solving, known focal lengths and navigation." alt="" coords="236,80,404,107"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="208,36,296,79,291,80,207,42"/>
+<area shape="rect" id="Node000004" href="$main_8cpp.html" title="Command&#45;line entry point for image solving, catalog import and tests." alt="" coords="130,155,204,181"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="169,121,169,156,165,153,165,124"/>
+</map>

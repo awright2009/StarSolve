@@ -1,7 +1,22 @@
+/**
+ * @file navigation.h
+ * @brief Timestamp conversion and precession for observation-time pointing.
+ *
+ * Convert a zoned timestamp to a Julian date and rotate J2000 directions to the
+ * mean equatorial frame at that date.
+ */
+
 #pragma once
 #include "astronomy.h"
 #include <regex>
 namespace sky {
+/**
+ * @brief Parse a Gregorian timestamp and apply its time zone offset.
+ *
+ * @param[in] iso (`const std::string&`) ISO timestamp ending in Z or a signed hours and minutes offset.
+ *
+ * @return (`double`) UTC Julian date including fractional days.
+ */
 inline double julian(const std::string& iso){
     std::smatch m;
     if(!std::regex_match(iso,m,std::regex(R"((\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d):(\d\d(?:\.\d+)?)(Z|([+-])(\d\d):(\d\d)))")))
@@ -23,6 +38,13 @@ inline double julian(const std::string& iso){
            (h*3600+min*60+sec)/86400.;
 }
 // IAU 1976 J2000 -> mean equator and equinox of date, active rotations.
+/**
+ * @brief Compute the IAU 1976 precession rotation.
+ *
+ * @param[in] jd (`double`) Julian date of the observation.
+ *
+ * @return (`Q`) Active rotation from J2000 to the mean equator and equinox of date.
+ */
 inline Q precess(double jd){
     double t=(jd-2451545.)/36525.,u=degree/3600*t;
     double zeta=u*(2306.2181+t*(.30188+.017998*t));

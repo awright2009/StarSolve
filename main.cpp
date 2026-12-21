@@ -1,3 +1,11 @@
+/**
+ * @file main.cpp
+ * @brief Command-line entry point for image solving, catalog import and tests.
+ *
+ * Select a search mode, run the solver and write annotated images and machine-
+ * readable results. Optional time and location inputs enable navigation estimates.
+ */
+
 #include "navigation.h"
 #include "deep.h"
 #include "imaging.h"
@@ -23,17 +31,39 @@ struct Args{
     V up=V::Zero();
     Simulation sim;
 };
+/**
+ * @brief Parse a numeric option and reject trailing text or nonfinite values.
+ *
+ * @param[in] v (`std::string`) Command-line value.
+ *
+ * @return (`double`) Validated floating-point value.
+ */
 static double number(std::string v){
     size_t n;
     double x=std::stod(v,&n);
     if(n!=v.size()||!std::isfinite(x))throw std::invalid_argument("Invalid number");
     return x;
 }
+/**
+ * @brief Validate a nonnegative integer option.
+ *
+ * @param[in] v (`std::string`) Command-line value.
+ *
+ * @return (`int`) Integer in the inclusive range zero to one million.
+ */
 static int count(std::string v){
     double x=number(v);
     if(x<0||x>1000000||floor(x)!=x)throw std::invalid_argument("Invalid count");
     return int(x);
 }
+/**
+ * @brief Validate command-line options and resolve input and output paths.
+ *
+ * @param[in] argc (`int`) Argument count including the executable.
+ * @param[in] argv (`char**`) Argument strings in invocation order.
+ *
+ * @return (`Args`) Configuration for the selected operation.
+ */
 static Args parse(int argc,char** argv){
     Args a;
     for(int i=1;i<argc;i++){
@@ -139,6 +169,13 @@ StarSolve --test-images N [--seed N]
         throw std::invalid_argument("Expected .png output");
     return a;
 }
+/**
+ * @brief Prepare a quoted JSON string, omitting control characters.
+ *
+ * @param[in] v (`const std::string&`) Unquoted input text.
+ *
+ * @return (`std::string`) Quoted text with escaped quotes and backslashes.
+ */
 static std::string quote(const std::string& v){
     std::string s="\"";
     for(unsigned char c:v){
@@ -148,10 +185,32 @@ static std::string quote(const std::string& v){
     }
     return s+"\"";
 }
+/**
+ * @brief Format a floating-point value for JSON output.
+ *
+ * @param[in] x (`double`) Numeric field value.
+ *
+ * @return (`std::string`) Decimal representation or the JSON literal null for a nonfinite value.
+ */
 static std::string decimal(double x){
     if(!std::isfinite(x))return "null";
     std::ostringstream o;o<<std::setprecision(13)<<x;return o.str();
 }
+/**
+ * @brief Print solve statistics, annotate the image and write optional JSON results.
+ *
+ * @param[in] a (`const Args&`) Output paths, display options and navigation inputs.
+ * @param[in] cat (`const Catalog&`) Stars indexed by the solution.
+ * @param[in] patterns (`size_t`) Total patterns in the indexes used.
+ * @param[in] deep (`bool`) True for the narrow-field search.
+ * @param[in] image (`const Photo&`) Photo with its source coordinate mapping.
+ * @param[in] obs (`const Observations&`) Measured points indexed by the matches.
+ * @param[in] s (`Solution`) Solution to report, including failure status.
+ * @param[in] elapsed (`double`) Solve pipeline duration in seconds.
+ *
+ * @par Return value
+ * None (void).
+ */
 static void report(const Args& a,const Catalog& cat,size_t patterns,bool deep,const Photo& image,const Observations& obs,
                    Solution s,double elapsed){
 
@@ -248,6 +307,14 @@ static void report(const Args& a,const Catalog& cat,size_t patterns,bool deep,co
     }
     std::cout<<"Output "<<a.out<<"\n";
 }
+/**
+ * @brief Dispatch a catalog import, test run or plate solve.
+ *
+ * @param[in] argc (`int`) Argument count including the executable.
+ * @param[in] argv (`char**`) Command-line argument strings.
+ *
+ * @return (`int`) Zero on success, one on solve or test failure, two on a logic or argument error and three on other caught exceptions.
+ */
 int main(int argc,char** argv)try{
     auto a=parse(argc,argv);
     if(a.rendered)return runRendered(a.rendered,a.seed);

@@ -1,3 +1,9 @@
+##
+# @file pack_deep.py
+# @brief Pack stars and pattern bins into the SSDEEP01 runtime index.
+# Combine names.csv, cat.npy, ids.npy and ds.npy into deep.bin with declination-
+# ordered stars and lookup offsets.
+
 """Build the runtime catalog from prepare_catalog.py and build_patterns.py output."""
 import numpy as np
 import pandas as pd

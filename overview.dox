@@ -1,0 +1,56 @@
+/**
+ * @mainpage StarSolve developer guide
+ *
+ * StarSolve identifies a field of stars without a pointing estimate.
+ * Start with sky::Camera for pixel geometry, sky::Solver::solve() for wide
+ * fields, or sky::solveDeep() for the narrow-field search. See README.md
+ * for the command line, build instructions and catalog sources.
+ *
+ * @section pipeline From photograph to solution
+ *
+ * @dot
+ * digraph pipeline {
+ *   graph [bgcolor="transparent", nodesep=0.4, ranksep=0.44, pad=0.12]
+ *   node [fontname="Helvetica", fontsize=11, shape=box, style="rounded,filled", margin="0.18,0.11", color="#5282ac", fillcolor="#eaf4ff", fontcolor="#102e4f"]
+ *   edge [fontname="Helvetica", fontsize=10, color="#597792", fontcolor="#597792", arrowsize=0.7]
+ *   input [label="Photo"]
+ *   gray [label="Grayscale detection view\nOptional HERO13 rectification"]
+ *   wide [label="Wide search\nConnected components + angular quads"]
+ *   deep [label="Narrow search\nLocal peaks + chord ratios"]
+ *   verify [label="Pose refinement and independent matches", fillcolor="#d5f4ec", color="#318272"]
+ *   raster [label="Original photo coordinates"]
+ *   output [label="Annotated PNG and optional JSON", fillcolor="#d5f4ec", color="#318272"]
+ *   input -> gray -> wide
+ *   input -> raster
+ *   wide -> deep [label="eligible miss"]
+ *   wide -> verify
+ *   deep -> verify
+ *   verify -> output [label="status and matches"]
+ *   raster -> output
+ * }
+ * @enddot
+ *
+ * The command line tries the deep index only after an unambiguous miss
+ * with the default catalogs on a real image without preprocessing.
+ * Both searches check their own candidate poses against stars outside the
+ * seed quad. Check sky::Solution::solved and sky::Solution::ambiguous
+ * before using a pose.
+ *
+ * @section coordinates Coordinates and identifiers
+ *
+ * - A camera quaternion rotates camera rays into celestial directions.
+ *   Image x increases to the right and y increases downwards.
+ * - With --preprocess, use x and y for the rectified detection view and
+ *   source_x and source_y for the original HERO13 photograph.
+ * - sky::Match stores indices into the observations and the active catalog.
+ *   Use sky::Solver::catalog() for wide matches and sky::DeepResult::stars
+ *   for deep matches. Use sky::CatalogStar::id to identify a star within
+ *   the same catalog across different orderings.
+ *
+ * @section graphs Exploring the code
+ *
+ * Open main.cpp for the entry point and its call graph. Follow the caller
+ * graphs in solver.cpp to see which paths share the same verification code.
+ * The collaboration diagram for sky::Solution shows where camera geometry
+ * and matched stars are stored.
+ */

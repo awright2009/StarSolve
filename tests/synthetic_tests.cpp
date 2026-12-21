@@ -1,3 +1,11 @@
+/**
+ * @file synthetic_tests.cpp
+ * @brief Regression checks for blind solving, known focal lengths and navigation.
+ *
+ * Measure errors against simulated truth and check that unrelated and ambiguous
+ * fields are rejected.
+ */
+
 #include "astronomy.h"
 #include <iostream>
 #include <iomanip>
@@ -9,6 +17,18 @@ struct Stats{
     int total=0,solved=0,bad=0;
     long long tp=0,matches=0,visible=0;
     double rot=0,maxRot=0,focal=0,maxFocal=0,rms=0;
+    /**
+     * @brief Accumulate pointing, focal length and identification errors for one trial.
+     *
+     * @param[in] solver (`const Solver&`) Solver owning the matched catalog.
+     * @param[in] frame (`const Frame&`) Simulated observations and ground truth.
+     * @param[in] s (`const Solution&`) Candidate solution under test.
+     * @param[in] seed (`unsigned`) Trial seed for failure diagnostics.
+     * @param[in] clean (`bool`) Apply the stricter tolerances for noise-free observations.
+     *
+     * @par Return value
+     * None (void).
+     */
     void record(const Solver& solver,const Frame& frame,const Solution& s,unsigned seed,bool clean){
         total++;
         for(auto id:frame.truthIds)visible+=id>=0;
@@ -31,6 +51,14 @@ struct Stats{
             bad++;std::cout<<"Outside tolerance seed "<<seed<<" arcsec "<<a<<" focal % "<<f<<"\n";
         }
     }
+    /**
+     * @brief Print accumulated solve rates, errors, precision and recall.
+     *
+     * @param[in] label (`const char*`) Name of the test series.
+     *
+     * @par Return value
+     * None (void).
+     */
     void print(const char* label){
         double n=std::max(1,solved);
         std::cout<<label<<" solved "<<solved<<"/"<<total<<" outside tolerance "<<bad
@@ -39,6 +67,14 @@ struct Stats{
                  <<" mean RMS px "<<rms/n<<std::endl;
     }
 };
+/**
+ * @brief Run synthetic solve and navigation checks against known answers.
+ *
+ * @param[in] count (`int`) Number of randomized trials requested.
+ * @param[in] seed (`unsigned`) Seed for reproducible test data.
+ *
+ * @return (`int`) Zero when the regression suite passes or one on failure.
+ */
 int runTests(int count,unsigned seed){
     auto start=std::chrono::steady_clock::now();
     Solver solver(generateCatalog(seed));

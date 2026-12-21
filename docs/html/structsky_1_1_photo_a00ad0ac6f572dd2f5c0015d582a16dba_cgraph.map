@@ -1,0 +1,6 @@
+<map id="sky::Photo::detect" name="sky::Photo::detect">
+<area shape="rect" id="Node000001" title="Measure compact connected sources above the estimated sky background." alt="" coords="5,29,134,56"/>
+<area shape="rect" id="Node000002" href="$namespacesky.html#ad8b77b1e899d54aeb4c01784f6a649c4" title="Select a sample quantile by partitioning the input in place." alt="" coords="182,29,288,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="134,40,169,42,163,43,134,45"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="206,28,201,21,205,11,216,5,235,3,255,5,267,15,261,14,253,10,235,8,218,10,209,15,207,20,211,30"/>
+</map>

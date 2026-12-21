@@ -1,0 +1,6 @@
+<map id="sky::Stats::print" name="sky::Stats::print">
+<area shape="rect" id="Node000001" title="Print accumulated solve rates, errors, precision and recall." alt="" coords="154,29,268,56"/>
+<area shape="rect" id="Node000002" href="$namespacesky.html#aca1a75334fa69b4926322c8ad8afb7d2" title="Run synthetic solve and navigation checks against known answers." alt="" coords="5,29,106,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="135,43,106,45,106,40,141,42"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="80,14,72,10,55,8,40,10,31,15,29,20,33,29,28,29,24,21,27,11,38,5,56,3,74,5,86,14"/>
+</map>

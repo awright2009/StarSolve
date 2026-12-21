@@ -1,0 +1,10 @@
+<map id="sky::support" name="sky::support">
+<area shape="rect" id="Node000001" title="Test the number and spatial spread of matches outside the seed quad." alt="" coords="406,37,499,64"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="477,21,469,18,453,16,437,18,429,22,427,28,431,38,426,36,422,29,425,19,436,13,453,11,471,13,482,23"/>
+<area shape="rect" id="Node000002" href="$namespacesky.html#abb2eba2dd495bb713cb0940992b0b409" title="Refine a narrow&#45;field candidate with progressively tighter match radii." alt="" coords="245,37,358,64"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="388,51,359,53,358,48,393,51"/>
+<area shape="poly" id="edge5_Node000002_Node000002" title=" " alt="" coords="325,22,318,18,301,16,286,18,278,22,276,28,280,38,275,36,270,29,274,19,284,13,301,11,320,13,331,23"/>
+<area shape="rect" id="Node000003" href="$namespacesky_1_1anonymous__namespace_02deep_8cpp_03.html#a1b1e5e61574baf970e768cebe5e8bdbf" title="Search the quad bins for a field supported by independent observations." alt="" coords="5,29,197,72"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="226,51,197,53,197,48,232,50"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="132,14,121,10,101,8,82,10,71,15,66,21,68,30,63,28,61,19,68,10,81,5,101,3,123,5,137,14"/>
+</map>

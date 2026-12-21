@@ -1,0 +1,14 @@
+<map id="parse" name="parse">
+<area shape="rect" id="Node000001" title="Validate command&#45;line options and resolve input and output paths." alt="" coords="5,80,59,107"/>
+<area shape="poly" id="edge8_Node000001_Node000001" title=" " alt="" coords="11,80,8,71,10,62,19,56,32,53,46,56,55,63,50,65,44,61,32,59,21,61,15,65,13,71,16,79"/>
+<area shape="rect" id="Node000002" href="$main_8cpp.html#acbb34b29b531380bde9746f2585fcbb1" title="Validate a nonnegative integer option." alt="" coords="120,29,174,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="57,80,108,58,105,63,60,84"/>
+<area shape="rect" id="Node000003" href="$main_8cpp.html#ada52cfbe3cfa455e05ee6088ca37c349" title="Parse a numeric option and reject trailing text or nonfinite values." alt="" coords="235,55,299,81"/>
+<area shape="poly" id="edge7_Node000001_Node000003" title=" " alt="" coords="59,88,220,70,219,76,60,93"/>
+<area shape="rect" id="Node000004" href="$namespacesky.html#a6b5fb9ce3cff90cc696c13802a15b8ae" title="Parse a Gregorian timestamp and apply its time zone offset." alt="" coords="107,155,187,181"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="55,104,115,145,110,147,53,110"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="126,29,123,20,125,11,133,5,147,3,161,5,170,13,164,14,159,10,147,8,136,10,130,14,128,20,131,29"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="173,46,222,57,217,59,174,51"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="246,53,242,46,245,37,253,30,267,28,282,31,291,40,286,39,280,36,267,33,255,35,249,40,247,46,251,55"/>
+<area shape="poly" id="edge6_Node000004_Node000004" title=" " alt="" coords="126,153,123,146,125,137,133,130,147,128,161,131,170,139,164,139,159,135,147,133,136,135,130,140,128,146,131,155"/>
+</map>

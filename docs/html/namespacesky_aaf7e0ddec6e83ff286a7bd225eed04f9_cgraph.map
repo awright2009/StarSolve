@@ -1,0 +1,7 @@
+<map id="sky::simulate" name="sky::simulate">
+<area shape="rect" id="Node000001" title="Project stars with simulated noise, dropout, distortion and false detections." alt="" coords="5,29,105,56"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="29,29,25,21,28,11,39,5,55,3,73,5,83,14,78,14,71,10,55,8,40,10,33,14,31,20,35,29"/>
+<area shape="rect" id="Node000002" href="$namespacesky.html#a42c5e6238d67d4c8859bbc1629c1f9af" title="Fit a proper rotation to four corresponding direction pairs." alt="" coords="153,29,246,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="105,40,139,42,134,43,105,45"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="174,28,170,21,173,11,183,5,199,3,217,5,227,15,222,14,215,10,199,8,185,10,177,14,175,20,179,30"/>
+</map>

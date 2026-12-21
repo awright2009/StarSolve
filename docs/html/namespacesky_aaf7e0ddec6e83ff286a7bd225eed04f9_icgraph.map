@@ -1,0 +1,10 @@
+<map id="sky::simulate" name="sky::simulate">
+<area shape="rect" id="Node000001" title="Project stars with simulated noise, dropout, distortion and false detections." alt="" coords="178,67,277,93"/>
+<area shape="poly" id="edge5_Node000001_Node000001" title=" " alt="" coords="253,51,245,48,227,45,211,47,202,52,200,57,204,67,199,65,195,58,198,48,209,42,227,40,247,43,258,52"/>
+<area shape="rect" id="Node000002" href="$namespacesky.html#ab9f693bb3d613f01d39f0131640d585c" title="Measure pose and identification accuracy on rendered frames." alt="" coords="5,29,130,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="160,66,128,59,128,54,165,64"/>
+<area shape="rect" id="Node000003" href="$namespacesky.html#aca1a75334fa69b4926322c8ad8afb7d2" title="Run synthetic solve and navigation checks against known answers." alt="" coords="17,104,118,131"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="165,95,119,108,118,103,160,96"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="93,15,85,10,67,8,51,10,42,15,40,20,45,29,39,29,35,21,38,11,49,5,68,3,87,5,98,13"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="93,89,85,85,67,83,51,85,42,89,40,95,45,104,39,103,35,95,38,86,49,80,68,77,87,80,98,89"/>
+</map>

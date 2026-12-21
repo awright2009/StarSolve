@@ -1,3 +1,11 @@
+/**
+ * @file deep.h
+ * @brief Narrow-field search interface and result ownership.
+ *
+ * DeepResult keeps the local catalog with the solution so callers can resolve each
+ * match without retaining the complete deep index.
+ */
+
 #pragma once
 #include "sky.h"
 namespace sky {

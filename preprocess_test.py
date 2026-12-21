@@ -1,3 +1,9 @@
+##
+# @file preprocess_test.py
+# @brief Regression test for HERO13 preprocessing and original-frame annotation.
+# Compare a directly solved photo with an independent remap and verify label
+# placement in the original raster.
+
 """Compare a known good HERO13 solve with the original offline remap."""
 import json
 from pathlib import Path
@@ -9,6 +15,12 @@ import cv2
 import numpy as np
 
 
+##
+# @brief Run a test solve and load both artifacts from the temporary directory.
+# @param[in] image (`pathlib.Path`) Source image path.
+# @param[in] name (`str`) Output filename stem.
+# @param[in] flags (`str`) Additional command-line options.
+# @return (`tuple[dict, numpy.ndarray]`) Parsed JSON dictionary and annotated BGR image array.
 def solve(image, name, *flags):
     output = folder / (name + ".json")
     png = output.with_suffix(".png")

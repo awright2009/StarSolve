@@ -1,0 +1,12 @@
+<map id="sky::Solver::catalog" name="sky::Solver::catalog">
+<area shape="rect" id="Node000001" title="Access the stars referenced by solution matches." alt="" coords="327,56,464,83"/>
+<area shape="rect" id="Node000002" href="$structsky_1_1_stats.html#a19aa1a435b9a4d34a7f3270115d2c826" title="Accumulate pointing, focal length and identification errors for one trial." alt="" coords="154,5,279,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="329,52,266,35,266,30,334,51"/>
+<area shape="rect" id="Node000003" href="$namespacesky.html#aca1a75334fa69b4926322c8ad8afb7d2" title="Run synthetic solve and navigation checks against known answers." alt="" coords="5,31,106,57"/>
+<area shape="poly" id="edge6_Node000001_Node000003" title=" " alt="" coords="310,65,106,50,106,45,313,61"/>
+<area shape="rect" id="Node000004" href="$namespacesky.html#ab9f693bb3d613f01d39f0131640d585c" title="Measure pose and identification accuracy on rendered frames." alt="" coords="154,131,278,157"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="350,89,251,133,249,128,345,89"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="136,32,107,39,105,34,141,29"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="81,16,73,12,55,9,39,11,30,16,28,21,33,30,27,31,23,22,26,12,37,6,56,4,75,7,86,15"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="242,115,234,112,216,109,200,111,191,116,189,121,193,131,188,129,184,122,187,112,198,106,216,104,236,107,247,116"/>
+</map>

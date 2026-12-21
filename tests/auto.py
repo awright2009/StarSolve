@@ -1,3 +1,9 @@
+##
+# @file auto.py
+# @brief Test automatic selection of the wide and narrow search paths.
+# Generate five fields from deep.bin and two negative controls, then check the
+# command-line results.
+
 """Optional end-to-end test. Requires NumPy and opencv-python."""
 import pathlib,sys,subprocess,json,tempfile
 import numpy as np

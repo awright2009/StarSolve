@@ -1,0 +1,5 @@
+<map id="sky::Stats::record" name="sky::Stats::record">
+<area shape="rect" id="Node000001" title="Accumulate pointing, focal length and identification errors for one trial." alt="" coords="5,5,131,32"/>
+<area shape="rect" id="Node000002" href="$classsky_1_1_solver.html#a7ba164d7b41a4eff1728f4040ae92b69" title="Access the stars referenced by solution matches." alt="" coords="179,5,316,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="131,16,166,18,161,19,131,21"/>
+</map>

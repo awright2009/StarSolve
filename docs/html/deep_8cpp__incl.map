@@ -1,0 +1,29 @@
+<map id="deep.cpp" name="deep.cpp">
+<area shape="rect" id="Node000001" title="Narrow&#45;field recognition using the SSDEEP01 star index." alt="" coords="507,5,581,32"/>
+<area shape="rect" id="Node000002" href="$deep_8h.html" title="Narrow&#45;field search interface and result ownership." alt="" coords="379,80,440,107"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="523,31,448,75,445,70,518,34"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="464,80,529,107"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="538,31,515,69,511,65,534,34"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="553,80,631,107"/>
+<area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="553,30,578,68,573,66,552,35"/>
+<area shape="rect" id="Node000014" title=" " alt="" coords="656,80,723,107"/>
+<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="570,30,653,73,648,73,569,35"/>
+<area shape="rect" id="Node000003" href="$sky_8h.html" title="Public types and interfaces for plate solving and synthetic observations." alt="" coords="383,155,436,181"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="411,105,412,140,407,138,408,109"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="5,229,102,256"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="383,177,118,231,117,226,382,172"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="125,229,240,256"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="386,178,237,227,236,222,380,178"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="264,229,318,256"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="391,181,325,223,323,219,386,183"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="342,229,400,256"/>
+<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="405,180,386,218,383,214,400,183"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="423,229,473,256"/>
+<area shape="poly" id="edge7_Node000003_Node000008" title=" " alt="" coords="418,180,437,217,432,215,415,184"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="498,229,558,256"/>
+<area shape="poly" id="edge8_Node000003_Node000009" title=" " alt="" coords="431,179,497,221,492,221,429,184"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="582,229,640,256"/>
+<area shape="poly" id="edge9_Node000003_Node000010" title=" " alt="" coords="437,176,570,226,565,226,436,182"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="663,229,737,256"/>
+<area shape="poly" id="edge10_Node000003_Node000011" title=" " alt="" coords="436,173,650,228,645,229,436,179"/>
+</map>

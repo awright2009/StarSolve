@@ -1,0 +1,11 @@
+<map id="sky::inferSite" name="sky::inferSite">
+<area shape="rect" id="Node000001" title="Estimate observer location from the local vertical and sidereal time." alt="" coords="5,55,104,81"/>
+<area shape="poly" id="edge5_Node000001_Node000001" title=" " alt="" coords="30,54,26,46,29,37,39,30,55,28,71,31,81,39,76,40,69,36,54,33,41,35,33,40,32,46,35,54"/>
+<area shape="rect" id="Node000002" href="$namespacesky.html#aef3102611c3fd8cd87de4fa04e76ec10" title="Compute Greenwich mean sidereal time." alt="" coords="152,29,231,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="104,56,139,52,134,53,105,61"/>
+<area shape="rect" id="Node000003" href="$namespacesky.html#af660fab2016f9b3ee274b85657c309ac" title="Normalize an angle to one positive revolution." alt="" coords="279,55,357,81"/>
+<area shape="poly" id="edge6_Node000001_Node000003" title=" " alt="" coords="104,65,264,65,263,71,104,71"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="169,28,165,21,168,11,177,5,191,3,207,5,216,14,211,14,205,10,191,8,179,10,172,14,170,20,174,30"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="232,48,266,57,261,57,231,53"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="296,53,292,46,294,37,304,30,318,28,334,31,343,40,338,39,332,36,318,33,305,35,299,40,297,46,300,56"/>
+</map>

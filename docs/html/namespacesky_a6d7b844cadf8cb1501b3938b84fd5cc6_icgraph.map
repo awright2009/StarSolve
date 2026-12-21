@@ -1,0 +1,7 @@
+<map id="sky::render" name="sky::render">
+<area shape="rect" id="Node000001" title="Render synthetic observations into a noisy 16&#45;bit test image." alt="" coords="178,29,264,56"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="245,14,238,10,221,8,205,10,197,14,195,20,199,30,194,28,189,21,193,11,203,5,221,3,239,5,251,15"/>
+<area shape="rect" id="Node000002" href="$namespacesky.html#ab9f693bb3d613f01d39f0131640d585c" title="Measure pose and identification accuracy on rendered frames." alt="" coords="5,29,130,56"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="159,43,130,45,130,40,164,42"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="92,14,84,10,67,8,52,10,43,14,41,20,46,29,40,29,36,21,39,11,50,5,68,3,86,5,97,14"/>
+</map>

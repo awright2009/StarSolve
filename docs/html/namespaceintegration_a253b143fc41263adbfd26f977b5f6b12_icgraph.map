@@ -1,0 +1,5 @@
+<map id="integration.run" name="integration.run">
+<area shape="rect" id="Node000001" title="Invoke StarSolve and assert the expected exit status." alt="" coords="171,5,274,32"/>
+<area shape="rect" id="Node000002" href="$namespaceintegration.html#a14e1e166b7a372be1d53a836084f84e1" title="Run a solve and check the PNG signature, solution status and unique IDs." alt="" coords="5,5,123,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="152,19,123,21,123,16,157,18"/>
+</map>

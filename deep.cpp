@@ -1,3 +1,11 @@
+/**
+ * @file deep.cpp
+ * @brief Narrow-field recognition using the SSDEEP01 star index.
+ *
+ * Compare normalized distances between four stars, estimate the camera pose and
+ * verify it against nearby catalog stars.
+ */
+
 #include "deep.h"
 #include <fstream>
 #include <stdexcept>
@@ -12,6 +20,11 @@ struct Entry {
     float x,y,z,mag;
     uint32_t id;
     char name[20];
+    /**
+     * @brief Recover a unit direction from the stored star coordinates.
+     *
+     * @return (`V`) Normalized celestial direction.
+     */
     V dir()const{return V(x,y,z).normalized();}
 };
 struct Quad {uint32_t index[4];uint16_t ratio[5],span;};
@@ -20,6 +33,11 @@ struct Index {
     std::vector<Entry> cat;
     std::vector<uint32_t> offsets;
     std::vector<Quad> quads;
+    /**
+     * @brief Read the deep catalog, bin offsets and quads and validate their sizes.
+     *
+     * @param[in] path (`const std::string&`) Path to the SSDEEP01 binary file.
+     */
     explicit Index(const std::string& path){
         std::ifstream in(path,std::ios::binary);
         char magic[8];uint32_t n,m;
@@ -34,6 +52,15 @@ struct Index {
             throw std::runtime_error("Bad deep index");
     }
     // Limit verification to a cone about the proposed optical axis.
+    /**
+     * @brief Select up to 2600 bright stars around a candidate optical axis.
+     *
+     * @param[in] camera (`const Camera&`) Proposed pose and image geometry.
+     * @param[in] q (`const Quad&`) Candidate catalog quad.
+     * @param[out] target (`Four&`) Quad indices in the local catalog, or -1 for missing stars.
+     *
+     * @return (`Catalog`) Local catalog for verifying the proposed field.
+     */
     Catalog cone(const Camera& camera,const Quad& q,Four& target)const{
         V z=camera.orientation*V::UnitZ();
         double radius=.53*hypot(camera.width,camera.height)/camera.focalPixels;
@@ -57,6 +84,14 @@ struct Index {
         return c;
     }
 };
+/**
+ * @brief Order quad vertices by the sum of incident edge lengths.
+ *
+ * @tparam P Container of four vectors.
+ * @param[in] points (`const P&`) Four image points or direction vectors.
+ *
+ * @return (`Four`) Vertex indices from smallest to largest sum.
+ */
 template<class P> Four bySum(const P& points){
     double sum[4]={};
     for(int i=0;i<4;i++)for(int j=0;j<i;j++){
@@ -66,6 +101,16 @@ template<class P> Four bySum(const P& points){
     std::sort(order.begin(),order.end(),[&](int i,int j){return sum[i]<sum[j];});
     return order;
 }
+/**
+ * @brief Search the quad bins for a field supported by independent observations.
+ *
+ * @param[in] db (`const Index&`) Loaded deep index.
+ * @param[in] obs (`const Observations&`) Detections ordered brightest first.
+ * @param[in] width (`int`) Image width in pixels.
+ * @param[in] height (`int`) Image height in pixels.
+ *
+ * @return (`DeepResult`) Candidate solution, local catalog and pattern count including failure or ambiguity status.
+ */
 DeepResult search(const Index& db,const Observations& obs,int width,int height){
     DeepResult out;out.patterns=db.quads.size();
     auto& best=out.solution;
@@ -152,6 +197,17 @@ DeepResult search(const Index& db,const Observations& obs,int width,int height){
     return out;
 }
 }
+/**
+ * @brief Solve a narrow field and optionally test the reflected image.
+ *
+ * @param[in] file (`const std::string&`) Path to the deep binary index.
+ * @param[in] obs (`const Observations&`) Detections ordered brightest first.
+ * @param[in] w (`int`) Image width in pixels.
+ * @param[in] h (`int`) Image height in pixels.
+ * @param[in] mirror (`bool`) Also search horizontally reflected coordinates.
+ *
+ * @return (`DeepResult`) Verified field or an unsolved result if support is insufficient or ambiguous.
+ */
 DeepResult solveDeep(const std::string& file,const Observations& obs,int w,int h,bool mirror){
     if(obs.size()<15)return {};
     Index db(file);

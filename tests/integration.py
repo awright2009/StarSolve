@@ -1,3 +1,9 @@
+##
+# @file integration.py
+# @brief Offline command-line integration tests for an extracted StarSolve build.
+# Run the executable in a temporary directory and verify its exit codes, files and
+# reported matches.
+
 """Run against an extracted build with Python 3.9+. No network needed."""
 import hashlib
 import json
@@ -11,11 +17,21 @@ root = pathlib.Path(__file__).resolve().parents[1]
 exe = pathlib.Path(sys.argv[1]).resolve() if len(sys.argv)>1 else root / "StarSolve.exe"
 index = root / "hipparcos.bin"
 
+##
+# @brief Invoke StarSolve and assert the expected exit status.
+# @param[in] args (`object`) Arguments converted to command-line strings.
+# @param[in] code (`int`) Expected process exit status.
+# @return (`bytes`) Captured standard output.
 def run(*args, code=0):
     p = subprocess.run([str(exe), *map(str, args)], cwd=tmp, capture_output=True, timeout=90)
     assert p.returncode == code, (args, p.returncode, p.stderr, p.stdout[:400])
     return p.stdout
 
+##
+# @brief Run a solve and check the PNG signature, solution status and unique IDs.
+# @param[in] args (`object`) Solver arguments excluding output paths.
+# @param[in] code (`int`) Expected process exit status.
+# @return (`dict`) Decoded JSON report.
 def result(*args, code=0):
     path=tmp/"result.json"
     path.unlink(missing_ok=True)
@@ -26,6 +42,10 @@ def result(*args, code=0):
     assert len({m["id"] for m in data["matches"]}) == len(data["matches"])
     return data
 
+##
+# @brief Compute a file checksum for regression comparisons.
+# @param[in] path (`pathlib.Path`) File to read.
+# @return (`str`) Hexadecimal SHA-256 digest.
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 

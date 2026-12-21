@@ -1,0 +1,28 @@
+var searchData=
+[
+  ['calibrate_0',['calibrate',['../namespacesky.html#a4f0d115131064e1dc0c10248cec1869e',1,'sky']]],
+  ['camera_1',['Camera',['../structsky_1_1_camera.html',1,'sky::Camera'],['../structsky_1_1_camera.html#aa1dc8e41ef91c85d12cf56ee04d4cca9',1,'sky::Camera::Camera()']]],
+  ['camera_2',['camera',['../structsky_1_1_solution.html#a6349aa42d068079f9c270fe3c53f9d9e',1,'sky::Solution']]],
+  ['candidates_3',['candidates',['../structsky_1_1_solution.html#ada38711f5e37925c2645b902f8cb3bde',1,'sky::Solution']]],
+  ['cat_4',['cat',['../structsky_1_1anonymous__namespace_02deep_8cpp_03_1_1_index.html#a728587a1a913cb688b4ab5ff380c534b',1,'sky::anonymous_namespace{deep.cpp}::Index::cat'],['../namespacebuild__patterns.html#a2ab2eea85ac2a6221517569a7a72f772',1,'build_patterns.cat']]],
+  ['catalog_5',['Catalog',['../namespacesky.html#a95109d93b061983b0904b0f3bd9217ee',1,'sky']]],
+  ['catalog_6',['catalog',['../classsky_1_1_solver.html#a7ba164d7b41a4eff1728f4040ae92b69',1,'sky::Solver::catalog()'],['../md__r_e_a_d_m_e.html#autotoc_md6',1,'Import or rebuild a catalog']]],
+  ['catalog_2ecpp_7',['catalog.cpp',['../catalog_8cpp.html',1,'']]],
+  ['catalogindex_8',['catalogIndex',['../structsky_1_1_match.html#a46fdc9d39fe23bf13ffc8e881778838c',1,'sky::Match']]],
+  ['catalogstar_9',['CatalogStar',['../structsky_1_1_catalog_star.html',1,'sky']]],
+  ['catch_10',['catch',['../main_8cpp.html#a3729c6ad6cff7fd005f7f636b81048f3',1,'catch(const std::logic_error &amp;e):&#160;main.cpp'],['../main_8cpp.html#a6a58464735dcd7603ce2a3d1a2e906cf',1,'catch(const std::exception &amp;e):&#160;main.cpp']]],
+  ['centers_11',['centers',['../namespacebuild__patterns.html#a8feedebdf1ab047272f2a007434c791b',1,'build_patterns.centers'],['../namespacepack__deep.html#a5be1e3f8b78b3ad1cdf17ff81e02f5b3',1,'pack_deep.centers']]],
+  ['changed_12',['changed',['../namespacepreprocess__test.html#aaeb6140aa0a7bd4a1a4614555f9596ec',1,'preprocess_test']]],
+  ['check_13',['check',['../namespaceintegration.html#a38e074e487f5e0f42f615e75aee02223',1,'integration']]],
+  ['checks_14',['Simulation and checks',['../md__r_e_a_d_m_e.html#autotoc_md5',1,'']]],
+  ['choices_15',['choices',['../namespacebuild__patterns.html#ab9381ec651d8f96f7c604b3bee9c8f5b',1,'build_patterns']]],
+  ['code_16',['code',['../namespaceintegration.html#accba82a508edca31b070d35f7538c6cb',1,'integration.code'],['../index.html#graphs',1,'Exploring the code']]],
+  ['color_17',['color',['../structsky_1_1_photo.html#a6605b61764debf562279e99d9a76b0a9',1,'sky::Photo']]],
+  ['cone_18',['cone',['../structsky_1_1anonymous__namespace_02deep_8cpp_03_1_1_index.html#a8b27305ca0cf78a62be42443bd02ab25',1,'sky::anonymous_namespace{deep.cpp}::Index']]],
+  ['coordinates_20and_20identifiers_19',['Coordinates and identifiers',['../index.html#coordinates',1,'']]],
+  ['count_20',['count',['../namespaceauto.html#a611a419f4e175d0cce128cf14f4b872f',1,'auto.count'],['../main_8cpp.html#acbb34b29b531380bde9746f2585fcbb1',1,'count():&#160;main.cpp']]],
+  ['csv_21',['csv',['../struct_args.html#a11a943551314b28d4d55e9f9590d0ab4',1,'Args']]],
+  ['custom_22',['custom',['../struct_args.html#a2490266c034a449999301afee4e97f7e',1,'Args']]],
+  ['cx_23',['cx',['../structsky_1_1_camera.html#a3c9e73a44189d3d46987a623d9c1ef86',1,'sky::Camera']]],
+  ['cy_24',['cy',['../structsky_1_1_camera.html#a51c5df1a966db545210e15b9218e2f9a',1,'sky::Camera']]]
+];

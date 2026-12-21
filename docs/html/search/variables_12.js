@@ -1,0 +1,23 @@
+var searchData=
+[
+  ['r_0',['R',['../namespaceauto.html#a22db51b2bdddc6c0662bd4185617e8dc',1,'auto']]],
+  ['r_1',['r',['../namespacebuild__patterns.html#ae20a14b05557092ad7f209f564755d61',1,'build_patterns.r'],['../namespacepack__deep.html#adfe9cca83b898ee350c3638785633aec',1,'pack_deep.r'],['../namespaceprepare__catalog.html#aaf400b930e1105d6c69ce50f032ef0be',1,'prepare_catalog.r'],['../namespacepreprocess__test.html#a677a923c73df37d3583bc18d989f7145',1,'preprocess_test.r']]],
+  ['ra_2',['ra',['../structsky_1_1_pointing.html#a69c48d50e832554a72028f76c3865fae',1,'sky::Pointing']]],
+  ['radius_3',['radius',['../structsky_1_1_observed_star.html#a2d656b47bdce5f194d38442d959f91af',1,'sky::ObservedStar']]],
+  ['rank_4',['rank',['../namespacepack__deep.html#a5dbd2614db065dc90bdfdf5392b1d918',1,'pack_deep']]],
+  ['rarollvalid_5',['raRollValid',['../structsky_1_1_pointing.html#a67ad22d3db48be7ee5b1218ddd023497',1,'sky::Pointing']]],
+  ['ratio_6',['ratio',['../structsky_1_1anonymous__namespace_02deep_8cpp_03_1_1_quad.html#abdd40a663e041f026669a2d8a7e7ddf8',1,'sky::anonymous_namespace{deep.cpp}::Quad']]],
+  ['raw_7',['raw',['../struct_args.html#a947938ada1648768287ebbe02bb51e31',1,'Args::raw'],['../namespaceintegration.html#a877e1a4527bea5595ac887fd068827a5',1,'integration.raw']]],
+  ['ray_8',['ray',['../namespaceintegration.html#afaf56eb4c0ff5b73f868e27aa93c152a',1,'integration']]],
+  ['readnoise_9',['readNoise',['../struct_args.html#a19f8d82c3b67d0402ec91c35efd2bec1',1,'Args']]],
+  ['ref_10',['ref',['../namespacepreprocess__test.html#aabf5bde4d960c2f84ca89a1c1c8c9307',1,'preprocess_test']]],
+  ['rendered_11',['rendered',['../struct_args.html#a5a654f46cca34fc9ab3db09fa35298c0',1,'Args']]],
+  ['residual_12',['residual',['../structsky_1_1_match.html#a00a6b62b5a577f1b587743b95f0bbfc2',1,'sky::Match']]],
+  ['result_13',['result',['../namespacepreprocess__test.html#ada112bc47132c08496dd66ccc872ab9e',1,'preprocess_test']]],
+  ['rms_14',['rms',['../structsky_1_1_solution.html#affc0b3e312e76a528c83b4368ad32953',1,'sky::Solution::rms'],['../structsky_1_1_stats.html#a77ea69a82ce4c29baf5d3ff39d1cd7a9',1,'sky::Stats::rms']]],
+  ['rng_15',['rng',['../namespaceauto.html#a5b9b352811aaa75282d998778127a2ca',1,'auto']]],
+  ['roll_16',['roll',['../structsky_1_1_pointing.html#a87067b5f3d4d1e6b9160eb9a0e76caed',1,'sky::Pointing::roll'],['../structsky_1_1_horizontal.html#afda7e4977632eeb24f58201641072c91',1,'sky::Horizontal::roll']]],
+  ['root_17',['root',['../namespaceintegration.html#a6f493ab3db7bc05e751a568b45a612fa',1,'integration']]],
+  ['rot_18',['rot',['../structsky_1_1_stats.html#a79545b5b7b8269504e42ae375a758d83',1,'sky::Stats']]],
+  ['row_19',['row',['../namespaceintegration.html#a9ff083efd9d52d3422305bef199b0e64',1,'integration']]]
+];

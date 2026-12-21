@@ -1,0 +1,5 @@
+<map id="sky::Frame" name="sky::Frame">
+<area shape="rect" id="Node000001" title=" " alt="" coords="10,104,97,131"/>
+<area shape="rect" id="Node000002" href="$structsky_1_1_camera.html" title=" " alt="" coords="5,5,102,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="56,46,56,104,51,103,51,49"/>
+</map>

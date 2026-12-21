@@ -1,3 +1,11 @@
+/**
+ * @file catalog.cpp
+ * @brief Catalog import and binary storage for the wide-field solver.
+ *
+ * Validate HYG or degree-based CSV records and persist the star list together with
+ * its four-star search index.
+ */
+
 #include "sky.h"
 #include <fstream>
 #include <set>
@@ -6,20 +14,52 @@
 
 namespace sky {
 namespace {
+/**
+ * @brief Write a binary index field in its native representation.
+ *
+ * @tparam T Binary field type.
+ * @param[out] o (`std::ostream&`) Destination index stream.
+ * @param[in] x (`const T&`) Field value to serialize.
+ *
+ * @par Return value
+ * None (void).
+ */
 template<class T> void put(std::ostream& o,const T& x){
     o.write(reinterpret_cast<const char*>(&x),sizeof x);
 }
+/**
+ * @brief Read one fixed-size binary field and reject truncated input.
+ *
+ * @tparam T Binary field type.
+ * @param[in] i (`std::istream&`) Source index stream.
+ *
+ * @return (`T`) Decoded field value.
+ */
 template<class T> T get(std::istream& i){
     T x{};
     if(!i.read(reinterpret_cast<char*>(&x),sizeof x))throw std::runtime_error("Truncated index");
     return x;
 }
+/**
+ * @brief Validate a numeric catalog field.
+ *
+ * @param[in] v (`const std::string&`) CSV field text.
+ *
+ * @return (`double`) Finite value parsed from the entire field.
+ */
 double number(const std::string& v){
     size_t end;
     double x=std::stod(v,&end);
     if(end!=v.size()||!std::isfinite(x))throw std::runtime_error("Invalid catalog value");
     return x;
 }
+/**
+ * @brief Split a CSV record while respecting quoted commas and doubled quotes.
+ *
+ * @param[in] row (`const std::string&`) Single CSV record.
+ *
+ * @return (`std::vector<std::string>`) Decoded fields in column order.
+ */
 std::vector<std::string> fields(const std::string& row){
     std::vector<std::string> a(1);
     bool quoted=false;
@@ -35,6 +75,14 @@ std::vector<std::string> fields(const std::string& row){
     return a;
 }
 }
+/**
+ * @brief Import catalog stars and convert equatorial coordinates to unit vectors.
+ *
+ * @param[in] in (`std::istream&`) HYG or degree-based CSV stream including its header.
+ * @param[in] limit (`double`) Faintest magnitude to retain, inclusive.
+ *
+ * @return (`Catalog`) Accepted stars with unique identifiers and apparent magnitudes.
+ */
 Catalog importCSV(std::istream& in,double limit){
     std::string line;
     std::getline(in,line);
@@ -63,6 +111,14 @@ Catalog importCSV(std::istream& in,double limit){
     if(!in.eof()||c.size()<12)throw std::runtime_error("Incomplete or insufficient catalog");
     return c;
 }
+/**
+ * @brief Serialize the catalog and pattern index in SSJ20001 format.
+ *
+ * @param[out] out (`std::ostream&`) Binary destination stream.
+ *
+ * @par Return value
+ * None (void).
+ */
 void Solver::save(std::ostream& out)const{
     out.write("SSJ20001",8);
     put(out,uint32_t(stars.size()));put(out,uint32_t(patterns.size()));
@@ -78,6 +134,11 @@ void Solver::save(std::ostream& out)const{
     }
     if(!out)throw std::runtime_error("Index write failed");
 }
+/**
+ * @brief Load and validate a previously built SSJ20001 solver index.
+ *
+ * @param[in] in (`std::istream&`) Binary stream positioned at the index header.
+ */
 Solver::Solver(std::istream& in){
     if(get<std::array<char,8>>(in)!=std::array<char,8>{'S','S','J','2','0','0','0','1'})
         throw std::runtime_error("Unknown index format");

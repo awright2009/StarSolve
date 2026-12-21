@@ -1,0 +1,7 @@
+<map id="count" name="count">
+<area shape="rect" id="Node000001" title="Validate a nonnegative integer option." alt="" coords="5,29,59,56"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="12,29,9,20,12,11,19,5,32,3,45,5,53,13,48,14,43,10,32,8,22,10,16,14,15,20,18,29"/>
+<area shape="rect" id="Node000002" href="$main_8cpp.html#ada52cfbe3cfa455e05ee6088ca37c349" title="Parse a numeric option and reject trailing text or nonfinite values." alt="" coords="107,29,171,56"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="59,40,94,42,88,43,59,45"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="119,28,116,20,118,11,126,5,139,3,152,5,160,14,155,13,150,10,139,8,128,10,123,14,122,20,124,30"/>
+</map>

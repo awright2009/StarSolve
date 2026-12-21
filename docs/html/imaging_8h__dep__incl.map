@@ -1,0 +1,9 @@
+<map id="imaging.h" name="imaging.h">
+<area shape="rect" id="Node000001" title="Image loading, star detection, synthetic rendering and annotation interfaces." alt="" coords="119,5,196,32"/>
+<area shape="rect" id="Node000002" href="$imaging_8cpp.html" title="Image preparation, star centroid measurements and labeled output." alt="" coords="5,80,97,107"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="129,41,71,82,68,77,124,40"/>
+<area shape="rect" id="Node000003" href="$main_8cpp.html" title="Command&#45;line entry point for image solving, catalog import and tests." alt="" coords="120,80,195,107"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="160,46,160,81,155,78,156,50"/>
+<area shape="rect" id="Node000004" href="$rendered_8cpp.html" title="End&#45;to&#45;end tests using rendered star images and negative controls." alt="" coords="218,80,348,107"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="193,37,264,79,258,80,192,42"/>
+</map>

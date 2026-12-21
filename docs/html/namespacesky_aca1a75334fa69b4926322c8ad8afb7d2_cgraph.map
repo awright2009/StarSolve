@@ -1,0 +1,54 @@
+<map id="sky::runTests" name="sky::runTests">
+<area shape="rect" id="Node000001" title="Run synthetic solve and navigation checks against known answers." alt="" coords="5,405,106,432"/>
+<area shape="poly" id="edge26_Node000001_Node000001" title=" " alt="" coords="24,406,19,397,22,387,35,381,56,379,77,381,90,389,86,391,76,386,55,384,36,386,26,391,24,396,29,404"/>
+<area shape="rect" id="Node000002" href="$namespacesky.html#a42c5e6238d67d4c8859bbc1629c1f9af" title="Fit a proper rotation to four corresponding direction pairs." alt="" coords="394,267,487,293"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="58,404,69,374,88,335,115,296,133,279,152,266,181,253,211,245,274,241,334,248,387,261,383,263,333,253,274,247,212,251,183,258,155,270,136,283,119,299,93,337,74,376,63,406"/>
+<area shape="rect" id="Node000003" href="$classsky_1_1_solver.html#a7ba164d7b41a4eff1728f4040ae92b69" title="Access the stars referenced by solution matches." alt="" coords="372,444,509,471"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="106,420,324,441,359,447,354,449,324,447,107,426"/>
+<area shape="rect" id="Node000004" href="$namespacesky.html#abd4ae37a95eef96aa4997add6af34a4d" title="Sample random stellar directions and magnitudes across the sphere." alt="" coords="166,179,312,205"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="57,404,68,368,86,320,114,268,131,244,152,222,171,211,168,215,155,226,136,247,118,271,91,322,73,370,63,405"/>
+<area shape="rect" id="Node000005" href="$namespacesky.html#a286c23d6b9d3008195cf38d6a05bb9fe" title="Resolve camera pointing against the observer&#39;s horizon." alt="" coords="186,29,292,56"/>
+<area shape="poly" id="edge6_Node000001_Node000005" title=" " alt="" coords="54,405,55,344,66,254,77,204,95,154,119,107,152,66,173,53,170,58,156,70,124,110,100,156,83,205,71,255,60,345,59,405"/>
+<area shape="rect" id="Node000008" href="$namespacesky.html#aee65ec77f6ef5a909c9f08e344411d8e" title="Estimate observer location from the local vertical and sidereal time." alt="" coords="190,104,288,131"/>
+<area shape="poly" id="edge13_Node000001_Node000008" title=" " alt="" coords="55,405,60,355,75,285,87,246,104,208,125,172,152,141,176,127,173,131,155,145,129,175,108,210,92,248,80,286,65,356,60,405"/>
+<area shape="rect" id="Node000009" href="$classsky_1_1_solver.html#abc8dd39bd53bf4cf73967373e11a25ca" title="Count four&#45;star patterns in the search index." alt="" coords="154,355,324,381"/>
+<area shape="poly" id="edge17_Node000001_Node000009" title=" " alt="" coords="105,403,176,384,172,388,108,407"/>
+<area shape="rect" id="Node000010" href="$namespacesky.html#a054213783bf75e142c2d6f2456cd565b" title="Express camera orientation as equatorial pointing and image roll." alt="" coords="393,537,488,564"/>
+<area shape="poly" id="edge18_Node000001_Node000010" title=" " alt="" coords="62,430,77,457,97,489,123,519,155,543,210,562,269,569,327,568,380,563,375,565,327,573,269,575,209,567,152,548,119,523,92,492,73,460,63,435"/>
+<area shape="rect" id="Node000011" href="$structsky_1_1_stats.html#ad5c17ad5c47beed214f93112ccd0753c" title="Print accumulated solve rates, errors, precision and recall." alt="" coords="182,456,296,483"/>
+<area shape="poly" id="edge21_Node000001_Node000011" title=" " alt="" coords="105,430,176,450,172,453,107,435"/>
+<area shape="rect" id="Node000012" href="$structsky_1_1_camera.html#aee58165a975a2217c20019386abc5ba8" title="Locate a celestial direction within the camera frame." alt="" coords="167,608,310,635"/>
+<area shape="poly" id="edge22_Node000001_Node000012" title=" " alt="" coords="61,430,75,463,94,505,121,549,155,587,173,600,168,601,152,591,116,552,89,507,70,465,61,435"/>
+<area shape="rect" id="Node000014" href="$structsky_1_1_stats.html#a19aa1a435b9a4d34a7f3270115d2c826" title="Accumulate pointing, focal length and identification errors for one trial." alt="" coords="176,507,302,533"/>
+<area shape="poly" id="edge24_Node000001_Node000014" title=" " alt="" coords="70,430,108,461,155,492,169,500,164,502,152,497,105,466,71,435"/>
+<area shape="rect" id="Node000015" href="$namespacesky.html#aaf7e0ddec6e83ff286a7bd225eed04f9" title="Project stars with simulated noise, dropout, distortion and false detections." alt="" coords="189,304,288,331"/>
+<area shape="poly" id="edge27_Node000001_Node000015" title=" " alt="" coords="69,403,105,372,152,340,177,331,173,335,155,345,108,376,73,406"/>
+<area shape="rect" id="Node000016" href="$classsky_1_1_solver.html#a1b08fd87aa493b7d96c916067b8c7d2c" title="Identify a star field from image detections and estimate the camera pose." alt="" coords="176,683,302,709"/>
+<area shape="poly" id="edge30_Node000001_Node000016" title=" " alt="" coords="60,430,72,472,90,528,118,589,135,618,156,645,172,660,193,675,187,675,169,664,152,648,131,621,113,591,85,530,67,474,59,435"/>
+<area shape="rect" id="Node000018" href="$classsky_1_1_solver.html#adedecdca01a65a7549bfd0f7938783b6" title="Validate and sort stars by magnitude and build a multiscale pattern index." alt="" coords="173,733,305,760"/>
+<area shape="poly" id="edge34_Node000001_Node000018" title=" " alt="" coords="57,430,63,485,77,563,89,605,105,646,127,685,156,719,162,727,157,726,152,723,123,688,100,649,84,607,71,564,58,486,57,435"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="413,266,409,258,412,248,423,242,441,240,460,243,471,251,466,252,458,248,441,245,425,247,416,252,414,257,419,266"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="207,179,202,170,206,160,218,154,239,152,261,155,274,163,269,164,259,160,239,157,220,159,210,164,207,169,212,178"/>
+<area shape="poly" id="edge11_Node000005_Node000005" title=" " alt="" coords="207,29,202,21,206,11,218,5,239,3,261,5,274,13,269,15,259,10,239,8,220,10,210,15,207,20,212,28"/>
+<area shape="rect" id="Node000006" href="$namespacesky.html#aef3102611c3fd8cd87de4fa04e76ec10" title="Compute Greenwich mean sidereal time." alt="" coords="401,104,480,131"/>
+<area shape="poly" id="edge7_Node000005_Node000006" title=" " alt="" coords="289,54,325,65,398,96,393,98,323,71,291,59"/>
+<area shape="rect" id="Node000007" href="$namespacesky.html#af660fab2016f9b3ee274b85657c309ac" title="Normalize an angle to one positive revolution." alt="" coords="557,129,636,156"/>
+<area shape="poly" id="edge12_Node000005_Node000007" title=" " alt="" coords="291,36,340,35,396,38,454,48,510,66,547,88,577,117,571,118,544,92,508,70,453,53,395,44,340,40,294,41"/>
+<area shape="poly" id="edge8_Node000006_Node000006" title=" " alt="" coords="413,103,409,95,412,86,423,80,441,77,460,80,471,88,466,89,458,85,441,83,425,85,416,89,414,95,419,104"/>
+<area shape="poly" id="edge9_Node000006_Node000007" title=" " alt="" coords="480,121,545,133,540,135,481,126"/>
+<area shape="poly" id="edge10_Node000007_Node000007" title=" " alt="" coords="569,129,565,121,568,111,579,105,597,103,615,105,627,114,621,114,614,110,596,108,581,110,572,115,570,120,574,129"/>
+<area shape="poly" id="edge14_Node000008_Node000006" title=" " alt="" coords="287,115,388,116,384,119,290,120"/>
+<area shape="poly" id="edge16_Node000008_Node000007" title=" " alt="" coords="287,126,372,140,462,144,544,144,539,147,461,149,372,145,289,131"/>
+<area shape="poly" id="edge15_Node000008_Node000008" title=" " alt="" coords="207,104,202,95,206,86,218,79,239,77,261,80,274,88,269,90,259,85,239,83,220,85,210,89,207,95,212,103"/>
+<area shape="poly" id="edge20_Node000010_Node000007" title=" " alt="" coords="459,535,484,512,507,481,527,441,544,398,569,310,583,231,592,174,594,170,588,232,574,312,549,400,532,443,512,484,488,515,462,539"/>
+<area shape="poly" id="edge19_Node000010_Node000010" title=" " alt="" coords="413,536,409,529,412,519,423,513,441,511,460,513,471,522,466,522,458,518,441,516,425,518,416,523,414,528,418,538"/>
+<area shape="rect" id="Node000013" href="$structsky_1_1_camera.html#afd5563bdc1d102e4b2664356faa12166" title="Project a camera vector onto the image plane without clipping to the frame." alt="" coords="375,608,506,635"/>
+<area shape="poly" id="edge23_Node000012_Node000013" title=" " alt="" coords="311,619,362,621,357,622,311,624"/>
+<area shape="poly" id="edge25_Node000014_Node000003" title=" " alt="" coords="286,504,323,492,385,475,380,477,325,497,288,508"/>
+<area shape="poly" id="edge28_Node000015_Node000002" title=" " alt="" coords="288,306,381,290,376,293,290,311"/>
+<area shape="poly" id="edge29_Node000015_Node000015" title=" " alt="" coords="207,304,202,295,206,286,218,279,239,277,261,280,274,288,269,290,259,285,239,283,220,285,210,289,207,295,212,303"/>
+<area shape="poly" id="edge33_Node000016_Node000016" title=" " alt="" coords="207,681,202,674,206,664,218,658,239,656,261,659,274,668,269,667,259,664,239,661,220,663,210,668,207,673,212,683"/>
+<area shape="rect" id="Node000017" href="$namespacesky.html#acf1bca60c238927e4f70f46ba49002b5" title="Visit increasing index quadruples until the visitor accepts one." alt="" coords="385,683,496,709"/>
+<area shape="poly" id="edge31_Node000016_Node000017" title=" " alt="" coords="302,693,372,696,367,696,303,699"/>
+<area shape="poly" id="edge32_Node000017_Node000017" title=" " alt="" coords="413,681,409,674,412,664,423,658,441,656,460,659,471,668,466,667,458,664,441,661,425,663,416,668,414,673,418,683"/>
+</map>

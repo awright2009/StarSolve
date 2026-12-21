@@ -1,0 +1,31 @@
+<map id="sky::wrap" name="sky::wrap">
+<area shape="rect" id="Node000001" title="Normalize an angle to one positive revolution." alt="" coords="487,105,566,132"/>
+<area shape="poly" id="edge21_Node000001_Node000001" title=" " alt="" coords="548,90,541,86,526,84,513,86,506,90,504,96,508,106,503,104,499,97,501,87,511,81,527,79,543,81,553,90"/>
+<area shape="rect" id="Node000002" href="$namespacesky.html#aef3102611c3fd8cd87de4fa04e76ec10" title="Compute Greenwich mean sidereal time." alt="" coords="352,80,431,107"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="469,109,432,103,431,98,475,108"/>
+<area shape="rect" id="Node000003" href="$namespacesky.html#a286c23d6b9d3008195cf38d6a05bb9fe" title="Resolve camera pointing against the observer&#39;s horizon." alt="" coords="172,29,278,56"/>
+<area shape="poly" id="edge13_Node000001_Node000003" title=" " alt="" coords="503,93,475,68,438,46,398,36,356,32,279,36,278,31,356,26,399,31,440,42,478,64,508,94"/>
+<area shape="rect" id="Node000006" href="$namespacesky.html#aee65ec77f6ef5a909c9f08e344411d8e" title="Estimate observer location from the local vertical and sidereal time." alt="" coords="176,104,274,131"/>
+<area shape="poly" id="edge14_Node000001_Node000006" title=" " alt="" coords="469,120,344,121,275,121,274,115,344,116,474,118"/>
+<area shape="rect" id="Node000007" href="$namespacesky.html#a054213783bf75e142c2d6f2456cd565b" title="Express camera orientation as equatorial pointing and image roll." alt="" coords="344,205,439,232"/>
+<area shape="poly" id="edge15_Node000001_Node000007" title=" " alt="" coords="497,141,412,207,410,203,492,143"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="413,65,406,61,392,59,378,61,371,65,369,71,373,80,368,79,364,71,367,62,376,56,392,53,408,56,418,65"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="335,78,271,59,271,54,340,76"/>
+<area shape="poly" id="edge9_Node000002_Node000006" title=" " alt="" coords="334,102,275,113,273,108,339,100"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="252,15,243,10,225,8,208,10,198,15,196,20,201,29,196,29,191,21,194,11,206,5,225,3,245,5,257,14"/>
+<area shape="rect" id="Node000004" href="$main_8cpp.html#a4e819b436320a9b162812e04919919ae" title="Print solve statistics, annotate the image and write optional JSON results." alt="" coords="28,192,83,219"/>
+<area shape="poly" id="edge5_Node000003_Node000004" title=" " alt="" coords="157,66,155,70,138,87,129,104,108,144,70,193,66,190,103,141,124,101,134,84,152,66,161,62"/>
+<area shape="rect" id="Node000005" href="$namespacesky.html#aca1a75334fa69b4926322c8ad8afb7d2" title="Run synthetic solve and navigation checks against known answers." alt="" coords="5,104,106,131"/>
+<area shape="poly" id="edge7_Node000003_Node000005" title=" " alt="" coords="166,64,155,70,84,106,80,101,153,66,170,60"/>
+<area shape="poly" id="edge6_Node000004_Node000004" title=" " alt="" coords="83,177,74,173,55,171,38,173,29,177,26,183,31,191,26,192,21,183,25,174,36,168,56,165,76,168,88,176"/>
+<area shape="poly" id="edge8_Node000005_Node000005" title=" " alt="" coords="83,90,74,85,55,83,38,85,29,89,26,95,31,103,26,104,21,95,25,86,36,80,56,77,76,80,88,88"/>
+<area shape="poly" id="edge11_Node000006_Node000004" title=" " alt="" coords="183,141,85,194,82,189,184,136"/>
+<area shape="poly" id="edge12_Node000006_Node000005" title=" " alt="" coords="158,119,107,120,105,115,162,116"/>
+<area shape="poly" id="edge10_Node000006_Node000006" title=" " alt="" coords="252,89,243,85,225,83,208,85,198,89,196,95,201,104,196,103,191,95,194,86,206,80,225,77,245,80,257,89"/>
+<area shape="poly" id="edge19_Node000007_Node000004" title=" " alt="" coords="328,219,83,209,83,204,329,214"/>
+<area shape="poly" id="edge20_Node000007_Node000005" title=" " alt="" coords="328,202,102,134,103,129,331,198"/>
+<area shape="poly" id="edge18_Node000007_Node000007" title=" " alt="" coords="413,190,406,186,392,184,378,186,371,190,369,196,373,206,368,204,364,197,367,187,376,181,392,179,408,181,418,191"/>
+<area shape="rect" id="Node000008" href="$structsky_1_1_photo.html#a6fb3cf402f9c89817032e671a880a6df" title="Save a labeled copy of the photo in source pixel coordinates." alt="" coords="154,256,296,283"/>
+<area shape="poly" id="edge16_Node000007_Node000008" title=" " alt="" coords="333,237,272,258,271,253,328,238"/>
+<area shape="poly" id="edge17_Node000008_Node000004" title=" " alt="" coords="171,252,83,218,84,213,175,248"/>
+</map>

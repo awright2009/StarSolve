@@ -1,3 +1,11 @@
+/**
+ * @file imaging.h
+ * @brief Image loading, star detection, synthetic rendering and annotation interfaces.
+ *
+ * Photo keeps the grayscale detection view separate from the color raster used to
+ * draw results.
+ */
+
 #pragma once
 #include "sky.h"
 #include <opencv2/core.hpp>

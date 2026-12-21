@@ -1,0 +1,7 @@
+<map id="sky::pointing" name="sky::pointing">
+<area shape="rect" id="Node000001" title="Express camera orientation as equatorial pointing and image roll." alt="" coords="5,29,101,56"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="29,29,25,21,28,11,38,5,53,3,70,5,79,14,74,14,68,10,53,8,39,10,32,14,30,20,34,29"/>
+<area shape="rect" id="Node000002" href="$namespacesky.html#af660fab2016f9b3ee274b85657c309ac" title="Normalize an angle to one positive revolution." alt="" coords="149,29,227,56"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="101,40,136,42,131,43,101,45"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="164,28,160,21,163,11,172,5,188,3,204,5,214,15,209,14,202,10,188,8,174,10,167,14,165,20,169,30"/>
+</map>

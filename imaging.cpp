@@ -1,3 +1,11 @@
+/**
+ * @file imaging.cpp
+ * @brief Image preparation, star centroid measurements and labeled output.
+ *
+ * Wide fields use connected components. Dense fields use local peaks. The HERO13
+ * profile maps detections back to the original photo for annotation.
+ */
+
 #include "imaging.h"
 #include "astronomy.h"
 #include <opencv2/imgproc.hpp>
@@ -6,6 +14,13 @@
 #include <map>
 #include <sstream>
 namespace sky {
+/**
+ * @brief Measure local maxima above a smooth background in a dense star field.
+ *
+ * @param[in] gray (`const cv::Mat&`) Single-channel floating-point image.
+ *
+ * @return (`Observations`) Up to 1200 intensity-weighted centroids in decreasing brightness order.
+ */
 Observations detectPeaks(const cv::Mat& gray){
     cv::Mat background,a,maximum;
     cv::GaussianBlur(gray,background,{0,0},12);
@@ -27,9 +42,30 @@ Observations detectPeaks(const cv::Mat& gray){
     if(peaks.size()>1200)peaks.resize(1200);
     return peaks;
 }
+/**
+ * @brief Write the image to disk and report encoding failures.
+ *
+ * @param[in] p (`const std::string&`) Destination PNG path.
+ * @param[in] img (`const cv::Mat&`) Raster to encode.
+ *
+ * @par Return value
+ * None (void).
+ */
 static void writePNG(const std::string& p,const cv::Mat& img){
     if(!cv::imwrite(p,img))throw std::runtime_error("Cannot write PNG");
 }
+/**
+ * @brief Render synthetic observations into a noisy 16-bit test image.
+ *
+ * @param[in] frame (`const Frame&`) Simulated camera and image points.
+ * @param[in] seed (`unsigned`) Random seed for noise and pixel defects.
+ * @param[in] path (`const std::string&`) Destination PNG path.
+ * @param[in] noise (`double`) Background standard deviation in sensor counts.
+ * @param[in] hot (`int`) Number of random saturated pixel placements.
+ *
+ * @par Return value
+ * None (void).
+ */
 void render(const Frame& frame,unsigned seed,const std::string& path,double noise,int hot){
     cv::RNG rng(seed+1ull);
     cv::Mat img(frame.truth.height,frame.truth.width,CV_32F);
@@ -46,6 +82,14 @@ void render(const Frame& frame,unsigned seed,const std::string& path,double nois
     img.convertTo(img,CV_16U);
     writePNG(path,img);
 }
+/**
+ * @brief Select a sample quantile by partitioning the input in place.
+ *
+ * @param[in,out] a (`std::vector<float>&`) Nonempty sample buffer reordered during selection.
+ * @param[in] p (`double`) Fractional rank from zero to one.
+ *
+ * @return (`double`) Value at the rounded-down rank.
+ */
 static double percentile(std::vector<float>& a,double p){
     auto i=a.begin()+size_t((a.size()-1)*p);
     std::nth_element(a.begin(),i,a.end());
@@ -53,6 +97,14 @@ static double percentile(std::vector<float>& a,double p){
 }
 // Empirical HERO13 Black 8:7 photo profile. Use the same mapping for
 // inverse image sampling and for projecting measured stars onto the JPEG.
+/**
+ * @brief Map a detection pixel to the source photo using the active lens profile.
+ *
+ * @param[in] u (`double`) Detection view column in pixels.
+ * @param[in] v (`double`) Detection view row in pixels.
+ *
+ * @return (`cv::Point2f`) Source pixel coordinates, unchanged for ordinary photos.
+ */
 cv::Point2f Photo::sourcePoint(double u,double v)const{
     if(!goPro)return {float(u),float(v)};
     float x=(float(u)-599.5f)*(2200.f/1200.f);
@@ -66,6 +118,12 @@ cv::Point2f Photo::sourcePoint(double u,double v)const{
     return {2783.5f+x*scale,2435.5f+y*scale};
 }
 
+/**
+ * @brief Load the annotation raster and construct the grayscale detection view.
+ *
+ * @param[in] path (`const std::string&`) Input image path.
+ * @param[in] preprocess (`bool`) Rectify the central field of a 5568 by 4872 HERO13 image for detection.
+ */
 Photo::Photo(const std::string& path,bool preprocess):goPro(preprocess){
     cv::Mat raw=cv::imread(path,cv::IMREAD_UNCHANGED);
     if(raw.empty())throw std::runtime_error("Unreadable image");
@@ -95,6 +153,13 @@ Photo::Photo(const std::string& path,bool preprocess):goPro(preprocess){
         raw.convertTo(color,CV_8U,scale,3-black*scale);
     }
 }
+/**
+ * @brief Measure compact connected sources above the estimated sky background.
+ *
+ * @param[in] threshold (`double`) Detection threshold in robust noise standard deviations.
+ *
+ * @return (`Observations`) Up to 1000 centroids sorted by decreasing integrated brightness.
+ */
 Observations Photo::detect(double threshold)const{
     cv::Mat bg,res,mask,labels,stats,centers;
     cv::GaussianBlur(gray,bg,{0,0},15);
@@ -125,6 +190,22 @@ Observations Photo::detect(double threshold)const{
     if(out.size()>1000)out.resize(1000);
     return out;
 }
+/**
+ * @brief Save a labeled copy of the photo in source pixel coordinates.
+ *
+ * @param[in] path (`const std::string&`) Destination PNG path.
+ * @param[in] s (`const Solution&`) Solve status, orientation and star matches.
+ * @param[in] cat (`const Catalog&`) Catalog addressed by the matches.
+ * @param[in] obs (`const Observations&`) Centroids addressed by the matches.
+ * @param[in] limit (`int`) Maximum number of star labels.
+ * @param[in] mag (`bool`) Append apparent magnitudes to labels.
+ * @param[in] unnamed (`bool`) Allow identifiers when proper names are unavailable.
+ * @param[in] lines (`const std::string&`) Optional file of star identifier pairs to connect.
+ * @param[in] panel (`std::vector<std::string>`) Status lines to draw beneath the verification heading.
+ *
+ * @par Return value
+ * None (void).
+ */
 void Photo::annotate(const std::string& path,const Solution& s,const Catalog& cat,const Observations& obs,
                      int limit,bool mag,bool unnamed,const std::string& lines,std::vector<std::string> panel)const{
     cv::Mat img=color.clone();

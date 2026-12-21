@@ -1,0 +1,29 @@
+<map id="catalog.cpp" name="catalog.cpp">
+<area shape="rect" id="Node000001" title="Catalog import and binary storage for the wide&#45;field solver." alt="" coords="524,5,612,32"/>
+<area shape="rect" id="Node000002" href="$sky_8h.html" title="Public types and interfaces for plate solving and synthetic observations." alt="" coords="383,80,436,107"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="543,32,451,76,449,71,538,33"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="460,80,525,107"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="557,31,517,72,515,67,553,34"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="548,80,588,107"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="570,31,570,66,566,63,566,35"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="611,80,680,107"/>
+<area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="582,30,624,70,619,69,581,35"/>
+<area shape="rect" id="Node000014" title=" " alt="" coords="704,80,782,107"/>
+<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="599,30,701,74,695,74,598,35"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,155,102,181"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="383,103,118,156,117,151,382,97"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="125,155,240,181"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="386,103,237,152,236,147,380,103"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="264,155,318,181"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="391,107,325,149,323,144,386,108"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="342,155,400,181"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="405,106,386,143,383,139,400,109"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="423,155,473,181"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="418,105,437,142,432,140,415,110"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="498,155,558,181"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="431,105,497,147,492,146,429,110"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="582,155,640,181"/>
+<area shape="poly" id="edge8_Node000002_Node000009" title=" " alt="" coords="437,102,570,151,565,151,436,107"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="663,155,737,181"/>
+<area shape="poly" id="edge9_Node000002_Node000010" title=" " alt="" coords="436,101,449,104,547,128,650,154,645,154,546,134,447,109,436,106"/>
+</map>

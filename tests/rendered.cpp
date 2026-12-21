@@ -1,3 +1,11 @@
+/**
+ * @file rendered.cpp
+ * @brief End-to-end tests using rendered star images and negative controls.
+ *
+ * Exercise rendering, image detection and blind solving together and compare the
+ * estimated pose and identifications with known truth.
+ */
+
 #include "imaging.h"
 #include <filesystem>
 #include <iostream>
@@ -6,6 +14,14 @@
 namespace sky {
 // Image-only solve. Ground truth is used after detection to score isolated
 // centroids. Merged sources that cannot be associated uniquely count as misses.
+/**
+ * @brief Measure pose and identification accuracy on rendered frames.
+ *
+ * @param[in] count (`int`) Number of positive frames.
+ * @param[in] seed (`unsigned`) Seed for reproducible catalog and image generation.
+ *
+ * @return (`int`) Zero on success or one for a false acceptance, excessive error or solve rate below 90 percent.
+ */
 int runRendered(int count,unsigned seed){
     Solver solver(generateCatalog(seed));
     auto begin=std::chrono::steady_clock::now();

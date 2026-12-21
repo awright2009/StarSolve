@@ -1,0 +1,10 @@
+<map id="sky::associate" name="sky::associate">
+<area shape="rect" id="Node000001" title="Assign detections to projected stars in order of increasing residual." alt="" coords="5,29,112,56"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="33,29,29,21,32,11,42,5,59,3,76,5,87,14,81,14,74,10,58,8,44,10,36,14,34,20,38,29"/>
+<area shape="rect" id="Node000002" href="$namespacesky.html#a06a67c951411ed27d8c6c7180a15de9e" title="Measure all distinct pairs in a four&#45;ray pattern." alt="" coords="160,29,245,56"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="112,40,147,42,141,43,112,45"/>
+<area shape="poly" id="edge5_Node000002_Node000002" title=" " alt="" coords="179,28,175,21,178,11,187,5,202,3,219,5,228,15,223,14,216,10,202,8,189,10,182,14,180,20,184,30"/>
+<area shape="rect" id="Node000003" href="$namespacesky.html#ace67cf312ef33e36aac1d185d4880b09" title="Measure the smaller angle between two directions." alt="" coords="293,29,374,56"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="245,40,280,43,275,43,245,45"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="310,28,306,21,309,11,319,5,334,3,350,5,359,15,354,13,348,10,334,8,320,10,313,14,312,20,315,30"/>
+</map>

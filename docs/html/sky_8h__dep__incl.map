@@ -1,0 +1,30 @@
+<map id="sky.h" name="sky.h">
+<area shape="rect" id="Node000001" title="Public types and interfaces for plate solving and synthetic observations." alt="" coords="641,5,693,32"/>
+<area shape="rect" id="Node000002" href="$astronomy_8h.html" title="Sidereal time, celestial pointing and local sky coordinates." alt="" coords="250,80,342,107"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="623,30,344,86,342,80,628,26"/>
+<area shape="rect" id="Node000007" href="$catalog_8cpp.html" title="Catalog import and binary storage for the wide&#45;field solver." alt="" coords="672,80,760,107"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="685,43,710,80,705,79,683,48"/>
+<area shape="rect" id="Node000008" href="$deep_8h.html" title="Narrow&#45;field search interface and result ownership." alt="" coords="588,80,648,107"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="652,44,628,82,625,77,648,47"/>
+<area shape="rect" id="Node000010" href="$imaging_8h.html" title="Image loading, star detection, synthetic rendering and annotation interfaces." alt="" coords="430,80,507,107"/>
+<area shape="poly" id="edge10_Node000001_Node000010" title=" " alt="" coords="629,34,504,82,502,77,624,36"/>
+<area shape="rect" id="Node000012" href="$solver_8cpp.html" title="Four&#45;star pattern matching, camera fitting and solution verification." alt="" coords="785,80,866,107"/>
+<area shape="poly" id="edge14_Node000001_Node000012" title=" " alt="" coords="708,36,801,79,795,79,707,41"/>
+<area shape="rect" id="Node000013" href="$synthetic_8cpp.html" title="Repeatable synthetic catalogs and simulated star observations." alt="" coords="891,80,990,107"/>
+<area shape="poly" id="edge15_Node000001_Node000013" title=" " alt="" coords="709,28,895,79,890,80,708,34"/>
+<area shape="rect" id="Node000003" href="$imaging_8cpp.html" title="Image preparation, star centroid measurements and labeled output." alt="" coords="312,155,403,181"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="318,116,350,155,344,154,316,121"/>
+<area shape="rect" id="Node000004" href="$navigation_8h.html" title="Timestamp conversion and precession for observation&#45;time pointing." alt="" coords="5,155,97,181"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="239,114,95,157,93,152,240,109"/>
+<area shape="rect" id="Node000006" href="$synthetic__tests_8cpp.html" title="Regression checks for blind solving, known focal lengths and navigation." alt="" coords="120,155,288,181"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="271,115,222,156,219,152,266,118"/>
+<area shape="rect" id="Node000005" href="$main_8cpp.html" title="Command&#45;line entry point for image solving, catalog import and tests." alt="" coords="403,229,478,256"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="112,179,404,232,402,237,112,185"/>
+<area shape="poly" id="edge9_Node000008_Node000005" title=" " alt="" coords="628,120,632,152,630,168,623,183,608,199,592,211,554,229,514,239,478,244,478,238,513,234,552,224,589,207,605,195,618,180,625,167,627,152,625,124"/>
+<area shape="rect" id="Node000009" href="$deep_8cpp.html" title="Narrow&#45;field recognition using the SSDEEP01 star index." alt="" coords="683,155,758,181"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="649,113,705,154,700,154,647,119"/>
+<area shape="poly" id="edge11_Node000010_Node000003" title=" " alt="" coords="439,114,378,156,376,152,434,116"/>
+<area shape="poly" id="edge12_Node000010_Node000005" title=" " alt="" coords="465,121,445,230,441,227,461,124"/>
+<area shape="rect" id="Node000011" href="$rendered_8cpp.html" title="End&#45;to&#45;end tests using rendered star images and negative controls." alt="" coords="478,155,608,181"/>
+<area shape="poly" id="edge13_Node000010_Node000011" title=" " alt="" coords="493,115,533,155,528,154,491,120"/>
+</map>
