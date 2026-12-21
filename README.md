@@ -68,4 +68,4 @@ The included deep.bin is ready to use. For a rebuild, download the two AT-HYG 3.
 
 ## Download
 
-ai.awright2009.com has the processed bin files and windows executables
+http://ai.awright2009.com has the processed bin files and windows executables
