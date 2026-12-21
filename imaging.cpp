@@ -106,7 +106,7 @@ static double percentile(std::vector<float>& a,double p){
  * @return (`cv::Point2f`) Source pixel coordinates, unchanged for ordinary photos.
  */
 cv::Point2f Photo::sourcePoint(double u,double v)const{
-    if(!goPro)return {float(u),float(v)};
+    if(!goPro||fullFrame)return {float(u),float(v)};
     float x=(float(u)-599.5f)*(2200.f/1200.f);
     float y=(float(v)-599.5f)*(2200.f/1200.f);
     float dx=x/2276.f,dy=y/2276.f;
@@ -189,6 +189,34 @@ Observations Photo::detect(double threshold)const{
     std::sort(out.begin(),out.end(),[](auto& a,auto& b){return a.brightness>b.brightness;});
     if(out.size()>1000)out.resize(1000);
     return out;
+}
+/**
+ * @brief Detect stars over the complete HERO13 photo and refine the lens and pose.
+ *
+ * @param[in,out] seed (Solution&) Central solution replaced only on success.
+ * @param[in] cat (const Catalog&) Wide-field reference stars.
+ * @param[in,out] obs (Observations&) Central detections replaced by source pixels on success.
+ * @param[in] threshold (double) Detection threshold in noise standard deviations.
+ * @return (bool) True when the full-frame solution is verified.
+ */
+bool Photo::expand(Solution& seed,const Catalog& cat,Observations& obs,double threshold){
+    if(!goPro||fullFrame||!seed.solved||seed.ambiguous)return false;
+    Photo view=*this;
+    cv::Mat small;
+    cv::resize(color,small,cv::Size(),.5,.5,cv::INTER_AREA);
+    view.gray.release();
+    cv::cvtColor(small,view.gray,cv::COLOR_BGR2GRAY);
+    view.gray.convertTo(view.gray,CV_32F);
+    auto points=view.detect(threshold);
+    for(auto& p:points){p.x=2*p.x+.5;p.y=2*p.y+.5;p.radius*=2;}
+    // Approximate native profile from the 8:7 sequence. Each fit estimates
+    // the actual center, focal length and radial coefficient from the stars.
+    Camera lens(color.cols,color.rows);
+    lens.cx+=1.8;lens.cy+=2.25;lens.focalPixels=2283;lens.k1=.005;
+    if(!extendField(seed,cat,points,lens))return false;
+    obs=std::move(points);
+    fullFrame=true;
+    return true;
 }
 /**
  * @brief Save a labeled copy of the photo in source pixel coordinates.

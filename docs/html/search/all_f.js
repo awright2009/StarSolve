@@ -7,13 +7,14 @@ var searchData=
   ['main_4',['main',['../main_8cpp.html#acaf2b06df9da0b6f86f4d70c5e3f2255',1,'main.cpp']]],
   ['main_2ecpp_5',['main.cpp',['../main_8cpp.html',1,'']]],
   ['maps_6',['maps',['../namespacepreprocess__test.html#ad0ce1671e2800e969b38ce6b49fa2060',1,'preprocess_test']]],
-  ['match_7',['Match',['../structsky_1_1_match.html',1,'sky']]],
-  ['matches_8',['matches',['../structsky_1_1_solution.html#af8a96473fd2f0a94fa7313186714f3e3',1,'sky::Solution::matches'],['../structsky_1_1_stats.html#ae56fd27c9c8ed9ab0ea00a283da3f549',1,'sky::Stats::matches']]],
-  ['maxbright_9',['maxBright',['../structsky_1_1_options.html#a1c9b980b8e39a247db67e3ec1e03d170',1,'sky::Options']]],
-  ['maxfocal_10',['maxFocal',['../structsky_1_1_stats.html#ac21285925fcfb0a7575b96dc7f80a33f',1,'sky::Stats']]],
-  ['maxfov_11',['maxFov',['../structsky_1_1_options.html#a8ce31d842948d8a5a2daa181643d02a1',1,'sky::Options']]],
-  ['maxrot_12',['maxRot',['../structsky_1_1_stats.html#aa04d5b6072e373f40af3a7792b2f915f',1,'sky::Stats']]],
-  ['minfov_13',['minFov',['../structsky_1_1_options.html#ae1d9ea0d31ff8808c4a64ec702192d20',1,'sky::Options']]],
-  ['mirror_14',['mirror',['../struct_args.html#ac525c42042b42f59411b550fc27e0e11',1,'Args']]],
-  ['mirrored_15',['mirrored',['../namespaceintegration.html#a4fa68986375b2ed6ff80d90789efe3be',1,'integration']]]
+  ['masked_7',['masked',['../namespacepreprocess__test.html#ad4e60ca03d4780d144e9c49ba5234147',1,'preprocess_test']]],
+  ['match_8',['Match',['../structsky_1_1_match.html',1,'sky']]],
+  ['matches_9',['matches',['../structsky_1_1_solution.html#af8a96473fd2f0a94fa7313186714f3e3',1,'sky::Solution::matches'],['../structsky_1_1_stats.html#ae56fd27c9c8ed9ab0ea00a283da3f549',1,'sky::Stats::matches']]],
+  ['maxbright_10',['maxBright',['../structsky_1_1_options.html#a1c9b980b8e39a247db67e3ec1e03d170',1,'sky::Options']]],
+  ['maxfocal_11',['maxFocal',['../structsky_1_1_stats.html#ac21285925fcfb0a7575b96dc7f80a33f',1,'sky::Stats']]],
+  ['maxfov_12',['maxFov',['../structsky_1_1_options.html#a8ce31d842948d8a5a2daa181643d02a1',1,'sky::Options']]],
+  ['maxrot_13',['maxRot',['../structsky_1_1_stats.html#aa04d5b6072e373f40af3a7792b2f915f',1,'sky::Stats']]],
+  ['minfov_14',['minFov',['../structsky_1_1_options.html#ae1d9ea0d31ff8808c4a64ec702192d20',1,'sky::Options']]],
+  ['mirror_15',['mirror',['../struct_args.html#ac525c42042b42f59411b550fc27e0e11',1,'Args']]],
+  ['mirrored_16',['mirrored',['../namespaceintegration.html#a4fa68986375b2ed6ff80d90789efe3be',1,'integration']]]
 ];

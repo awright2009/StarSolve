@@ -1,4 +1,9 @@
 <map id="sky::calibrate" name="sky::calibrate">
-<area shape="rect" id="Node000001" title="Jointly fit pose, focal length, principal point and radial distortion." alt="" coords="5,29,105,56"/>
-<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="70,14,65,10,55,8,45,10,40,14,39,20,42,29,37,29,34,20,36,11,43,5,55,3,67,5,75,14"/>
+<area shape="rect" id="Node000001" title="Jointly fit pose, focal length, principal point and radial distortion." alt="" coords="353,29,452,56"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="428,13,420,10,403,8,387,10,378,15,376,20,380,30,375,28,371,21,374,11,385,5,403,3,422,5,433,15"/>
+<area shape="rect" id="Node000002" href="$namespacesky.html#ab8e70bbe7219cb1afd372f4e04f3143e" title="Refit a verified central pose using detections across a larger raster." alt="" coords="188,29,305,56"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="335,43,306,45,306,40,340,43"/>
+<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="271,14,263,10,246,8,230,10,222,15,220,20,224,30,219,28,214,21,218,11,229,5,246,3,265,5,277,15"/>
+<area shape="rect" id="Node000003" href="$structsky_1_1_photo.html#ae4171b3ca18d20e7adaca33e9012f3a7" title="Detect stars over the complete HERO13 photo and refine the lens and pose." alt="" coords="5,29,140,56"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="169,43,140,45,140,40,174,42"/>
 </map>

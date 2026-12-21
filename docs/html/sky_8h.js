@@ -16,6 +16,7 @@ var sky_8h =
     [ "sky::Q", "namespacesky.html#a9ebb28c9f926caf353aefc8e652b6e71", null ],
     [ "sky::V", "namespacesky.html#a57c0d2cb5b7e6419e144a65217891c36", null ],
     [ "sky::angle", "namespacesky.html#ace67cf312ef33e36aac1d185d4880b09", null ],
+    [ "sky::extendField", "namespacesky.html#ab8e70bbe7219cb1afd372f4e04f3143e", null ],
     [ "sky::generateCatalog", "namespacesky.html#abd4ae37a95eef96aa4997add6af34a4d", null ],
     [ "sky::runTests", "namespacesky.html#aca1a75334fa69b4926322c8ad8afb7d2", null ],
     [ "sky::simulate", "namespacesky.html#aaf7e0ddec6e83ff286a7bd225eed04f9", null ],

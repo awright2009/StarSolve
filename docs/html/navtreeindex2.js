@@ -1,5 +1,16 @@
 var NAVTREEINDEX2 =
 {
+"structsky_1_1_stats.html#ac94020c618fb2e4c038efcf36205f5a0":[3,0,0,16,2],
+"structsky_1_1_stats.html#ad5c17ad5c47beed214f93112ccd0753c":[2,0,6,17,0],
+"structsky_1_1_stats.html#ad5c17ad5c47beed214f93112ccd0753c":[3,0,0,16,0],
+"structsky_1_1_stats.html#ae56fd27c9c8ed9ab0ea00a283da3f549":[2,0,6,17,4],
+"structsky_1_1_stats.html#ae56fd27c9c8ed9ab0ea00a283da3f549":[3,0,0,16,4],
+"structsky_1_1_stats.html#aed48e89c1e081e4ee3b6f5122884a3a2":[2,0,6,17,10],
+"structsky_1_1_stats.html#aed48e89c1e081e4ee3b6f5122884a3a2":[3,0,0,16,10],
+"structsky_1_1_stats.html#aee624359f42dd82f5bbda0b48ffb8433":[2,0,6,17,12],
+"structsky_1_1_stats.html#aee624359f42dd82f5bbda0b48ffb8433":[3,0,0,16,12],
+"structsky_1_1_stats.html#af4245207aaec839d80bd13b2da41a35a":[2,0,6,17,11],
+"structsky_1_1_stats.html#af4245207aaec839d80bd13b2da41a35a":[3,0,0,16,11],
 "structsky_1_1anonymous__namespace_02deep_8cpp_03_1_1_entry.html":[2,0,6,1,0],
 "structsky_1_1anonymous__namespace_02deep_8cpp_03_1_1_entry.html":[3,0,0,0,0],
 "structsky_1_1anonymous__namespace_02deep_8cpp_03_1_1_entry.html#a06e47e6bfd4c8dc6a47a6b28178065b9":[2,0,6,1,0,1],

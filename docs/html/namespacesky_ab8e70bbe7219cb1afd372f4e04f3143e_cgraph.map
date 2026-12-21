@@ -1,0 +1,19 @@
+<map id="sky::extendField" name="sky::extendField">
+<area shape="rect" id="Node000001" title="Refit a verified central pose using detections across a larger raster." alt="" coords="5,104,123,131"/>
+<area shape="poly" id="edge9_Node000001_Node000001" title=" " alt="" coords="36,104,31,95,35,86,46,80,64,77,83,80,95,88,90,89,82,85,64,83,48,85,39,89,37,95,41,103"/>
+<area shape="rect" id="Node000002" href="$namespacesky.html#afba9fdf56134bc6fcee100113f8ebe8b" title="Assign detections to projected stars in order of increasing residual." alt="" coords="171,29,277,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="93,101,181,61,178,65,96,106"/>
+<area shape="rect" id="Node000005" href="$namespacesky.html#a4f0d115131064e1dc0c10248cec1869e" title="Jointly fit pose, focal length, principal point and radial distortion." alt="" coords="174,104,274,131"/>
+<area shape="poly" id="edge7_Node000001_Node000005" title=" " alt="" coords="122,115,161,116,156,118,124,120"/>
+<area shape="rect" id="Node000006" href="$namespacesky.html#ac2bfd33acaf935733ad75f71ad390867" title="Test the number and spatial spread of matches outside the seed quad." alt="" coords="177,179,270,205"/>
+<area shape="poly" id="edge10_Node000001_Node000006" title=" " alt="" coords="95,129,182,170,177,173,94,134"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="198,28,194,21,197,11,207,5,224,3,241,5,252,14,247,14,239,10,224,8,209,10,201,14,200,20,204,29"/>
+<area shape="rect" id="Node000003" href="$namespacesky.html#a06a67c951411ed27d8c6c7180a15de9e" title="Measure all distinct pairs in a four&#45;ray pattern." alt="" coords="325,29,410,56"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="277,40,312,42,307,43,278,45"/>
+<area shape="poly" id="edge6_Node000003_Node000003" title=" " alt="" coords="344,28,340,21,343,11,353,5,368,3,384,5,394,14,388,14,382,10,368,8,354,10,347,14,346,20,349,30"/>
+<area shape="rect" id="Node000004" href="$namespacesky.html#ace67cf312ef33e36aac1d185d4880b09" title="Measure the smaller angle between two directions." alt="" coords="458,29,540,56"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="410,40,445,42,440,43,411,45"/>
+<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="476,28,472,21,475,11,484,5,499,3,515,5,525,14,520,14,513,10,499,8,486,10,479,14,477,20,481,30"/>
+<area shape="poly" id="edge8_Node000005_Node000005" title=" " alt="" coords="198,103,194,95,197,86,207,80,224,77,241,80,252,89,247,89,239,85,224,83,209,85,201,89,200,95,204,104"/>
+<area shape="poly" id="edge11_Node000006_Node000006" title=" " alt="" coords="199,177,194,170,197,160,207,154,224,152,241,155,252,164,247,163,239,160,224,157,209,159,201,164,200,170,203,179"/>
+</map>

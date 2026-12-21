@@ -282,6 +282,55 @@ static bool calibrate(Solution& s,const Catalog& cat,const Observations& obs){
     }
     return true;
 }
+
+/**
+ * @brief Refit a verified central pose using detections across a larger raster.
+ *
+ * Use progressively smaller association radii. Require independent support
+ * beyond the acquisition field before replacing the original solution.
+ *
+ * @param[in,out] seed (Solution&) Verified pose, unchanged on failure.
+ * @param[in] cat (const Catalog&) Stars used for acquisition.
+ * @param[in] obs (const Observations&) Full-frame detections in source pixels.
+ * @param[in] camera (Camera) Initial lens and geometry of the larger raster.
+ * @return (bool) True if the expanded fit passed verification.
+ */
+bool extendField(Solution& seed,const Catalog& cat,const Observations& obs,Camera camera){
+    if(!seed.solved||seed.ambiguous||obs.size()<30)return false;
+    Solution trial=seed;
+    camera.orientation=seed.camera.orientation;
+    trial.camera=camera;
+    auto& c=trial.camera;
+    Observations points=obs;
+    // calibrate() uses a right-handed camera and unreflected pixels.
+    if(seed.parity<0){
+        for(auto& p:points)p.x=c.width-1-p.x;
+        c.cx=c.width-1-c.cx;
+    }
+    for(double gate:{10.,5.,3.5}){
+        associate(trial,cat,points,gate);
+        if(!calibrate(trial,cat,points))return false;
+    }
+    const double gate=3.5;
+    int visible=associate(trial,cat,points,gate);
+    if(trial.rms>2.0||trial.matches.size()<=seed.matches.size()||
+       c.orientation.angularDistance(camera.orientation)>.5*degree||
+       fabs(c.focalPixels/camera.focalPixels-1)>.03||fabs(c.k1-camera.k1)>.02)return false;
+    Solution outer;
+    outer.camera=c;
+    for(auto m:trial.matches){
+        auto& p=points[m.observedIndex];
+        if(hypot(p.x-camera.cx,p.y-camera.cy)>.70*camera.focalPixels)
+            outer.matches.push_back(m);
+    }
+    const Four none{-1,-1,-1,-1};
+    if(!support(outer,points,none,none,visible,gate))return false;
+    trial.independent=outer.independent;
+    trial.logChance=outer.logChance;
+    if(seed.parity<0){c.cx=c.width-1-c.cx;c.parity=-1;}
+    seed=std::move(trial);
+    return true;
+}
 /**
  * @brief Refine a narrow-field candidate with progressively tighter match radii.
  *

@@ -1,6 +1,8 @@
 <map id="sky::Photo::detect" name="sky::Photo::detect">
-<area shape="rect" id="Node000001" title="Measure compact connected sources above the estimated sky background." alt="" coords="178,29,306,56"/>
-<area shape="rect" id="Node000002" href="$namespacesky.html#ab9f693bb3d613f01d39f0131640d585c" title="Measure pose and identification accuracy on rendered frames." alt="" coords="5,29,130,56"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="159,43,130,45,130,40,164,42"/>
-<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="96,14,87,10,67,8,49,10,40,15,38,20,42,29,37,29,32,21,36,11,48,5,68,3,88,5,101,14"/>
+<area shape="rect" id="Node000001" title="Measure compact connected sources above the estimated sky background." alt="" coords="188,43,316,69"/>
+<area shape="rect" id="Node000002" href="$structsky_1_1_photo.html#ae4171b3ca18d20e7adaca33e9012f3a7" title="Detect stars over the complete HERO13 photo and refine the lens and pose." alt="" coords="5,5,140,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="170,40,140,35,140,30,175,39"/>
+<area shape="rect" id="Node000003" href="$namespacesky.html#ab9f693bb3d613f01d39f0131640d585c" title="Measure pose and identification accuracy on rendered frames." alt="" coords="10,80,135,107"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="175,72,135,83,134,78,170,73"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="102,65,92,61,72,59,54,61,44,65,42,71,47,80,41,79,36,71,40,62,52,55,73,53,94,56,107,65"/>
 </map>

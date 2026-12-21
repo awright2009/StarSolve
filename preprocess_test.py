@@ -44,7 +44,7 @@ with tempfile.TemporaryDirectory() as temp:
     ref = folder / "reference.bmp"
     assert cv2.imwrite(str(ref), cv2.remap(src, *maps, cv2.INTER_LINEAR))
     baseline, _ = solve(ref, "baseline")
-    result, png = solve(photo, "profile", "--preprocess")
+    result, png = solve(photo, "profile", "--center-only")
     assert png.shape == src.shape
     assert [result["source_width"], result["source_height"]] == [5568, 4872]
     assert [result["width"], result["height"]] == [1200, 1200]
@@ -58,4 +58,24 @@ with tempfile.TemporaryDirectory() as temp:
         assert abs(x - (xx[j,i] * s[j,i] + 2783.5)) < 2
         assert abs(y - (yy[j,i] * s[j,i] + 2435.5)) < 2
         assert changed[y-20:y+21,x-20:x+21].any()
-    print("GoPro remap and original-frame overlays passed")
+    full, overlay = solve(photo, "full", "--preprocess")
+    assert full["full_frame"] and full["projection"] == "full frame"
+    assert [full["width"], full["height"]] == [5568, 4872]
+    assert len(full["matches"]) > len(result["matches"])
+    assert full["independent"] >= 12 and full["rms_px"] <= 2
+    assert len({m["id"] for m in full["matches"]}) == len(full["matches"])
+    changed = np.any(src != overlay, axis=2)
+    outer = 0
+    for m in full["matches"]:
+        assert abs(m["x"] - m["source_x"]) < .001 and abs(m["y"] - m["source_y"]) < .001
+        x, y = round(m["x"]), round(m["y"])
+        assert changed[max(0,y-25):y+26,max(0,x-25):x+26].any()
+        outer += np.hypot(x-2785, y-2438) > 1600
+    assert outer >= 12
+    # A featureless border cannot support a full-frame fit.
+    masked = np.zeros_like(src)
+    masked[1280:3592,1628:3940] = src[1280:3592,1628:3940]
+    assert cv2.imwrite(str(folder / "masked.bmp"), masked)
+    fallback, _ = solve(folder / "masked.bmp", "fallback", "--preprocess")
+    assert not fallback["full_frame"] and fallback["width"] == 1200
+    print("Center, full-frame, original overlays and unsupported border fallback passed")

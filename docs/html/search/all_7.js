@@ -5,5 +5,7 @@ var searchData=
   ['entry_2',['Entry',['../structsky_1_1anonymous__namespace_02deep_8cpp_03_1_1_entry.html',1,'sky::anonymous_namespace{deep.cpp}']]],
   ['enumerate_3',['enumerate',['../namespacesky.html#acf1bca60c238927e4f70f46ba49002b5',1,'sky']]],
   ['exe_4',['exe',['../namespacepreprocess__test.html#a920262c40101a4b220dcf7c9dda09a0a',1,'preprocess_test.exe'],['../namespaceauto.html#a85e703537eebf1966b4b72e1a02e37e2',1,'auto.exe'],['../namespaceintegration.html#a95314c2f903aa30e0717b1ce0c61e5e5',1,'integration.exe']]],
-  ['exploring_20the_20code_5',['Exploring the code',['../index.html#graphs',1,'']]]
+  ['expand_5',['expand',['../structsky_1_1_photo.html#ae4171b3ca18d20e7adaca33e9012f3a7',1,'sky::Photo']]],
+  ['exploring_20the_20code_6',['Exploring the code',['../index.html#graphs',1,'']]],
+  ['extendfield_7',['extendField',['../namespacesky.html#ab8e70bbe7219cb1afd372f4e04f3143e',1,'sky']]]
 ];

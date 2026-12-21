@@ -38,6 +38,7 @@ var namespacesky =
     [ "detectPeaks", "namespacesky.html#a6fb16a0f12f79936f2b6ec668eac5140", null ],
     [ "edges", "namespacesky.html#a06a67c951411ed27d8c6c7180a15de9e", null ],
     [ "enumerate", "namespacesky.html#acf1bca60c238927e4f70f46ba49002b5", null ],
+    [ "extendField", "namespacesky.html#ab8e70bbe7219cb1afd372f4e04f3143e", null ],
     [ "generateCatalog", "namespacesky.html#abd4ae37a95eef96aa4997add6af34a4d", null ],
     [ "gmst", "namespacesky.html#aef3102611c3fd8cd87de4fa04e76ec10", null ],
     [ "horizontal", "namespacesky.html#a286c23d6b9d3008195cf38d6a05bb9fe", null ],

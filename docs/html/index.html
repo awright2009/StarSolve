@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">StarSolve<span id="projectnumber">&#160;0.4</span>
+   <div id="projectname">StarSolve<span id="projectnumber">&#160;0.5</span>
    </div>
    <div id="projectbrief">Offline wide-field and narrow-field plate solving</div>
   </td>
@@ -117,13 +117,13 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('index.html',''
 <h1 class="doxsection"><a class="anchor" id="pipeline"></a>
 From photograph to solution</h1>
 <div class="dotgraph">
-<iframe scrolling="no" loading="lazy" frameborder="0" src="dot_inline_dotgraph_64f18f933915c60282a230c15c5a4455.svg" width="490" height="635"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<iframe scrolling="no" loading="lazy" frameborder="0" src="dot_inline_dotgraph_fc5a397a7b5abc105610d475e4cf8af3.svg" width="570" height="742"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 <p>The command line tries the deep index only after an unambiguous miss with the default catalogs on a real image without preprocessing. Both searches check their own candidate poses against stars outside the seed quad. Check <a class="el" href="structsky_1_1_solution.html#a7c4d2d8f186792b6df751cc4b4a205bc">sky::Solution::solved</a> and <a class="el" href="structsky_1_1_solution.html#a323b53aaf7c1ec61ff45b02edd15928b">sky::Solution::ambiguous</a> before using a pose.</p>
 <h1 class="doxsection"><a class="anchor" id="coordinates"></a>
 Coordinates and identifiers</h1>
 <ul>
 <li>A camera quaternion rotates camera rays into celestial directions. Image x increases to the right and y increases downwards.</li>
-<li>With &ndash;preprocess, use x and y for the rectified detection view and source_x and source_y for the original HERO13 photograph.</li>
+<li>With &ndash;preprocess, <a class="el" href="structsky_1_1_photo.html#ae4171b3ca18d20e7adaca33e9012f3a7" title="Detect stars over the complete HERO13 photo and refine the lens and pose.">sky::Photo::expand()</a> attempts to extend the central pose to the entire photograph. Check full_frame before interpreting x and y. On fallback they describe the rectified center. The source_x and source_y fields always refer to the original HERO13 photograph.</li>
 <li><a class="el" href="structsky_1_1_match.html">sky::Match</a> stores indices into the observations and the active catalog. Use <a class="el" href="classsky_1_1_solver.html#a7ba164d7b41a4eff1728f4040ae92b69" title="Access the stars referenced by solution matches.">sky::Solver::catalog()</a> for wide matches and <a class="el" href="structsky_1_1_deep_result.html#a21ce2991a480d5fe09fea3d63dc1844f">sky::DeepResult::stars</a> for deep matches. Use <a class="el" href="structsky_1_1_catalog_star.html#aab4c9eaae518a07c310e39a503683e84">sky::CatalogStar::id</a> to identify a star within the same catalog across different orderings.</li>
 </ul>
 <h1 class="doxsection"><a class="anchor" id="graphs"></a>

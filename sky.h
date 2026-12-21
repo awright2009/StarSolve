@@ -145,6 +145,7 @@ public:
      */
     const Catalog& catalog()const{return stars;}
 };
+bool extendField(Solution& seed,const Catalog& cat,const Observations& obs,Camera camera);
 struct Simulation {
     double fov=60*degree,noise=.5,dropout=.2,logFluxNoise=.18,distortion=0,dx=0,dy=0;
     int falseStars=10;

@@ -1,0 +1,6 @@
+<map id="sky::extendField" name="sky::extendField">
+<area shape="rect" id="Node000001" title="Refit a verified central pose using detections across a larger raster." alt="" coords="188,29,305,56"/>
+<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="274,14,266,10,246,8,228,10,219,15,216,20,221,30,216,28,211,21,215,11,227,5,246,3,267,5,280,15"/>
+<area shape="rect" id="Node000002" href="$structsky_1_1_photo.html#ae4171b3ca18d20e7adaca33e9012f3a7" title="Detect stars over the complete HERO13 photo and refine the lens and pose." alt="" coords="5,29,140,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="169,43,140,45,140,40,174,42"/>
+</map>

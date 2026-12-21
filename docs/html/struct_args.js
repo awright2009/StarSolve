@@ -1,5 +1,6 @@
 var struct_args =
 [
+    [ "centerOnly", "struct_args.html#af44fff334414caa3c3fc02dbe60753d7", null ],
     [ "csv", "struct_args.html#a11a943551314b28d4d55e9f9590d0ab4", null ],
     [ "custom", "struct_args.html#a2490266c034a449999301afee4e97f7e", null ],
     [ "deep", "struct_args.html#af47590e481012be2a58038cb835b47a5", null ],

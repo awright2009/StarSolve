@@ -1,0 +1,5 @@
+<map id="sky::Photo::Photo" name="sky::Photo::Photo">
+<area shape="rect" id="Node000001" title="Load the annotation raster and construct the grayscale detection view." alt="" coords="188,5,314,32"/>
+<area shape="rect" id="Node000002" href="$structsky_1_1_photo.html#ae4171b3ca18d20e7adaca33e9012f3a7" title="Detect stars over the complete HERO13 photo and refine the lens and pose." alt="" coords="5,5,140,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="169,19,140,21,140,16,174,18"/>
+</map>

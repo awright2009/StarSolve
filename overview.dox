@@ -25,7 +25,10 @@
  *   wide -> deep [label="eligible miss"]
  *   wide -> verify
  *   deep -> verify
- *   verify -> output [label="status and matches"]
+ *   full [label="Full-frame detection and lens fit"]
+ *   verify -> full [label="verified HERO13 center"]
+ *   full -> output [label="full fit or center fallback"]
+ *   verify -> output [label="other modes"]
  *   raster -> output
  * }
  * @enddot
@@ -40,8 +43,10 @@
  *
  * - A camera quaternion rotates camera rays into celestial directions.
  *   Image x increases to the right and y increases downwards.
- * - With --preprocess, use x and y for the rectified detection view and
- *   source_x and source_y for the original HERO13 photograph.
+ * - With --preprocess, sky::Photo::expand() attempts to extend the central pose
+ *   to the entire photograph. Check full_frame before interpreting x and y.
+ *   On fallback they describe the rectified center. The source_x and source_y
+ *   fields always refer to the original HERO13 photograph.
  * - sky::Match stores indices into the observations and the active catalog.
  *   Use sky::Solver::catalog() for wide matches and sky::DeepResult::stars
  *   for deep matches. Use sky::CatalogStar::id to identify a star within

@@ -1,10 +1,15 @@
 <map id="sky::support" name="sky::support">
-<area shape="rect" id="Node000001" title="Test the number and spatial spread of matches outside the seed quad." alt="" coords="406,37,499,64"/>
-<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="477,21,469,18,453,16,437,18,429,22,427,28,431,38,426,36,422,29,425,19,436,13,453,11,471,13,482,23"/>
-<area shape="rect" id="Node000002" href="$namespacesky.html#abb2eba2dd495bb713cb0940992b0b409" title="Refine a narrow&#45;field candidate with progressively tighter match radii." alt="" coords="245,37,358,64"/>
-<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="388,51,359,53,358,48,393,51"/>
-<area shape="poly" id="edge5_Node000002_Node000002" title=" " alt="" coords="325,22,318,18,301,16,286,18,278,22,276,28,280,38,275,36,270,29,274,19,284,13,301,11,320,13,331,23"/>
-<area shape="rect" id="Node000003" href="$namespacesky_1_1anonymous__namespace_02deep_8cpp_03.html#a1b1e5e61574baf970e768cebe5e8bdbf" title="Search the quad bins for a field supported by independent observations." alt="" coords="5,29,197,72"/>
-<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="226,51,197,53,197,48,232,50"/>
-<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="132,14,121,10,101,8,82,10,71,15,66,21,68,30,63,28,61,19,68,10,81,5,101,3,123,5,137,14"/>
+<area shape="rect" id="Node000001" title="Test the number and spatial spread of matches outside the seed quad." alt="" coords="410,68,503,95"/>
+<area shape="poly" id="edge4_Node000001_Node000001" title=" " alt="" coords="481,52,473,49,457,47,441,49,433,53,431,59,435,69,430,66,425,59,429,50,439,44,457,41,475,44,486,53"/>
+<area shape="rect" id="Node000002" href="$namespacesky.html#ab8e70bbe7219cb1afd372f4e04f3143e" title="Refit a verified central pose using detections across a larger raster." alt="" coords="245,29,362,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="392,66,359,59,359,54,398,66"/>
+<area shape="rect" id="Node000004" href="$namespacesky.html#abb2eba2dd495bb713cb0940992b0b409" title="Refine a narrow&#45;field candidate with progressively tighter match radii." alt="" coords="247,105,360,132"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="398,96,361,108,360,102,392,97"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="328,14,320,10,303,8,288,10,279,14,277,20,282,30,276,28,272,21,275,11,286,5,303,3,322,5,333,14"/>
+<area shape="rect" id="Node000003" href="$structsky_1_1_photo.html#ae4171b3ca18d20e7adaca33e9012f3a7" title="Detect stars over the complete HERO13 photo and refine the lens and pose." alt="" coords="34,27,168,53"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="227,43,169,44,168,38,232,41"/>
+<area shape="poly" id="edge8_Node000004_Node000004" title=" " alt="" coords="328,90,320,86,303,84,288,86,279,90,277,96,281,106,277,104,272,97,275,87,286,81,303,79,322,81,333,91"/>
+<area shape="rect" id="Node000005" href="$namespacesky_1_1anonymous__namespace_02deep_8cpp_03.html#a1b1e5e61574baf970e768cebe5e8bdbf" title="Search the quad bins for a field supported by independent observations." alt="" coords="5,101,197,144"/>
+<area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="229,120,197,123,197,118,234,120"/>
+<area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="132,86,121,82,101,80,82,82,70,87,66,93,67,101,62,100,61,91,67,82,81,77,101,75,123,77,137,86"/>
 </map>

@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">StarSolve<span id="projectnumber">&#160;0.4</span>
+   <div id="projectname">StarSolve<span id="projectnumber">&#160;0.5</span>
    </div>
    <div id="projectbrief">Offline wide-field and narrow-field plate solving</div>
   </td>
@@ -153,6 +153,8 @@ Functions</h2></td></tr>
 <tr class="memdesc:a66e196337fd6a995787590c8c2039c7c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reduce reprojection error by fitting orientation and optionally focal length.  <br /></td></tr>
 <tr class="memitem:a4f0d115131064e1dc0c10248cec1869e" id="r_a4f0d115131064e1dc0c10248cec1869e"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="namespacesky.html#a4f0d115131064e1dc0c10248cec1869e">sky::calibrate</a> (<a class="el" href="structsky_1_1_solution.html">Solution</a> &amp;s, const <a class="el" href="namespacesky.html#a95109d93b061983b0904b0f3bd9217ee">Catalog</a> &amp;cat, const <a class="el" href="namespacesky.html#ad05b737bc44881ee8830979c5347333b">Observations</a> &amp;obs)</td></tr>
 <tr class="memdesc:a4f0d115131064e1dc0c10248cec1869e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Jointly fit pose, focal length, principal point and radial distortion.  <br /></td></tr>
+<tr class="memitem:ab8e70bbe7219cb1afd372f4e04f3143e" id="r_ab8e70bbe7219cb1afd372f4e04f3143e"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="namespacesky.html#ab8e70bbe7219cb1afd372f4e04f3143e">sky::extendField</a> (<a class="el" href="structsky_1_1_solution.html">Solution</a> &amp;seed, const <a class="el" href="namespacesky.html#a95109d93b061983b0904b0f3bd9217ee">Catalog</a> &amp;cat, const <a class="el" href="namespacesky.html#ad05b737bc44881ee8830979c5347333b">Observations</a> &amp;obs, <a class="el" href="structsky_1_1_camera.html">Camera</a> camera)</td></tr>
+<tr class="memdesc:ab8e70bbe7219cb1afd372f4e04f3143e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Refit a verified central pose using detections across a larger raster.  <br /></td></tr>
 <tr class="memitem:abb2eba2dd495bb713cb0940992b0b409" id="r_abb2eba2dd495bb713cb0940992b0b409"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="namespacesky.html#abb2eba2dd495bb713cb0940992b0b409">sky::verifyDeep</a> (<a class="el" href="structsky_1_1_solution.html">Solution</a> &amp;s, const <a class="el" href="namespacesky.html#a95109d93b061983b0904b0f3bd9217ee">Catalog</a> &amp;cat, const <a class="el" href="namespacesky.html#ad05b737bc44881ee8830979c5347333b">Observations</a> &amp;obs, const <a class="el" href="namespacesky.html#a713da25635cb7a70b56ecb473e41a65d">Four</a> &amp;seed, const <a class="el" href="namespacesky.html#a713da25635cb7a70b56ecb473e41a65d">Four</a> &amp;ref)</td></tr>
 <tr class="memdesc:abb2eba2dd495bb713cb0940992b0b409"><td class="mdescLeft">&#160;</td><td class="mdescRight">Refine a narrow-field candidate with progressively tighter match radii.  <br /></td></tr>
 </table>

@@ -1,4 +1,4 @@
-# StarSolve 0.4 • Windows x64
+# StarSolve 0.5 • Windows x64
 
 Offline blind plate solving for rectilinear sky photos. Extract the entire ZIP and keep StarSolve.exe, opencv_world4100.dll hipparcos.bin and deep.bin together. The included index is ready to use. Windows needs the Microsoft Visual C++ 2015–2022 x64 runtime. No Python, online service or catalog download is required to solve photos.
 
@@ -18,9 +18,13 @@ Run this from the extracted directory using an original 5568 × 4872, 8-bit HERO
 
 This optional profile uses an empirical lens calibration for one shooting mode. It checks the stored dimensions, not EXIF or camera model. Other crops, lenses, orientations or digital stabilization settings may give incorrect results. Leave the flag off for ordinary and telescope photos.
 
-The detector works on a bilinearly rectified 1200 × 1200 central view in memory. Only this region participates in wide-field matching. The annotated PNG retains the original full frame, colors and lens distortion. Stars, labels, connecting lines and orientation markers are placed on that frame. The input file stays unchanged.
+With `--preprocess`, StarSolve first identifies the central 1200 × 1200 rectified view. It then detects stars across the entire photograph at half resolution and maps those measured centroids to native pixels. The second fit adjusts orientation, focal length, optical center and radial distortion. Only measured stars near projected catalog positions can be labeled. The output retains the original full-resolution photograph.
 
-In JSON, width, height, x, y, focal length, FOV, camera center and pixel residuals describe the rectified solve. The extra source_width, source_height and each match's source_x and source_y describe the original raster in zero-based pixels. No raw-image pinhole FOV is implied. Run `python preprocess_test.py StarSolve.exe GPAD1993.JPG` with NumPy and OpenCV Python to check a known solvable frame.
+The fit must improve the match count, meet a 2-pixel RMS limit and have spatially distributed support beyond the central field. If verification fails, the original center result remains available. A successful center solve is required. Use `--center-only` to reproduce the 0.4 behavior. This empirical profile targets the tested HERO13 8:7 mode. Other lens settings may have different distortion.
+
+Check `full_frame` and `projection` in the JSON. For a full fit, width, height, x, y, focal length, optical center, FOV and residuals describe the original frame. The independent count and chance estimate use only outer matches beyond 0.70 times the initial focal length from the nominal center. These matches also participate in fitting. For a center solve, those coordinates and residuals describe the rectified view. In both modes source_x and source_y refer to the original photograph, in zero-based pixels.
+
+Run `python preprocess_test.py StarSolve.exe GPAD1993.JPG` with NumPy and OpenCV Python to check a known solvable frame.
 
 ## First solve
 

@@ -1,6 +1,6 @@
 <map id="sky::solveDeep" name="sky::solveDeep">
 <area shape="rect" id="Node000001" title="Solve a narrow field and optionally test the reflected image." alt="" coords="107,29,219,56"/>
 <area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="183,14,177,10,163,8,150,10,143,14,141,20,144,30,140,28,136,21,138,11,148,5,163,3,179,5,189,15"/>
-<area shape="rect" id="Node000002" href="$main_8cpp.html#a3729c6ad6cff7fd005f7f636b81048f3" title=" " alt="" coords="5,29,59,56"/>
+<area shape="rect" id="Node000002" href="$main_8cpp.html#a6a58464735dcd7603ce2a3d1a2e906cf" title=" " alt="" coords="5,29,59,56"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="88,43,59,45,59,40,93,42"/>
 </map>

@@ -7,6 +7,6 @@ var searchData=
   ['solution_4',['From photograph to solution',['../index.html#pipeline',1,'']]],
   ['solve_5',['First solve',['../md__r_e_a_d_m_e.html#autotoc_md3',1,'']]],
   ['source_6',['Build from source',['../md__r_e_a_d_m_e.html#autotoc_md7',1,'']]],
-  ['starsolve_200_204_20•_20windows_20x64_7',['StarSolve 0.4 • Windows x64',['../md__r_e_a_d_m_e.html',1,'']]],
+  ['starsolve_200_205_20•_20windows_20x64_7',['StarSolve 0.5 • Windows x64',['../md__r_e_a_d_m_e.html',1,'']]],
   ['starsolve_20developer_20guide_8',['StarSolve developer guide',['../index.html',1,'']]]
 ];

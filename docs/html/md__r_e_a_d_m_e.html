@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>StarSolve: StarSolve 0.4 • Windows x64</title>
+<title>StarSolve: StarSolve 0.5 • Windows x64</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="dynsections.js"></script>
 <script type="text/javascript" src="codefolding.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">StarSolve<span id="projectnumber">&#160;0.4</span>
+   <div id="projectname">StarSolve<span id="projectnumber">&#160;0.5</span>
    </div>
    <div id="projectbrief">Offline wide-field and narrow-field plate solving</div>
   </td>
@@ -110,7 +110,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('md__r_e_a_d_m_
 </div>
 
 <div><div class="header">
-  <div class="headertitle"><div class="title">StarSolve 0.4 • Windows x64 </div></div>
+  <div class="headertitle"><div class="title">StarSolve 0.5 • Windows x64 </div></div>
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="autotoc_md0"></a></p>
@@ -124,8 +124,10 @@ GoPro HERO13 photos</h1>
 <p>Run this from the extracted directory using an original 5568 × 4872, 8-bit HERO13 Black 8:7 photo.</p>
 <div class="fragment"><div class="line">.\StarSolve.exe GPAD1993.JPG --preprocess --labels 20 --output labeled.png --json solution.json</div>
 </div><!-- fragment --><p>This optional profile uses an empirical lens calibration for one shooting mode. It checks the stored dimensions, not EXIF or camera model. Other crops, lenses, orientations or digital stabilization settings may give incorrect results. Leave the flag off for ordinary and telescope photos.</p>
-<p>The detector works on a bilinearly rectified 1200 × 1200 central view in memory. Only this region participates in wide-field matching. The annotated PNG retains the original full frame, colors and lens distortion. Stars, labels, connecting lines and orientation markers are placed on that frame. The input file stays unchanged.</p>
-<p>In JSON, width, height, x, y, focal length, FOV, camera center and pixel residuals describe the rectified solve. The extra source_width, source_height and each match's source_x and source_y describe the original raster in zero-based pixels. No raw-image pinhole FOV is implied. Run <span class="tt">python <a class="el" href="preprocess__test_8py.html" title="Regression test for HERO13 preprocessing and original-frame annotation.">preprocess_test.py</a> StarSolve.exe GPAD1993.JPG</span> with NumPy and OpenCV Python to check a known solvable frame.</p>
+<p>With <span class="tt">--preprocess</span>, StarSolve first identifies the central 1200 × 1200 rectified view. It then detects stars across the entire photograph at half resolution and maps those measured centroids to native pixels. The second fit adjusts orientation, focal length, optical center and radial distortion. Only measured stars near projected catalog positions can be labeled. The output retains the original full-resolution photograph.</p>
+<p>The fit must improve the match count, meet a 2-pixel RMS limit and have spatially distributed support beyond the central field. If verification fails, the original center result remains available. A successful center solve is required. Use <span class="tt">--center-only</span> to reproduce the 0.4 behavior. This empirical profile targets the tested HERO13 8:7 mode. Other lens settings may have different distortion.</p>
+<p>Check <span class="tt">full_frame</span> and <span class="tt">projection</span> in the JSON. For a full fit, width, height, x, y, focal length, optical center, FOV and residuals describe the original frame. The independent count and chance estimate use only outer matches beyond 0.70 times the initial focal length from the nominal center. These matches also participate in fitting. For a center solve, those coordinates and residuals describe the rectified view. In both modes source_x and source_y refer to the original photograph, in zero-based pixels.</p>
+<p>Run <span class="tt">python <a class="el" href="preprocess__test_8py.html" title="Regression test for HERO13 preprocessing and original-frame annotation.">preprocess_test.py</a> StarSolve.exe GPAD1993.JPG</span> with NumPy and OpenCV Python to check a known solvable frame.</p>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
 First solve</h1>
 <p>Open PowerShell in the extracted folder and run </p><pre class="fragment">.\StarSolve.exe examples\sky40.tiff --output check.png --json check.json

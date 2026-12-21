@@ -1,6 +1,6 @@
 # Run doxygen Doxyfile from the repository root with Graphviz dot on PATH.
 PROJECT_NAME           = "StarSolve"
-PROJECT_NUMBER         = 0.4
+PROJECT_NUMBER         = 0.5
 PROJECT_BRIEF          = "Offline wide-field and narrow-field plate solving"
 OUTPUT_DIRECTORY       = docs
 INPUT                  = . tests

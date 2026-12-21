@@ -34,7 +34,7 @@ var searchData=
   ['span_31',['span',['../structsky_1_1anonymous__namespace_02deep_8cpp_03_1_1_quad.html#a34f95a66f5c33fed1b46adf0535843ff',1,'sky::anonymous_namespace{deep.cpp}::Quad']]],
   ['src_32',['src',['../namespacepreprocess__test.html#a1bf9e8e7e1e08ba1ccf7ad50ee04af60',1,'preprocess_test']]],
   ['stars_33',['stars',['../structsky_1_1_deep_result.html#a21ce2991a480d5fe09fea3d63dc1844f',1,'sky::DeepResult::stars'],['../classsky_1_1_solver.html#ae65336f3d427567a655a4dcad011499e',1,'sky::Solver::stars'],['../namespacepack__deep.html#abb81688fb92e00fea3f5dae09d8b5aae',1,'pack_deep.stars'],['../namespaceauto.html#a188abd6ae4f8585b34941638133bfb43',1,'auto.stars']]],
-  ['starsolve_200_204_20•_20windows_20x64_34',['StarSolve 0.4 • Windows x64',['../md__r_e_a_d_m_e.html',1,'']]],
+  ['starsolve_200_205_20•_20windows_20x64_34',['StarSolve 0.5 • Windows x64',['../md__r_e_a_d_m_e.html',1,'']]],
   ['starsolve_20developer_20guide_35',['StarSolve developer guide',['../index.html',1,'']]],
   ['stats_36',['Stats',['../structsky_1_1_stats.html',1,'sky']]],
   ['support_37',['support',['../namespacesky.html#ac2bfd33acaf935733ad75f71ad390867',1,'sky']]],

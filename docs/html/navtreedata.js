@@ -26,7 +26,7 @@ var NAVTREE =
 [
   [ "StarSolve", "index.html", [
     [ "StarSolve developer guide", "index.html", "index" ],
-    [ "StarSolve 0.4 • Windows x64", "md__r_e_a_d_m_e.html", [
+    [ "StarSolve 0.5 • Windows x64", "md__r_e_a_d_m_e.html", [
       [ "Automatic wide and narrow search", "md__r_e_a_d_m_e.html#autotoc_md1", null ],
       [ "GoPro HERO13 photos", "md__r_e_a_d_m_e.html#autotoc_md2", null ],
       [ "First solve", "md__r_e_a_d_m_e.html#autotoc_md3", null ],
@@ -69,8 +69,8 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "annotated.html",
-"prepare__catalog_8py.html",
-"structsky_1_1anonymous__namespace_02deep_8cpp_03_1_1_entry.html"
+"namespacesky_1_1anonymous__namespace_02deep_8cpp_03.html#a6f325ff06e8a8f1a0d504e4979156437",
+"structsky_1_1_stats.html#ac94020c618fb2e4c038efcf36205f5a0"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';
