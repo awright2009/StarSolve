@@ -1,11 +1,12 @@
 var searchData=
 [
-  ['save_0',['save',['../classsky_1_1_solver.html#ad00bda942a3ca70db3c7847d2a7d4a00',1,'sky::Solver']]],
-  ['search_1',['search',['../namespacesky_1_1anonymous__namespace_02deep_8cpp_03.html#a1b1e5e61574baf970e768cebe5e8bdbf',1,'sky::anonymous_namespace{deep.cpp}']]],
-  ['simulate_2',['simulate',['../namespacesky.html#aaf7e0ddec6e83ff286a7bd225eed04f9',1,'sky']]],
-  ['solve_3',['solve',['../classsky_1_1_solver.html#a1b08fd87aa493b7d96c916067b8c7d2c',1,'sky::Solver::solve()'],['../namespacepreprocess__test.html#a1ef377671883c7c17f095a9bae881293',1,'preprocess_test.solve()']]],
-  ['solvedeep_4',['solveDeep',['../namespacesky.html#a7eced4f5005ae0ac6bd559e4a463c92f',1,'sky']]],
-  ['solver_5',['Solver',['../classsky_1_1_solver.html#adedecdca01a65a7549bfd0f7938783b6',1,'sky::Solver::Solver(Catalog, bool narrow=false)'],['../classsky_1_1_solver.html#aaa8a2c8e3eb430d13f094fcf4fab3d9c',1,'sky::Solver::Solver(std::istream &amp;)']]],
-  ['sourcepoint_6',['sourcePoint',['../structsky_1_1_photo.html#a908426aeac761a136ed32d42c7952e1b',1,'sky::Photo']]],
-  ['support_7',['support',['../namespacesky.html#ac2bfd33acaf935733ad75f71ad390867',1,'sky']]]
+  ['ray_0',['ray',['../structsky_1_1_camera.html#ac5c8a5b675a2fd79d4c4f3574716d2ec',1,'sky::Camera']]],
+  ['record_1',['record',['../structsky_1_1_stats.html#a19aa1a435b9a4d34a7f3270115d2c826',1,'sky::Stats']]],
+  ['refine_2',['refine',['../namespacesky.html#a66e196337fd6a995787590c8c2039c7c',1,'sky']]],
+  ['render_3',['render',['../namespacesky.html#a6d7b844cadf8cb1501b3938b84fd5cc6',1,'sky']]],
+  ['report_4',['report',['../main_8cpp.html#a4e819b436320a9b162812e04919919ae',1,'main.cpp']]],
+  ['result_5',['result',['../namespaceintegration.html#a14e1e166b7a372be1d53a836084f84e1',1,'integration']]],
+  ['run_6',['run',['../namespaceintegration.html#a253b143fc41263adbfd26f977b5f6b12',1,'integration']]],
+  ['runrendered_7',['runRendered',['../namespacesky.html#ab9f693bb3d613f01d39f0131640d585c',1,'sky']]],
+  ['runtests_8',['runTests',['../namespacesky.html#aca1a75334fa69b4926322c8ad8afb7d2',1,'sky']]]
 ];

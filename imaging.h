@@ -11,6 +11,7 @@
 #include <opencv2/core.hpp>
 namespace sky {
 Catalog importCSV(std::istream&,double);
+struct Marker;
 struct Photo {
     cv::Mat gray,color;
     explicit Photo(const std::string& path,bool preprocess=false);
@@ -20,7 +21,7 @@ struct Photo {
     bool expand(Solution& seed,const Catalog& cat,Observations& obs,double threshold);
     Observations detect(double threshold=5)const;
     void annotate(const std::string&,const Solution&,const Catalog&,const Observations&,
-                  int,bool,bool,const std::string&,std::vector<std::string>)const;
+                  int,bool,bool,const std::string&,std::vector<std::string>,const std::vector<Marker>&)const;
 };
 void render(const Frame&,unsigned,const std::string&,double,int);
 }

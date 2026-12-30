@@ -1,0 +1,7 @@
+<map id="sky::photoTime" name="sky::photoTime">
+<area shape="rect" id="Node000001" title="Return the midpoint Julian date from a timezone&#45;qualified JPEG, or zero." alt="" coords="108,29,219,56"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="184,14,177,10,163,8,150,10,143,14,142,20,145,30,140,28,136,21,139,11,148,5,163,3,180,5,189,15"/>
+<area shape="rect" id="Node000002" href="$main_8cpp.html#a4e819b436320a9b162812e04919919ae" title="Print solve statistics, annotate the image and write optional JSON results." alt="" coords="5,29,60,56"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="90,43,60,45,60,40,95,42"/>
+<area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="53,15,47,10,32,8,19,10,12,14,11,20,14,28,9,29,5,21,8,11,17,5,33,3,49,5,58,14"/>
+</map>

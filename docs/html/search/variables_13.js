@@ -14,5 +14,6 @@ var searchData=
   ['span_11',['span',['../structsky_1_1anonymous__namespace_02deep_8cpp_03_1_1_quad.html#a34f95a66f5c33fed1b46adf0535843ff',1,'sky::anonymous_namespace{deep.cpp}::Quad']]],
   ['src_12',['src',['../namespacepreprocess__test.html#a1bf9e8e7e1e08ba1ccf7ad50ee04af60',1,'preprocess_test']]],
   ['stars_13',['stars',['../structsky_1_1_deep_result.html#a21ce2991a480d5fe09fea3d63dc1844f',1,'sky::DeepResult::stars'],['../classsky_1_1_solver.html#ae65336f3d427567a655a4dcad011499e',1,'sky::Solver::stars'],['../namespacepack__deep.html#abb81688fb92e00fea3f5dae09d8b5aae',1,'pack_deep.stars'],['../namespaceauto.html#a188abd6ae4f8585b34941638133bfb43',1,'auto.stars']]],
-  ['synthetic_14',['synthetic',['../struct_args.html#a1bd721cbd26d3b9d7f1bf16b51d92fd6',1,'Args::synthetic'],['../namespaceintegration.html#a6f7a8f8c2b96a61ffc35b72309e85ba0',1,'integration.synthetic']]]
+  ['start_14',['start',['../structsky_1_1_marker.html#ab2b5fd3d7310edb5d98d50b6becd38fc',1,'sky::Marker']]],
+  ['synthetic_15',['synthetic',['../struct_args.html#a1bd721cbd26d3b9d7f1bf16b51d92fd6',1,'Args::synthetic'],['../namespaceintegration.html#a6f7a8f8c2b96a61ffc35b72309e85ba0',1,'integration.synthetic']]]
 ];

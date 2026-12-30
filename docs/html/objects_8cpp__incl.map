@@ -1,0 +1,43 @@
+<map id="objects.cpp" name="objects.cpp">
+<area shape="rect" id="Node000001" title="Offline time extraction, planet matching and fixed&#45;camera light motion." alt="" coords="704,5,792,32"/>
+<area shape="rect" id="Node000002" href="$objects_8h.html" title="Post&#45;solve object associations in the original image coordinates." alt="" coords="432,88,507,115"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="702,34,522,88,520,83,707,31"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="663,320,737,347"/>
+<area shape="poly" id="edge21_Node000001_Node000012" title=" " alt="" coords="744,31,727,81,715,143,708,205,702,306,698,303,703,204,710,142,722,79,740,34"/>
+<area shape="rect" id="Node000014" href="$navigation_8h.html" title="Timestamp conversion and precession for observation&#45;time pointing." alt="" coords="570,88,662,115"/>
+<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="730,31,651,82,648,77,725,34"/>
+<area shape="rect" id="Node000018" title=" " alt="" coords="737,80,861,123"/>
+<area shape="poly" id="edge18_Node000001_Node000018" title=" " alt="" coords="757,30,781,68,775,66,755,35"/>
+<area shape="rect" id="Node000019" title=" " alt="" coords="885,88,1030,115"/>
+<area shape="poly" id="edge19_Node000001_Node000019" title=" " alt="" coords="781,30,913,82,908,82,781,35"/>
+<area shape="rect" id="Node000020" title=" " alt="" coords="1054,88,1120,115"/>
+<area shape="poly" id="edge20_Node000001_Node000020" title=" " alt="" coords="793,23,908,43,976,58,1044,77,1050,82,1045,82,1042,83,975,63,907,48,793,29"/>
+<area shape="rect" id="Node000003" href="$imaging_8h.html" title="Image loading, star detection, synthetic rendering and annotation interfaces." alt="" coords="390,171,467,197"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="465,113,443,159,439,155,461,117"/>
+<area shape="rect" id="Node000004" href="$sky_8h.html" title="Public types and interfaces for plate solving and synthetic observations." alt="" coords="422,245,474,272"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="433,196,443,232,438,229,430,200"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="274,245,398,272"/>
+<area shape="poly" id="edge12_Node000003_Node000013" title=" " alt="" coords="415,197,365,238,362,233,410,199"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="5,320,102,347"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="424,269,411,275,331,292,266,301,117,322,116,317,265,296,330,286,410,269,419,270"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="125,320,240,347"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="424,268,412,275,249,318,248,313,410,269,419,269"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="264,320,318,347"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="424,272,332,316,331,311,419,273"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="342,320,400,347"/>
+<area shape="poly" id="edge7_Node000004_Node000008" title=" " alt="" coords="437,272,396,312,394,307,432,274"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="423,320,473,347"/>
+<area shape="poly" id="edge8_Node000004_Node000009" title=" " alt="" coords="450,271,450,306,446,303,446,274"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="498,320,558,347"/>
+<area shape="poly" id="edge9_Node000004_Node000010" title=" " alt="" coords="463,270,506,310,501,309,461,275"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="582,320,640,347"/>
+<area shape="poly" id="edge10_Node000004_Node000011" title=" " alt="" coords="475,269,572,314,566,313,474,274"/>
+<area shape="poly" id="edge11_Node000004_Node000012" title=" " alt="" coords="475,266,488,269,651,318,646,318,486,275,475,271"/>
+<area shape="rect" id="Node000015" href="$astronomy_8h.html" title="Sidereal time, celestial pointing and local sky coordinates." alt="" coords="491,171,584,197"/>
+<area shape="poly" id="edge14_Node000014_Node000015" title=" " alt="" coords="606,114,561,162,558,158,602,117"/>
+<area shape="rect" id="Node000017" title=" " alt="" coords="608,171,662,197"/>
+<area shape="poly" id="edge17_Node000014_Node000017" title=" " alt="" coords="620,113,631,157,626,155,618,117"/>
+<area shape="poly" id="edge15_Node000015_Node000004" title=" " alt="" coords="524,197,477,238,474,233,520,199"/>
+<area shape="rect" id="Node000016" title=" " alt="" coords="498,245,577,272"/>
+<area shape="poly" id="edge16_Node000015_Node000016" title=" " alt="" coords="539,196,540,231,535,228,536,200"/>
+</map>

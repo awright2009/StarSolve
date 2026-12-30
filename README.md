@@ -1,6 +1,19 @@
-# StarSolve 0.5 • Windows x64
+# StarSolve 0.6 • Windows x64
 
 Offline blind plate solving for rectilinear sky photos. Extract the entire ZIP and keep StarSolve.exe, opencv_world4100.dll hipparcos.bin and deep.bin together. The included index is ready to use. Windows needs the Microsoft Visual C++ 2015–2022 x64 runtime. No Python, online service or catalog download is required to solve photos.
+
+## Objects on a verified sky image
+
+    StarSolve.exe sky.jpg --utc 2026-12-20T00:41:39Z --output marked.png --json marked.json
+    StarSolve.exe later.jpg --planes earlier.jpg --unknowns --output motion.png
+
+* Blue circles label planet candidates by default. Use --no-planets to disable them. Supply the exposure midpoint with --utc or use a JPEG with DateTimeOriginal and OffsetTimeOriginal. The JPEG fallback adds half the recorded exposure duration and applies only to planets. Missing time skips planets.
+* Gray circles (--unknowns) show remaining unmatched detections, including noise and faint stars outside the catalog. No object identification is implied.
+* Red circles (--trails) indicate suspected aircraft within one long exposure. The detector looks for a thin red or green streak with three or more approximately regularly spaced bright pulses. It marks the midpoint and endpoints of the supported segment. JSON flash_count counts candidate pulses, and trail_segment_px gives endpoints in sensor pixels without inferring direction. A steady line alone is insufficient. White-only, curved or faint tracks can be missed. Repeating lights can mimic aircraft. Use StarSolve.exe frame.jpg --preprocess --trails --output marked.png --json frame.json for the HERO13.
+* The FAA Airplane Flying Handbook chapter 11, Figure 11-4 describes position lights relative to the airplane. A color by itself does not establish direction in the image. See https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/12_afh_ch11.pdf#page=6
+* Red circles (--planes earlier.jpg) also enable trail detection, suppress stationary colored tracks, and flag compact red lights moving left or green lights moving right in image coordinates. Use consecutive, equally sized frames with a stationary camera. Lights can be confused with reflections, other moving objects or camera movement. A single photo cannot establish direction.
+
+The offline ephemeris covers Mercury through Neptune excluding Earth. A predicted position needs a nearby detected object that is not already matched to a star. Blends, saturation, lens distortion and timestamp errors can cause misses or false positives. JSON objects use original pixel coordinates. Inspect planet_time_source and planet_jd for timing. Run python tests/objects_test.py path/to/StarSolve.exe with OpenCV for a motion regression check.
 
 ## Automatic wide and narrow search
 

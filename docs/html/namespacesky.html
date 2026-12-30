@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">StarSolve<span id="projectnumber">&#160;0.5</span>
+   <div id="projectname">StarSolve<span id="projectnumber">&#160;0.6</span>
    </div>
    <div id="projectbrief">Offline wide-field and narrow-field plate solving</div>
   </td>
@@ -118,6 +118,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('namespacesky.h
 Namespaces</h2></td></tr>
 <tr class="memitem:anonymous_5Fnamespace_7Bcatalog_2Ecpp_7D" id="r_anonymous_5Fnamespace_7Bcatalog_2Ecpp_7D"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacesky_1_1anonymous__namespace_02catalog_8cpp_03.html">anonymous_namespace{catalog.cpp}</a></td></tr>
 <tr class="memitem:anonymous_5Fnamespace_7Bdeep_2Ecpp_7D" id="r_anonymous_5Fnamespace_7Bdeep_2Ecpp_7D"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacesky_1_1anonymous__namespace_02deep_8cpp_03.html">anonymous_namespace{deep.cpp}</a></td></tr>
+<tr class="memitem:anonymous_5Fnamespace_7Bobjects_2Ecpp_7D" id="r_anonymous_5Fnamespace_7Bobjects_2Ecpp_7D"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacesky_1_1anonymous__namespace_02objects_8cpp_03.html">anonymous_namespace{objects.cpp}</a></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
@@ -126,6 +127,7 @@ Classes</h2></td></tr>
 <tr class="memitem:DeepResult" id="r_DeepResult"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structsky_1_1_deep_result.html">DeepResult</a></td></tr>
 <tr class="memitem:Frame" id="r_Frame"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structsky_1_1_frame.html">Frame</a></td></tr>
 <tr class="memitem:Horizontal" id="r_Horizontal"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structsky_1_1_horizontal.html">Horizontal</a></td></tr>
+<tr class="memitem:Marker" id="r_Marker"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structsky_1_1_marker.html">Marker</a></td></tr>
 <tr class="memitem:Match" id="r_Match"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structsky_1_1_match.html">Match</a></td></tr>
 <tr class="memitem:ObservedStar" id="r_ObservedStar"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structsky_1_1_observed_star.html">ObservedStar</a></td></tr>
 <tr class="memitem:Options" id="r_Options"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structsky_1_1_options.html">Options</a></td></tr>
@@ -183,6 +185,10 @@ Functions</h2></td></tr>
 <tr class="memdesc:a6b5fb9ce3cff90cc696c13802a15b8ae"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parse a Gregorian timestamp and apply its time zone offset.  <br /></td></tr>
 <tr class="memitem:a9b5a59cb91b50ef8b85a63d5886bfd33" id="r_a9b5a59cb91b50ef8b85a63d5886bfd33"><td class="memItemLeft"><a class="el" href="#a9ebb28c9f926caf353aefc8e652b6e71">Q</a>&#160;</td><td class="memItemRight"><a class="el" href="#a9b5a59cb91b50ef8b85a63d5886bfd33">precess</a> (double jd)</td></tr>
 <tr class="memdesc:a9b5a59cb91b50ef8b85a63d5886bfd33"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute the IAU 1976 precession rotation.  <br /></td></tr>
+<tr class="memitem:a18a563d357b6cff29ac09e3b3d185e6a" id="r_a18a563d357b6cff29ac09e3b3d185e6a"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#a18a563d357b6cff29ac09e3b3d185e6a">photoTime</a> (const std::string &amp;path)</td></tr>
+<tr class="memdesc:a18a563d357b6cff29ac09e3b3d185e6a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the midpoint Julian date from a timezone-qualified JPEG, or zero.  <br /></td></tr>
+<tr class="memitem:a651e89a1c5ce3578a78c4d460a9cbb02" id="r_a651e89a1c5ce3578a78c4d460a9cbb02"><td class="memItemLeft">std::vector&lt; <a class="el" href="structsky_1_1_marker.html">Marker</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a651e89a1c5ce3578a78c4d460a9cbb02">identify</a> (const <a class="el" href="structsky_1_1_photo.html">Photo</a> &amp;image, const <a class="el" href="structsky_1_1_solution.html">Solution</a> &amp;s, const <a class="el" href="#ad05b737bc44881ee8830979c5347333b">Observations</a> &amp;obs, double jd, bool unknown, const std::string &amp;previous, bool trails=false)</td></tr>
+<tr class="memdesc:a651e89a1c5ce3578a78c4d460a9cbb02"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return exclusive candidate annotations for a verified solve.  <br /></td></tr>
 <tr class="memitem:ace67cf312ef33e36aac1d185d4880b09" id="r_ace67cf312ef33e36aac1d185d4880b09"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="#ace67cf312ef33e36aac1d185d4880b09">angle</a> (const <a class="el" href="#a57c0d2cb5b7e6419e144a65217891c36">V</a> &amp;a, const <a class="el" href="#a57c0d2cb5b7e6419e144a65217891c36">V</a> &amp;b)</td></tr>
 <tr class="memdesc:ace67cf312ef33e36aac1d185d4880b09"><td class="mdescLeft">&#160;</td><td class="mdescRight">Measure the smaller angle between two directions.  <br /></td></tr>
 <tr class="memitem:ab8e70bbe7219cb1afd372f4e04f3143e" id="r_ab8e70bbe7219cb1afd372f4e04f3143e"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ab8e70bbe7219cb1afd372f4e04f3143e">extendField</a> (<a class="el" href="structsky_1_1_solution.html">Solution</a> &amp;seed, const <a class="el" href="#a95109d93b061983b0904b0f3bd9217ee">Catalog</a> &amp;cat, const <a class="el" href="#ad05b737bc44881ee8830979c5347333b">Observations</a> &amp;obs, <a class="el" href="structsky_1_1_camera.html">Camera</a> camera)</td></tr>
@@ -899,6 +905,78 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
+<a id="a651e89a1c5ce3578a78c4d460a9cbb02" name="a651e89a1c5ce3578a78c4d460a9cbb02"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a651e89a1c5ce3578a78c4d460a9cbb02">&#9670;&#160;</a></span>identify()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; <a class="el" href="structsky_1_1_marker.html">Marker</a> &gt; sky::identify </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structsky_1_1_photo.html">Photo</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>image</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structsky_1_1_solution.html">Solution</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>s</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="#ad05b737bc44881ee8830979c5347333b">Observations</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>obs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>jd</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>unknown</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>previous</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>trails</em></span><span class="paramdefsep"> = </span><span class="paramdefval">false</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Return exclusive candidate annotations for a verified solve. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">image</td><td>Original color raster and mapping. </td></tr>
+    <tr><td class="paramname">s</td><td>Verified solution. </td></tr>
+    <tr><td class="paramname">obs</td><td><a class="el" href="classsky_1_1_solver.html">Solver</a> detections. </td></tr>
+    <tr><td class="paramname">jd</td><td>Mid-exposure Julian date, or zero to skip ephemerides. </td></tr>
+    <tr><td class="paramname">unknown</td><td>Include unassociated detections. </td></tr>
+    <tr><td class="paramname">trails</td><td>Search for strobed tracks within one exposure. </td></tr>
+    <tr><td class="paramname">previous</td><td>Earlier fixed-camera image, or empty to skip motion. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="objects_8cpp_source.html#l00203">203</a> of file <a class="el" href="objects_8cpp_source.html">objects.cpp</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacesky_a651e89a1c5ce3578a78c4d460a9cbb02_cgraph.svg" width="312" height="62"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacesky_a651e89a1c5ce3578a78c4d460a9cbb02_icgraph.svg" width="206" height="62"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
 <a id="a1a427d34c4c86f2d0501c5ba7d74763b" name="a1a427d34c4c86f2d0501c5ba7d74763b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a1a427d34c4c86f2d0501c5ba7d74763b">&#9670;&#160;</a></span>importCSV()</h2>
 
@@ -1040,7 +1118,7 @@ Here is the call graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacesky_a6b5fb9ce3cff90cc696c13802a15b8ae_icgraph.svg" width="194" height="136"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacesky_a6b5fb9ce3cff90cc696c13802a15b8ae_icgraph.svg" width="331" height="203"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -1096,6 +1174,37 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
+<a id="a18a563d357b6cff29ac09e3b3d185e6a" name="a18a563d357b6cff29ac09e3b3d185e6a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a18a563d357b6cff29ac09e3b3d185e6a">&#9670;&#160;</a></span>photoTime()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double sky::photoTime </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>path</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Return the midpoint Julian date from a timezone-qualified JPEG, or zero. </p>
+
+<p class="definition">Definition at line <a class="el" href="objects_8cpp_source.html#l00187">187</a> of file <a class="el" href="objects_8cpp_source.html">objects.cpp</a>.</p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacesky_a18a563d357b6cff29ac09e3b3d185e6a_cgraph.svg" width="123" height="62"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacesky_a18a563d357b6cff29ac09e3b3d185e6a_icgraph.svg" width="224" height="62"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
 <a id="a054213783bf75e142c2d6f2456cd565b" name="a054213783bf75e142c2d6f2456cd565b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a054213783bf75e142c2d6f2456cd565b">&#9670;&#160;</a></span>pointing()</h2>
 
@@ -1137,7 +1246,7 @@ Here is the call graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacesky_a054213783bf75e142c2d6f2456cd565b_icgraph.svg" width="399" height="163"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacesky_a054213783bf75e142c2d6f2456cd565b_icgraph.svg" width="296" height="187"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -1691,7 +1800,7 @@ Here is the call graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacesky_af660fab2016f9b3ee274b85657c309ac_icgraph.svg" width="571" height="288"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacesky_af660fab2016f9b3ee274b85657c309ac_icgraph.svg" width="562" height="211"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -1742,7 +1851,7 @@ Here is the call graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacesky_a857f6f47320af981d91e86261ff0e847_icgraph.svg" width="482" height="136"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="namespacesky_a857f6f47320af981d91e86261ff0e847_icgraph.svg" width="482" height="112"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>

@@ -3,7 +3,7 @@ var searchData=
   ['r_0',['R',['../namespaceauto.html#a22db51b2bdddc6c0662bd4185617e8dc',1,'auto']]],
   ['r_1',['r',['../namespacebuild__patterns.html#ae20a14b05557092ad7f209f564755d61',1,'build_patterns.r'],['../namespacepack__deep.html#adfe9cca83b898ee350c3638785633aec',1,'pack_deep.r'],['../namespaceprepare__catalog.html#aaf400b930e1105d6c69ce50f032ef0be',1,'prepare_catalog.r'],['../namespacepreprocess__test.html#a677a923c73df37d3583bc18d989f7145',1,'preprocess_test.r']]],
   ['ra_2',['ra',['../structsky_1_1_pointing.html#a69c48d50e832554a72028f76c3865fae',1,'sky::Pointing']]],
-  ['radius_3',['radius',['../structsky_1_1_observed_star.html#a2d656b47bdce5f194d38442d959f91af',1,'sky::ObservedStar']]],
+  ['radius_3',['radius',['../structsky_1_1_marker.html#a83848b96d4ed29a7d84f15d2a3a1bb5b',1,'sky::Marker::radius'],['../structsky_1_1_observed_star.html#a2d656b47bdce5f194d38442d959f91af',1,'sky::ObservedStar::radius']]],
   ['rank_4',['rank',['../namespacepack__deep.html#a5dbd2614db065dc90bdfdf5392b1d918',1,'pack_deep']]],
   ['rarollvalid_5',['raRollValid',['../structsky_1_1_pointing.html#a67ad22d3db48be7ee5b1218ddd023497',1,'sky::Pointing']]],
   ['ratio_6',['ratio',['../structsky_1_1anonymous__namespace_02deep_8cpp_03_1_1_quad.html#abdd40a663e041f026669a2d8a7e7ddf8',1,'sky::anonymous_namespace{deep.cpp}::Quad']]],

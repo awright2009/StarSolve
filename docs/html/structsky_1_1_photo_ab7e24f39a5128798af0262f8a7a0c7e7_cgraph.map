@@ -1,0 +1,14 @@
+<map id="sky::Photo::annotate" name="sky::Photo::annotate">
+<area shape="rect" id="Node000001" title="Save a labeled copy of the photo in source pixel coordinates." alt="" coords="5,80,148,107"/>
+<area shape="rect" id="Node000002" href="$namespacesky.html#a054213783bf75e142c2d6f2456cd565b" title="Express camera orientation as equatorial pointing and image roll." alt="" coords="229,29,324,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="131,77,215,57,211,60,133,82"/>
+<area shape="rect" id="Node000004" href="$structsky_1_1_photo.html#a908426aeac761a136ed32d42c7952e1b" title="Map a detection pixel to the source photo using the active lens profile." alt="" coords="196,80,357,107"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="147,91,182,92,177,94,148,96"/>
+<area shape="rect" id="Node000005" href="$namespacesky.html#a857f6f47320af981d91e86261ff0e847" title="Write the image to disk and report encoding failures." alt="" coords="223,155,330,181"/>
+<area shape="poly" id="edge6_Node000001_Node000005" title=" " alt="" coords="115,105,226,147,222,150,114,110"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="247,28,242,21,246,11,257,5,276,3,297,5,309,14,303,14,295,10,276,8,259,10,250,15,248,20,252,29"/>
+<area shape="rect" id="Node000003" href="$namespacesky.html#af660fab2016f9b3ee274b85657c309ac" title="Normalize an angle to one positive revolution." alt="" coords="405,29,483,56"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="324,40,392,42,387,43,325,45"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="415,28,410,21,414,11,425,5,444,3,464,5,476,14,471,14,463,10,444,8,427,10,418,15,415,20,420,30"/>
+<area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="247,153,242,146,246,136,257,130,276,128,297,131,309,140,303,139,295,136,276,133,259,135,250,140,248,145,252,155"/>
+</map>

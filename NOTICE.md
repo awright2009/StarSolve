@@ -24,3 +24,5 @@ For the additional amateur photographs, see [examples/README.md](examples/README
 ## Narrow star data
 
 deep.bin is derived from [AT-HYG v3.2](https://github.com/astronexus/ATHYG-Database) by David Nash / Astronexus and contributors. The adapted database is shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Source [part one](https://raw.githubusercontent.com/astronexus/ATHYG-Database/main/data/athyg_v32-1.csv.gz) and [part two](https://raw.githubusercontent.com/astronexus/ATHYG-Database/main/data/athyg_v32-2.csv.gz). The conversion removes the Sun, selects coordinates, magnitudes and identifiers, converts to unit vectors, sorts by declination and adds multiscale pattern descriptors. Retain attribution and share modifications to this database under the same license.
+
+Astronomy Engine v2.1.19 by Don Cross supplies the offline ephemeris. See https://github.com/cosinekitty/astronomy/tree/v2.1.19/source/c and third_party/engine/LICENSE (MIT).

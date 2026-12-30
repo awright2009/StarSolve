@@ -1,11 +1,11 @@
 # Run doxygen Doxyfile from the repository root with Graphviz dot on PATH.
 PROJECT_NAME           = "StarSolve"
-PROJECT_NUMBER         = 0.5
+PROJECT_NUMBER         = 0.6
 PROJECT_BRIEF          = "Offline wide-field and narrow-field plate solving"
 OUTPUT_DIRECTORY       = docs
 INPUT                  = . tests
 FILE_PATTERNS          = *.h *.cpp *.py *.md *.dox
-EXCLUDE                = AGENTS.md NOTICE.md
+EXCLUDE                = AGENTS.md NOTICE.md third_party
 RECURSIVE              = NO
 FULL_PATH_NAMES        = YES
 STRIP_FROM_PATH        = .

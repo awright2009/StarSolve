@@ -26,17 +26,18 @@ var NAVTREE =
 [
   [ "StarSolve", "index.html", [
     [ "StarSolve developer guide", "index.html", "index" ],
-    [ "StarSolve 0.5 • Windows x64", "md__r_e_a_d_m_e.html", [
-      [ "Automatic wide and narrow search", "md__r_e_a_d_m_e.html#autotoc_md1", null ],
-      [ "GoPro HERO13 photos", "md__r_e_a_d_m_e.html#autotoc_md2", null ],
-      [ "First solve", "md__r_e_a_d_m_e.html#autotoc_md3", null ],
-      [ "Local sky and inferred site", "md__r_e_a_d_m_e.html#autotoc_md4", null ],
-      [ "Simulation and checks", "md__r_e_a_d_m_e.html#autotoc_md5", null ],
-      [ "Import or rebuild a catalog", "md__r_e_a_d_m_e.html#autotoc_md6", null ],
-      [ "Build from source", "md__r_e_a_d_m_e.html#autotoc_md7", null ],
-      [ "Optional deep index rebuild", "md__r_e_a_d_m_e.html#autotoc_md8", null ],
-      [ "Developer documentation", "md__r_e_a_d_m_e.html#autotoc_md9", null ],
-      [ "Download", "md__r_e_a_d_m_e.html#autotoc_md10", null ]
+    [ "StarSolve 0.6 • Windows x64", "md__r_e_a_d_m_e.html", [
+      [ "Objects on a verified sky image", "md__r_e_a_d_m_e.html#autotoc_md1", null ],
+      [ "Automatic wide and narrow search", "md__r_e_a_d_m_e.html#autotoc_md2", null ],
+      [ "GoPro HERO13 photos", "md__r_e_a_d_m_e.html#autotoc_md3", null ],
+      [ "First solve", "md__r_e_a_d_m_e.html#autotoc_md4", null ],
+      [ "Local sky and inferred site", "md__r_e_a_d_m_e.html#autotoc_md5", null ],
+      [ "Simulation and checks", "md__r_e_a_d_m_e.html#autotoc_md6", null ],
+      [ "Import or rebuild a catalog", "md__r_e_a_d_m_e.html#autotoc_md7", null ],
+      [ "Build from source", "md__r_e_a_d_m_e.html#autotoc_md8", null ],
+      [ "Optional deep index rebuild", "md__r_e_a_d_m_e.html#autotoc_md9", null ],
+      [ "Developer documentation", "md__r_e_a_d_m_e.html#autotoc_md10", null ],
+      [ "Download", "md__r_e_a_d_m_e.html#autotoc_md11", null ]
     ] ],
     [ "Namespaces", "namespaces.html", [
       [ "Namespace List", "namespaces.html", "namespaces_dup" ],
@@ -69,8 +70,8 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "annotated.html",
-"namespacesky_1_1anonymous__namespace_02deep_8cpp_03.html#a6f325ff06e8a8f1a0d504e4979156437",
-"structsky_1_1_stats.html#ac94020c618fb2e4c038efcf36205f5a0"
+"namespacesky.html#aee65ec77f6ef5a909c9f08e344411d8e",
+"structsky_1_1_solution.html"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

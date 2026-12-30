@@ -6,7 +6,7 @@
  * profile maps detections back to the original photo for annotation.
  */
 
-#include "imaging.h"
+#include "objects.h"
 #include "astronomy.h"
 #include <opencv2/imgproc.hpp>
 #include <opencv2/imgcodecs.hpp>
@@ -229,13 +229,14 @@ bool Photo::expand(Solution& seed,const Catalog& cat,Observations& obs,double th
  * @param[in] mag (`bool`) Append apparent magnitudes to labels.
  * @param[in] unnamed (`bool`) Allow identifiers when proper names are unavailable.
  * @param[in] lines (`const std::string&`) Optional file of star identifier pairs to connect.
+ * @param[in] markers (const std::vector<Marker>&) Planet, aircraft and unmatched source annotations in original pixels.
  * @param[in] panel (`std::vector<std::string>`) Status lines to draw beneath the verification heading.
  *
  * @par Return value
  * None (void).
  */
 void Photo::annotate(const std::string& path,const Solution& s,const Catalog& cat,const Observations& obs,
-                     int limit,bool mag,bool unnamed,const std::string& lines,std::vector<std::string> panel)const{
+                     int limit,bool mag,bool unnamed,const std::string& lines,std::vector<std::string> panel,const std::vector<Marker>& markers)const{
     cv::Mat img=color.clone();
     const int W=img.cols,H=img.rows;
     double scale=std::clamp(W/2700.,.42,1.2);
@@ -292,6 +293,22 @@ void Photo::annotate(const std::string& path,const Solution& s,const Catalog& ca
             cv::Point d(cvRound(-s.parity*sin(t)*64*scale),cvRound(-cos(t)*64*scale));
             cv::arrowedLine(img,center,center+d,blue,1,cv::LINE_AA);
             text(k?"E":"N",center+d+cv::Point(4,0),blue);
+        }
+    }
+    for(auto& m:markers){
+        cv::Scalar ink=m.kind=="planet"?cv::Scalar(255,85,30):
+                       m.kind=="suspected_plane"?cv::Scalar(30,30,255):cv::Scalar::all(175);
+        if(m.flashes){
+            cv::circle(img,m.start,12,ink,2,cv::LINE_AA);
+            cv::circle(img,m.end,12,ink,2,cv::LINE_AA);
+        }
+        int r=cvRound(m.radius);
+        cv::circle(img,m.point,r,ink,m.kind=="unknown"?1:2,cv::LINE_AA);
+        if(!m.name.empty()){
+            int width=cv::getTextSize(m.name,0,scale,1,nullptr).width;
+            int x=cvRound(m.point.x)+r+4;
+            if(x+width>=W)x=std::max(0,cvRound(m.point.x)-width-r-4);
+            text(m.name,{x,std::clamp(cvRound(m.point.y),step,H-1)},ink);
         }
     }
     img(box).convertTo(img(box),-1,.28,8);

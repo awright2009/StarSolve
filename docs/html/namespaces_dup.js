@@ -74,6 +74,16 @@ var namespaces_dup =
       [ "y", "namespaceintegration.html#a43ae7c862bf522b298b968f66ce928fc", null ],
       [ "z", "namespaceintegration.html#ac3433c051f7ea71cacd8996dbc84784c", null ]
     ] ],
+    [ "objects_test", "namespaceobjects__test.html", [
+      [ "solve", "namespaceobjects__test.html#a1e77de2c0617f60f4bceb285a72f23f4", null ],
+      [ "base", "namespaceobjects__test.html#a95869546647323f91a84e625ffa600d5", null ],
+      [ "data", "namespaceobjects__test.html#ab0ff505d1f1c2659d8f357db5156d683", null ],
+      [ "default", "namespaceobjects__test.html#ab9fcf683b13962933a27b15538e24637", null ],
+      [ "detected", "namespaceobjects__test.html#a5bfe55a3699aa0bbfcfe10f209860f92", null ],
+      [ "exe", "namespaceobjects__test.html#abcf96925c230cd54fc2904cb50e5b8ef", null ],
+      [ "img", "namespaceobjects__test.html#a14409d4dc8273447775bdd032eeffae9", null ],
+      [ "planes", "namespaceobjects__test.html#a926fc8b4e789a4cad3f2365dadc8ff5f", null ]
+    ] ],
     [ "pack_deep", "namespacepack__deep.html", [
       [ "_", "namespacepack__deep.html#a1a508669624400e13a3b6044b81563ed", null ],
       [ "a", "namespacepack__deep.html#a4979893ed0187b27a81529330ed98dc3", null ],

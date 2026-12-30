@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>StarSolve: StarSolve 0.5 • Windows x64</title>
+<title>StarSolve: StarSolve 0.6 • Windows x64</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="dynsections.js"></script>
 <script type="text/javascript" src="codefolding.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">StarSolve<span id="projectnumber">&#160;0.5</span>
+   <div id="projectname">StarSolve<span id="projectnumber">&#160;0.6</span>
    </div>
    <div id="projectbrief">Offline wide-field and narrow-field plate solving</div>
   </td>
@@ -110,16 +110,28 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('md__r_e_a_d_m_
 </div>
 
 <div><div class="header">
-  <div class="headertitle"><div class="title">StarSolve 0.5 • Windows x64 </div></div>
+  <div class="headertitle"><div class="title">StarSolve 0.6 • Windows x64 </div></div>
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="autotoc_md0"></a></p>
 <p>Offline blind plate solving for rectilinear sky photos. Extract the entire ZIP and keep StarSolve.exe, opencv_world4100.dll hipparcos.bin and deep.bin together. The included index is ready to use. Windows needs the Microsoft Visual C++ 2015–2022 x64 runtime. No Python, online service or catalog download is required to solve photos.</p>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md1"></a>
+Objects on a verified sky image</h1>
+<pre class="fragment">StarSolve.exe sky.jpg --utc 2026-12-20T00:41:39Z --output marked.png --json marked.json
+StarSolve.exe later.jpg --planes earlier.jpg --unknowns --output motion.png
+</pre><ul>
+<li>Blue circles label planet candidates by default. Use &ndash;no-planets to disable them. Supply the exposure midpoint with &ndash;utc or use a JPEG with DateTimeOriginal and OffsetTimeOriginal. The JPEG fallback adds half the recorded exposure duration and applies only to planets. Missing time skips planets.</li>
+<li>Gray circles (&ndash;unknowns) show remaining unmatched detections, including noise and faint stars outside the catalog. No object identification is implied.</li>
+<li>Red circles (&ndash;trails) indicate suspected aircraft within one long exposure. The detector looks for a thin red or green streak with three or more approximately regularly spaced bright pulses. It marks the midpoint and endpoints of the supported segment. JSON flash_count counts candidate pulses, and trail_segment_px gives endpoints in sensor pixels without inferring direction. A steady line alone is insufficient. White-only, curved or faint tracks can be missed. Repeating lights can mimic aircraft. Use StarSolve.exe frame.jpg &ndash;preprocess &ndash;trails &ndash;output marked.png &ndash;json frame.json for the HERO13.</li>
+<li>The FAA Airplane Flying Handbook chapter 11, Figure 11-4 describes position lights relative to the airplane. A color by itself does not establish direction in the image. See <a href="https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/12_afh_ch11.pdf#page=6">https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/12_afh_ch11.pdf#page=6</a></li>
+<li>Red circles (&ndash;planes earlier.jpg) also enable trail detection, suppress stationary colored tracks, and flag compact red lights moving left or green lights moving right in image coordinates. Use consecutive, equally sized frames with a stationary camera. Lights can be confused with reflections, other moving objects or camera movement. A single photo cannot establish direction.</li>
+</ul>
+<p>The offline ephemeris covers Mercury through Neptune excluding Earth. A predicted position needs a nearby detected object that is not already matched to a star. Blends, saturation, lens distortion and timestamp errors can cause misses or false positives. JSON objects use original pixel coordinates. Inspect planet_time_source and planet_jd for timing. Run python <a class="el" href="objects__test_8py.html">tests/objects_test.py</a> path/to/StarSolve.exe with OpenCV for a motion regression check.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
 Automatic wide and narrow search</h1>
 <p>Drag one JPEG, TIFF or PNG onto StarSolve.exe. The same program handles telescope and ordinary sky photographs. Keep both .bin files beside the executable. The program tries the low-memory wide search first and loads the larger AT-HYG index only if the first search finds no verified solution. No target, pointing, focal length, Python or network access is required. An ambiguous solution is rejected. The second pass needs roughly 400 MB of additional RAM. The console and JSON search field indicate the final search used.</p>
 <p>For automatic mode omit &ndash;catalog. An explicit &ndash;catalog selects only a custom wide catalog. &ndash;threshold and &ndash;fit-lens apply to the wide pass. The telescope pass uses its own local peak detector and centered pinhole model. In narrow results the numeric ID is an AT-HYG ID and the name contains a proper name or TYC/AT designation. Do not mix these IDs with the HIP constellation edge file. The supplied real examples are wide field. Personal telescope images are excluded.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
 GoPro HERO13 photos</h1>
 <p>Run this from the extracted directory using an original 5568 × 4872, 8-bit HERO13 Black 8:7 photo.</p>
 <div class="fragment"><div class="line">.\StarSolve.exe GPAD1993.JPG --preprocess --labels 20 --output labeled.png --json solution.json</div>
@@ -128,7 +140,7 @@ GoPro HERO13 photos</h1>
 <p>The fit must improve the match count, meet a 2-pixel RMS limit and have spatially distributed support beyond the central field. If verification fails, the original center result remains available. A successful center solve is required. Use <span class="tt">--center-only</span> to reproduce the 0.4 behavior. This empirical profile targets the tested HERO13 8:7 mode. Other lens settings may have different distortion.</p>
 <p>Check <span class="tt">full_frame</span> and <span class="tt">projection</span> in the JSON. For a full fit, width, height, x, y, focal length, optical center, FOV and residuals describe the original frame. The independent count and chance estimate use only outer matches beyond 0.70 times the initial focal length from the nominal center. These matches also participate in fitting. For a center solve, those coordinates and residuals describe the rectified view. In both modes source_x and source_y refer to the original photograph, in zero-based pixels.</p>
 <p>Run <span class="tt">python <a class="el" href="preprocess__test_8py.html" title="Regression test for HERO13 preprocessing and original-frame annotation.">preprocess_test.py</a> StarSolve.exe GPAD1993.JPG</span> with NumPy and OpenCV Python to check a known solvable frame.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
 First solve</h1>
 <p>Open PowerShell in the extracted folder and run </p><pre class="fragment">.\StarSolve.exe examples\sky40.tiff --output check.png --json check.json
 .\StarSolve.exe "C:\photos\sky.jpg" --magnitudes --labels 30
@@ -140,38 +152,38 @@ First solve</h1>
 <li>&ndash;try-mirror checks both horizontal parities. &ndash;fit-lens attempts mild radial and principal-point refinement after acquisition with at least 30 associations. These switches cost time. Severe distortion, large crops, unusually dense star fields, streaks and fisheye lenses can defeat acquisition.</li>
 <li>The text and optional JSON give degrees, pixels, pixel RMS, matched IDs, camera-to-sky rotation, Hamilton quaternion in w,x,y,z order and verification statistics. Null means unavailable or singular. Seconds exclude annotation and final file output. Exit codes are 0 verified or test passed, 1 unsolved or test failed, 2 invalid argument, 3 I/O or processing failure. Unsolved PNGs have no proposed star labels.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
 Local sky and inferred site</h1>
 <pre class="fragment">.\StarSolve.exe examples\sky60.tiff --utc 2026-12-18T03:30:00Z --lat 32.87 --lon -97.25 --json local.json
 .\StarSolve.exe photo.jpg --utc 2026-12-18T03:30:00Z --up-camera 0,-1,0
 </pre><p>These are illustrative inputs. Supply the real exposure instant and east-positive site longitude. Use Z or an explicit offset such as -06:00. A calibrated vertical in physical camera axes allows an approximate site estimate with time. The example up vector is valid only for an exactly level, upright camera. If both site and vertical are given the site drives horizontal coordinates, and JSON also contains the vertical estimate. No time or location is inferred from EXIF. J2000 directions are approximately precessed to mean of date before using GMST. UTC approximates UT1. Proper motion, aberration, nutation, refraction and precise Earth orientation are omitted. No mount control is included.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
 Simulation and checks</h1>
 <pre class="fragment">.\StarSolve.exe --synthetic --seed 12345 --fov 60 --noise 0.5 --dropout 0.2 --false-stars 10
 .\StarSolve.exe --synthetic --noise 0 --distortion 0.012 --dx 8 --dy -6 --fit-lens --raw lens.png
 .\StarSolve.exe --test 10000 --seed 12345
 .\StarSolve.exe --test-images 100 --seed 12345
 </pre><p>Synthetic mode saves a 16-bit original (synthetic.png unless &ndash;raw is supplied), reopens it, detects stars and annotates a copy. It uses an artificial 10,000-star catalog. Its images are not real sky fields. FOV is horizontal in degrees, 15 to 100. Noise is per-axis centroid sigma in pixels. &ndash;read-noise is sensor noise sigma in counts, &ndash;hot-pixels sets isolated saturated pixels. The two tests exercise direct centroids and rendered PNGs respectively. See tests/benchmark.txt and AGENTS.md for measured outcomes.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md7"></a>
 Import or rebuild a catalog</h1>
 <pre class="fragment">.\StarSolve.exe --import hygdata_v41.csv --catalog custom.bin --max-mag 7.5
 </pre><p>Use <a href="https://github.com/astronexus/HYG-Database/tree/main/hyg/CURRENT">HYG v4.1</a> or a UTF-8 CSV without BOM with the exact header below. Include at least 12 stars and enough sky coverage for actual solving. </p><pre class="fragment">id,ra_deg,dec_deg,mag,name
 32349,101.287155,-16.716116,-1.46,Sirius
 </pre><p>IDs are positive unique 32-bit integers. Use epoch and equinox J2000, decimal degrees, apparent visual magnitude and optional names on a single line. The application assumes HIP IDs for unnamed labels. HYG uses RA hours, converted during import. The bundled index filters for HIP entries through magnitude 7.5 and retains the first record for each HIP ID. Use trusted indexes only. See NOTICE.md for provenance, licenses and source hashes.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md7"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md8"></a>
 Build from source</h1>
 <p>Tested with Visual Studio 2022 x64, CMake 3.29, Eigen 3.4.0 and OpenCV 4.10.0. The solver uses C++14, and the executable uses C++17 for filesystem support. Extract the <a href="https://github.com/opencv/opencv/releases/tag/4.10.0">OpenCV Windows package</a> and point OPENCV_ROOT to its build directory. </p><pre class="fragment">cmake -S . -B build -G "Visual Studio 17 2022" -A x64 -DOPENCV_ROOT=C:/opencv/build
 cmake --build build --config Release
 ctest --test-dir build -C Release --output-on-failure
 </pre><p>Without OPENCV_ROOT CMake uses an installed OpenCV 4 package. CMake looks for Eigen, then downloads a hash-pinned archive. For offline configuration add -DEIGEN_DIR=C:/path/to/eigen-3.4.0 containing Eigen/Core. Python 3.9+ is optional for integration tests. Run <a class="el" href="integration_8py.html" title="Offline command-line integration tests for an extracted StarSolve build.">tests/integration.py</a> with an optional executable path. Use Release for benchmarks. See AGENTS.md for architecture and limitations.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md8"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md9"></a>
 Optional deep index rebuild</h1>
 <p>The included deep.bin is ready to use. For a rebuild, download the two AT-HYG 3.2 parts linked in NOTICE.md to a scratch directory as sky1.gz and sky2.gz. Copy <a class="el" href="prepare__catalog_8py.html" title="Prepare the source catalog for narrow-field indexing.">prepare_catalog.py</a>, <a class="el" href="build__patterns_8py.html" title="Generate four-star patterns for the deep catalog.">build_patterns.py</a> and <a class="el" href="pack__deep_8py.html" title="Pack stars and pattern bins into the SSDEEP01 runtime index.">pack_deep.py</a> there. With Python 3.12, NumPy, pandas and SciPy installed, run these scripts in that order and put deep.bin beside the executable. Allow several GB of working memory. The normal CMake build uses the packaged indexes. Run <a class="el" href="auto_8py.html" title="Test automatic selection of the wide and narrow search paths.">tests/auto.py</a> with NumPy and opencv-python to test the executable against simulated catalog fields and two negative controls.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md9"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md10"></a>
 Developer documentation</h1>
 <p>Open the generated Doxygen guide at <span class="tt">docs/html/index.html</span> in a browser from a local checkout. Start with the plate-solving diagram, then follow the call and caller graphs from <span class="tt"><a class="el" href="main_8cpp.html" title="Command-line entry point for image solving, catalog import and tests.">main.cpp</a></span> into the wide and narrow searches. GitHub displays the HTML source in its file viewer.</p>
 <p>To rebuild the guide, install Doxygen and Graphviz, put <span class="tt">dot</span> on your PATH and run <span class="tt">doxygen Doxyfile</span> from the repository root. The checked-in HTML and interactive SVG graphs were built with Doxygen 1.18.0 and Graphviz 16.1.2.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md10"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md11"></a>
 Download</h1>
 <p><a href="http://ai.awright2009.com">http://ai.awright2009.com</a> has the processed bin files and windows executables </p>
 </div></div><!-- contents -->

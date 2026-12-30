@@ -1,7 +1,7 @@
 var structsky_1_1_photo =
 [
     [ "Photo", "structsky_1_1_photo.html#a644467b92519cbb7b81ef691378acbd2", null ],
-    [ "annotate", "structsky_1_1_photo.html#a6fb3cf402f9c89817032e671a880a6df", null ],
+    [ "annotate", "structsky_1_1_photo.html#ab7e24f39a5128798af0262f8a7a0c7e7", null ],
     [ "detect", "structsky_1_1_photo.html#a00ad0ac6f572dd2f5c0015d582a16dba", null ],
     [ "expand", "structsky_1_1_photo.html#ae4171b3ca18d20e7adaca33e9012f3a7", null ],
     [ "sourcePoint", "structsky_1_1_photo.html#a908426aeac761a136ed32d42c7952e1b", null ],

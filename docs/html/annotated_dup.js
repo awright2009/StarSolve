@@ -6,11 +6,15 @@ var annotated_dup =
         [ "Quad", "structsky_1_1anonymous__namespace_02deep_8cpp_03_1_1_quad.html", "structsky_1_1anonymous__namespace_02deep_8cpp_03_1_1_quad" ],
         [ "Index", "structsky_1_1anonymous__namespace_02deep_8cpp_03_1_1_index.html", "structsky_1_1anonymous__namespace_02deep_8cpp_03_1_1_index" ]
       ] ],
+      [ "anonymous_namespace{objects.cpp}", "namespacesky_1_1anonymous__namespace_02objects_8cpp_03.html", [
+        [ "Exif", "structsky_1_1anonymous__namespace_02objects_8cpp_03_1_1_exif.html", "structsky_1_1anonymous__namespace_02objects_8cpp_03_1_1_exif" ]
+      ] ],
       [ "Camera", "structsky_1_1_camera.html", "structsky_1_1_camera" ],
       [ "CatalogStar", "structsky_1_1_catalog_star.html", "structsky_1_1_catalog_star" ],
       [ "DeepResult", "structsky_1_1_deep_result.html", "structsky_1_1_deep_result" ],
       [ "Frame", "structsky_1_1_frame.html", "structsky_1_1_frame" ],
       [ "Horizontal", "structsky_1_1_horizontal.html", "structsky_1_1_horizontal" ],
+      [ "Marker", "structsky_1_1_marker.html", "structsky_1_1_marker" ],
       [ "Match", "structsky_1_1_match.html", "structsky_1_1_match" ],
       [ "ObservedStar", "structsky_1_1_observed_star.html", "structsky_1_1_observed_star" ],
       [ "Options", "structsky_1_1_options.html", "structsky_1_1_options" ],

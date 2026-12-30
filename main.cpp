@@ -8,7 +8,7 @@
 
 #include "navigation.h"
 #include "deep.h"
-#include "imaging.h"
+#include "objects.h"
 #include <iostream>
 #include <iomanip>
 #include <chrono>
@@ -23,6 +23,8 @@ namespace sky {int runRendered(int,unsigned);}
 
 struct Args{
     std::string input,out,index,json,csv,edges,utc,raw,deep;
+    bool trails=false,planets=true,unknowns=false;
+    std::string previous;
     bool custom=false,preprocess=false,centerOnly=false;
     bool mirror=false,lens=false,synthetic=false,mag=false,unnamed=true,hasLat=false,hasLon=false,vertical=false;
     int rendered=0,tests=0,labels=45,hot=50;
@@ -72,6 +74,10 @@ static Args parse(int argc,char** argv){
             std::cout<<R"(StarSolve photo.jpg [--catalog hipparcos.bin] [--output result.png] [--json result.json]
   --preprocess  GoPro HERO13 5568x4872, acquire center then fit full frame
   --center-only  Use the original HERO13 central solve only
+  --no-planets  Disable automatic planet candidates (requires --utc or dated JPEG with offset)
+  --unknowns    Circle unmatched detections in red
+  --trails     Search one exposure for colored trails with repeated flashes
+  --planes earlier.jpg  Compare red/left and green/right lights from a fixed camera
   --labels N --magnitudes --named-only --edges hip_pairs.csv --threshold 5 --try-mirror --fit-lens
   --utc YYYY-MM-DDTHH:MM:SSZ [--lat degrees --lon east_degrees] [--up-camera x,y,z]
 StarSolve --import stars.csv --catalog hipparcos.bin [--max-mag 7.5]
@@ -83,6 +89,9 @@ StarSolve --test-images N [--seed N]
 )";
             std::exit(0);
         }
+        if(k=="--trails"){a.trails=true;continue;}
+        if(k=="--no-planets"){a.planets=false;continue;}
+        if(k=="--unknowns"){a.unknowns=true;continue;}
         if(k=="--try-mirror"){a.mirror=true;continue;}
         if(k=="--center-only"){a.preprocess=a.centerOnly=true;continue;}
         if(k=="--preprocess"){a.preprocess=true;continue;}
@@ -99,6 +108,7 @@ StarSolve --test-images N [--seed N]
         else if(k=="--import")a.csv=v;
         else if(k=="--raw")a.raw=v;
         else if(k=="--edges")a.edges=v;
+        else if(k=="--planes")a.previous=v;
         else if(k=="--utc")a.utc=v;
         else if(k=="--lat"){a.hasLat=true;a.lat=number(v)*degree;}
         else if(k=="--lon"){a.hasLon=true;a.lon=number(v)*degree;}
@@ -151,7 +161,7 @@ StarSolve --test-images N [--seed N]
         a.out=(p.parent_path()/(p.stem().string()+"_solved.png")).string();
     }
     std::vector<std::string> paths;
-    for(auto p:{a.input,a.out,a.csv,a.json,a.index,a.deep,a.edges,std::string(argv[0])})if(!p.empty()){
+    for(auto p:{a.input,a.previous,a.out,a.csv,a.json,a.index,a.deep,a.edges,std::string(argv[0])})if(!p.empty()){
         for(auto& other:paths){
             auto resolve=[](const std::string& path){
                 auto f=fs::absolute(path).lexically_normal();
@@ -221,8 +231,8 @@ static void report(const Args& a,const Catalog& cat,size_t patterns,bool deep,co
     std::string frame=a.synthetic?"synthetic J2000 axes":"J2000";
     std::string status=s.solved?"SUCCESS":(s.ambiguous?"AMBIGUOUS":"UNSOLVED");
     int w=image.fullFrame?image.color.cols:image.gray.cols,h=image.fullFrame?image.color.rows:image.gray.rows;
-    std::cout<<std::setprecision(11)<<"StarSolve 0.5  "<<a.input<<"  "<<w<<" x "<<h<<"\n"
-             <<(deep?"AT-HYG narrow ":"wide ")<<frame<<" UTC "<<(a.utc.empty()?"unavailable":a.utc)<<"\nDetected "<<obs.size()
+    std::cout<<std::setprecision(11)<<"StarSolve 0.6  "<<a.input<<"  "<<w<<" x "<<h<<"\n"
+             <<(deep?"AT-HYG narrow ":"wide ")<<frame<<" explicit UTC "<<(a.utc.empty()?"unavailable":a.utc)<<"\nDetected "<<obs.size()
              <<" matched "<<s.matches.size()<<" patterns "<<patterns<<" quads "<<s.quads
              <<" candidates "<<s.candidates<<" solve pipeline seconds "<<elapsed<<"\n"<<status<<"\n";
     j<<std::setprecision(14)<<"{\"status\":"<<quote(status)<<",\"input\":"<<quote(a.input)
@@ -302,8 +312,25 @@ static void report(const Args& a,const Catalog& cat,size_t patterns,bool deep,co
         j<<"}";
         first=false;
     }
+    double jd=!a.planets?0:!a.utc.empty()?julian(a.utc):photoTime(a.input);
+    if(a.planets&&jd&&a.utc.empty())std::cout<<"Planet time from JPEG EXIF (mid-exposure)\n";
+    auto markers=identify(image,s,obs,jd,a.unknowns,a.previous,a.trails);
+    if(a.planets&&s.solved&&!jd)std::cout<<"Planets skipped: supply --utc or JPEG time with UTC offset\n";
+    j<<"],\"planet_time_source\":"<<quote(!a.planets?"disabled":!jd?"unavailable":a.utc.empty()?"EXIF":"explicit")
+     <<",\"planet_jd\":"<<(jd?decimal(jd):"null")<<",\"objects\":[";
+    first=true;
+    for(auto& m:markers){
+        if(!m.name.empty())std::cout<<m.name<<" candidate "<<m.point.x<<" "<<m.point.y<<"\n";
+        j<<(first?"":",")<<"{\"kind\":"<<quote(m.kind)<<",\"name\":"<<quote(m.name)
+         <<",\"source_x\":"<<m.point.x<<",\"source_y\":"<<m.point.y;
+        if(m.flashes)j<<",\"flash_count\":"<<m.flashes<<",\"trail_segment_px\":["
+            <<m.start.x<<","<<m.start.y<<","<<m.end.x<<","<<m.end.y<<"]";
+        if(m.error>=0)j<<",\"projection_error_px\":"<<m.error;
+        j<<"}";
+        first=false;
+    }
     j<<"]}\n";
-    image.annotate(a.out,s,cat,obs,a.labels,a.mag,a.unnamed,a.edges,panel);
+    image.annotate(a.out,s,cat,obs,a.labels,a.mag,a.unnamed,a.edges,panel,markers);
     if(!a.json.empty()){
         std::ofstream out(a.json);
         if(!(out<<j.str()<<std::flush))throw std::runtime_error("Cannot write JSON");

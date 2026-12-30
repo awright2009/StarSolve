@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['wrap_0',['wrap',['../namespacesky.html#af660fab2016f9b3ee274b85657c309ac',1,'sky']]],
-  ['writepng_1',['writePNG',['../namespacesky.html#a857f6f47320af981d91e86261ff0e847',1,'sky']]]
+  ['time_0',['time',['../structsky_1_1anonymous__namespace_02objects_8cpp_03_1_1_exif.html#a123b84a442da26088d1193f065c15911',1,'sky::anonymous_namespace{objects.cpp}::Exif']]]
 ];

@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['main_0',['main',['../main_8cpp.html#acaf2b06df9da0b6f86f4d70c5e3f2255',1,'main.cpp']]]
+  ['lights_0',['lights',['../namespacesky_1_1anonymous__namespace_02objects_8cpp_03.html#a422eb1c49f2f7214017145a7aa91f602',1,'sky::anonymous_namespace{objects.cpp}']]]
 ];

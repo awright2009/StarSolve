@@ -1,0 +1,9 @@
+<map id="objects.h" name="objects.h">
+<area shape="rect" id="Node000001" title="Post&#45;solve object associations in the original image coordinates." alt="" coords="120,5,195,32"/>
+<area shape="rect" id="Node000002" href="$imaging_8cpp.html" title="Image preparation, star centroid measurements and labeled output." alt="" coords="5,80,97,107"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="129,41,71,82,68,77,124,40"/>
+<area shape="rect" id="Node000003" href="$main_8cpp.html" title="Command&#45;line entry point for image solving, catalog import and tests." alt="" coords="120,80,195,107"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="160,46,160,81,155,78,156,50"/>
+<area shape="rect" id="Node000004" href="$objects_8cpp.html" title="Offline time extraction, planet matching and fixed&#45;camera light motion." alt="" coords="219,80,307,107"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="189,38,247,79,242,79,188,44"/>
+</map>

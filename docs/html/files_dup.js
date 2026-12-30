@@ -10,6 +10,8 @@ var files_dup =
     [ "imaging.h", "imaging_8h.html", "imaging_8h" ],
     [ "main.cpp", "main_8cpp.html", "main_8cpp" ],
     [ "navigation.h", "navigation_8h.html", "navigation_8h" ],
+    [ "objects.cpp", "objects_8cpp.html", "objects_8cpp" ],
+    [ "objects.h", "objects_8h.html", "objects_8h" ],
     [ "pack_deep.py", "pack__deep_8py.html", "pack__deep_8py" ],
     [ "prepare_catalog.py", "prepare__catalog_8py.html", "prepare__catalog_8py" ],
     [ "preprocess_test.py", "preprocess__test_8py.html", "preprocess__test_8py" ],

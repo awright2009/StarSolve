@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">StarSolve<span id="projectnumber">&#160;0.5</span>
+   <div id="projectname">StarSolve<span id="projectnumber">&#160;0.6</span>
    </div>
    <div id="projectbrief">Offline wide-field and narrow-field plate solving</div>
   </td>
@@ -126,8 +126,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:ae4171b3ca18d20e7adaca33e9012f3a7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Detect stars over the complete HERO13 photo and refine the lens and pose.  <br /></td></tr>
 <tr class="memitem:a00ad0ac6f572dd2f5c0015d582a16dba" id="r_a00ad0ac6f572dd2f5c0015d582a16dba"><td class="memItemLeft"><a class="el" href="namespacesky.html#ad05b737bc44881ee8830979c5347333b">Observations</a>&#160;</td><td class="memItemRight"><a class="el" href="#a00ad0ac6f572dd2f5c0015d582a16dba">detect</a> (double threshold=5) const</td></tr>
 <tr class="memdesc:a00ad0ac6f572dd2f5c0015d582a16dba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Measure compact connected sources above the estimated sky background.  <br /></td></tr>
-<tr class="memitem:a6fb3cf402f9c89817032e671a880a6df" id="r_a6fb3cf402f9c89817032e671a880a6df"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a6fb3cf402f9c89817032e671a880a6df">annotate</a> (const std::string &amp;, const <a class="el" href="structsky_1_1_solution.html">Solution</a> &amp;, const <a class="el" href="namespacesky.html#a95109d93b061983b0904b0f3bd9217ee">Catalog</a> &amp;, const <a class="el" href="namespacesky.html#ad05b737bc44881ee8830979c5347333b">Observations</a> &amp;, int, bool, bool, const std::string &amp;, std::vector&lt; std::string &gt;) const</td></tr>
-<tr class="memdesc:a6fb3cf402f9c89817032e671a880a6df"><td class="mdescLeft">&#160;</td><td class="mdescRight">Save a labeled copy of the photo in source pixel coordinates.  <br /></td></tr>
+<tr class="memitem:ab7e24f39a5128798af0262f8a7a0c7e7" id="r_ab7e24f39a5128798af0262f8a7a0c7e7"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab7e24f39a5128798af0262f8a7a0c7e7">annotate</a> (const std::string &amp;, const <a class="el" href="structsky_1_1_solution.html">Solution</a> &amp;, const <a class="el" href="namespacesky.html#a95109d93b061983b0904b0f3bd9217ee">Catalog</a> &amp;, const <a class="el" href="namespacesky.html#ad05b737bc44881ee8830979c5347333b">Observations</a> &amp;, int, bool, bool, const std::string &amp;, std::vector&lt; std::string &gt;, const std::vector&lt; <a class="el" href="structsky_1_1_marker.html">Marker</a> &gt; &amp;) const</td></tr>
+<tr class="memdesc:ab7e24f39a5128798af0262f8a7a0c7e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Save a labeled copy of the photo in source pixel coordinates.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
@@ -138,7 +138,7 @@ Public Attributes</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock">
-<p class="definition">Definition at line <a class="el" href="imaging_8h_source.html#l00014">14</a> of file <a class="el" href="imaging_8h_source.html">imaging.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="imaging_8h_source.html#l00015">15</a> of file <a class="el" href="imaging_8h_source.html">imaging.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a644467b92519cbb7b81ef691378acbd2" name="a644467b92519cbb7b81ef691378acbd2"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a644467b92519cbb7b81ef691378acbd2">&#9670;&#160;</a></span>Photo()</h2>
@@ -191,8 +191,8 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="a6fb3cf402f9c89817032e671a880a6df" name="a6fb3cf402f9c89817032e671a880a6df"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6fb3cf402f9c89817032e671a880a6df">&#9670;&#160;</a></span>annotate()</h2>
+<a id="ab7e24f39a5128798af0262f8a7a0c7e7" name="ab7e24f39a5128798af0262f8a7a0c7e7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab7e24f39a5128798af0262f8a7a0c7e7">&#9670;&#160;</a></span>annotate()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -240,7 +240,12 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">std::vector&lt; std::string &gt;</td>          <td class="paramname"><span class="paramname"><em>panel</em></span>&#160;) const</td>
+          <td class="paramtype">std::vector&lt; std::string &gt;</td>          <td class="paramname"><span class="paramname"><em>panel</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="structsky_1_1_marker.html">Marker</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>markers</em></span>&#160;) const</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -256,22 +261,18 @@ Here is the caller graph for this function:</div>
     <tr><td class="paramdir">[in]</td><td class="paramname">mag</td><td>(<span class="tt">bool</span>) Append apparent magnitudes to labels. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">unnamed</td><td>(<span class="tt">bool</span>) Allow identifiers when proper names are unavailable. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">lines</td><td>(<span class="tt">const std::string&amp;</span>) Optional file of star identifier pairs to connect. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">markers</td><td>(const std::vector&lt;Marker&gt;&amp;) Planet, aircraft and unmatched source annotations in original pixels. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">panel</td><td>(<span class="tt">std::vector&lt;std::string&gt;</span>) Status lines to draw beneath the verification heading.</td></tr>
   </table>
   </dd>
 </dl>
 <dl class="section user"><dt>Return value</dt><dd>None (void). </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="imaging_8cpp_source.html#l00237">237</a> of file <a class="el" href="imaging_8cpp_source.html">imaging.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="imaging_8cpp_source.html#l00238">238</a> of file <a class="el" href="imaging_8cpp_source.html">imaging.cpp</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="structsky_1_1_photo_a6fb3cf402f9c89817032e671a880a6df_cgraph.svg" width="490" height="187"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="structsky_1_1_photo_a6fb3cf402f9c89817032e671a880a6df_icgraph.svg" width="256" height="62"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="structsky_1_1_photo_ab7e24f39a5128798af0262f8a7a0c7e7_cgraph.svg" width="490" height="187"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -397,7 +398,7 @@ Here is the call graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="structsky_1_1_photo_a908426aeac761a136ed32d42c7952e1b_icgraph.svg" width="546" height="139"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="structsky_1_1_photo_a908426aeac761a136ed32d42c7952e1b_icgraph.svg" width="546" height="214"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -415,7 +416,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="imaging_8h_source.html#l00015">15</a> of file <a class="el" href="imaging_8h_source.html">imaging.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="imaging_8h_source.html#l00016">16</a> of file <a class="el" href="imaging_8h_source.html">imaging.h</a>.</p>
 
 </div>
 </div>
@@ -431,7 +432,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="imaging_8h_source.html#l00019">19</a> of file <a class="el" href="imaging_8h_source.html">imaging.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="imaging_8h_source.html#l00020">20</a> of file <a class="el" href="imaging_8h_source.html">imaging.h</a>.</p>
 
 </div>
 </div>
@@ -447,7 +448,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="imaging_8h_source.html#l00019">19</a> of file <a class="el" href="imaging_8h_source.html">imaging.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="imaging_8h_source.html#l00020">20</a> of file <a class="el" href="imaging_8h_source.html">imaging.h</a>.</p>
 
 </div>
 </div>
@@ -463,7 +464,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="imaging_8h_source.html#l00015">15</a> of file <a class="el" href="imaging_8h_source.html">imaging.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="imaging_8h_source.html#l00016">16</a> of file <a class="el" href="imaging_8h_source.html">imaging.h</a>.</p>
 
 </div>
 </div>
