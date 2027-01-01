@@ -210,7 +210,12 @@ DeepResult search(const Index& db,const Observations& obs,int width,int height){
  */
 DeepResult solveDeep(const std::string& file,const Observations& obs,int w,int h,bool mirror){
     if(obs.size()<15)return {};
+#ifdef STARSOLVE_SINGLE_DEEP_CATALOG
+    // Each web worker mounts one immutable catalog for its entire lifetime.
+    static const Index db(file);
+#else
     Index db(file);
+#endif
     auto result=search(db,obs,w,h);
     if(mirror){
         auto rev=obs;

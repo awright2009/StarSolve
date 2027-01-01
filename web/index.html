@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#09121d">
+<title>StarSolve · Offline plate solver</title>
+<link rel="icon" href="icon.svg"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon.png"><link rel="stylesheet" href="style.css"></head>
+<body><header><div class="wrap"><img width="42" src="icon.svg" alt=""><h1>StarSolve</h1><span class="sub">PLATE SOLVER</span><span id="offline">Preparing offline app…</span><button id="library">Catalogs</button></div></header>
+<main class="wrap">
+<div class="tools">
+<button id="open" class="primary"><svg viewBox="0 0 24 24"><path d="M3 5h7l2 3h9v12H3zM3 11h18"/></svg>Open photo</button><input id="photo" type="file" accept="image/*" hidden>
+<button id="camera"><svg viewBox="0 0 24 24"><path d="M2 7h5l2-3h6l2 3h5v13H2z"/><circle cx="12" cy="13" r="4"/></svg>Camera</button>
+<button id="demo">Example</button><span class="spacer"></span>
+<label><input type="checkbox" checked id="rings">Matches</label><label><input type="checkbox" checked id="labels">Names</label></div>
+<div class="layout">
+<section class="viewer">
+<div id="stage"><canvas id="chart"></canvas><video muted playsinline id="feed" hidden></video><div id="reticle" hidden>+</div></div>
+<div class="bar"><span id="filename">Orion</span><span id="dim"></span><button id="save">Save PNG</button></div>
+</section>
+<aside>
+<div class="settings"><label for="mode" class="eyebrow">Star catalog</label>
+<select id="mode"><option value="hipparcos.bin">Wide field · Hipparcos</option><option value="deep.bin">Narrow field · Deep</option></select>
+<div class="bar"><span id="storage"></span><button id="manage">Manage</button></div>
+<label id="lensRow"><input type="checkbox" id="lens" checked>Fit lens distortion</label>
+<div id="cameraOptions" hidden><label for="resolution">Camera long edge</label><select id="resolution"><option value="960">960 px · Fast</option><option value="1440" selected>1440 px · Balanced</option><option value="2560">2560 px · Detail</option></select></div>
+<div class="run"><button id="solve" class="primary">Solve image</button><button id="live" hidden>Start live</button><button id="cancel" hidden>Cancel</button></div>
+<p id="status" role="status"></p></div>
+<div class="readout"><div class="bar"><b class="eyebrow">Solution · J2000</b><span id="badge"></span></div>
+<div id="stats"></div><div class="bar"><span id="timing"></span><button id="json">Save JSON</button></div></div>
+</aside></div>
+<footer><span>Photos and camera frames stay on this device.</span><button id="guide">Offline setup &amp; credits</button></footer>
+</main>
+<dialog id="drawer"><form method="dialog"><button aria-label="Close">×</button></form><h2>Star catalogs</h2>
+<p>Select the files you already have, or download a catalog once and open it here. No catalogs download automatically.</p>
+<div id="catalogs"></div>
+<label><input type="checkbox" checked id="remember">Keep a copy in this browser for offline use</label>
+<button id="import" class="primary">Choose catalog files</button><input hidden type="file" multiple id="files">
+<p id="progress" role="status"></p>
+<details id="help"><summary>Offline setup &amp; credits</summary><p>On iPhone, open this page in Safari and use Share → Add to Home Screen. Launch the installed app online, import the catalog from Files and wait for “Offline ready” and “Saved on device”. Test in airplane mode. Keep the original files in On My iPhone in case browser storage is cleared.</p>
+<p>Use Wide for phone photos and Deep for telescope fields. Live mode uses the rear camera and the wide catalog. Hold still with a clear view of the stars. For faint stars try a Night mode photo in Camera, then use Open photo. The deep index needs several hundred MB of free memory.</p>
+<p>The preview uses a saved desktop solution. Solve image runs a new blind search. Measurements are approximate. For experimentation only.</p>
+<p>Orion by Taavi Niittee, CC0. HYG and AT-HYG data by David Nash / Astronexus and contributors, adapted under CC BY-SA 4.0. <a href="NOTICE.txt">Data notices</a> · <a href="Eigen.txt">Eigen</a> · <a href="Emscripten.txt">Emscripten</a></p></details>
+</dialog><script type="module" src="app.js"></script></body></html>
+
