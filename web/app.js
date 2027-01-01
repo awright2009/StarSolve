@@ -5,7 +5,7 @@ const wide=()=>mode()==='hipparcos.bin'
 const catalogs=new Map(),saved=new Set()
 const chart=$('chart'),feed=$('feed'),source=document.createElement('canvas')
 const pixels=source.getContext('2d',{willReadFrequently:true})
-let result,worker,busy=false,live=false,stream,timer,epoch=0,started,ready=false
+let result,worker,busy=false,live=false,stream,timer,epoch=0,started,ready=false,opening=false
 const offlineError=()=>$('offline').textContent='Offline cache unavailable'
 if('serviceWorker' in navigator){
  navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{
@@ -35,17 +35,20 @@ const state=n=>saved.has(n)?'Saved on device':catalogs.has(n)?'This session only
 function controls(){
  $('storage').textContent=state(mode())
  $('storage').className=catalogs.has(mode())?'good':''
- $('solve').textContent=stream?'Capture & solve':'Solve image'
- $('solve').disabled=busy||live||(!stream&&!ready)
+ $('solve').textContent=stream?(catalogs.has(mode())?'Capture & solve':'Capture'):'Solve image'
+ $('camera').disabled=opening
+ $('solve').disabled=opening||busy||live||(!stream&&!ready)
  $('cancel').hidden=!busy||live
- $('live').hidden=!stream||!wide()
+ $('live').hidden=!stream||!wide()||(+$('seconds').value>0&&!live)
  $('live').textContent=live?'Stop live':'Start live'
  $('cameraOptions').hidden=!stream
  $('lensRow').hidden=!wide()
  $('save').disabled=!ready||!!stream||busy
  $('json').disabled=!result?.matches||!!stream||busy
  $('mode').disabled=$('lens').disabled=busy||live
- $('camera').textContent=stream?'Stop camera':'Camera'
+ $('camera').textContent=stream?'Stop camera':'Stack / Live'
+ $('clean').hidden=!!stream||!ready||busy
+ $('seconds').disabled=$('resolution').disabled=busy||live
 }
 function library(){
  $('catalogs').replaceChildren()
@@ -166,6 +169,7 @@ function reset(){
  clearTimeout(timer)
 }
 function stop(){
+ opening=false
  epoch++
  if(busy){reset();show(null)}
  live=false;clearTimeout(timer)
@@ -193,10 +197,22 @@ async function photo(file){
 $('open').onclick=()=>$('photo').click()
 $('photo').onchange=e=>{if(e.target.files.length)photo(e.target.files[0]);e.target.value=''}
 $('demo').onclick=()=>photo()
+$('seconds').onchange=()=>{
+ try{localStorage.setItem('star-stack', $('seconds').value)}catch{}
+ controls()
+}
+try{
+ const savedTime=localStorage.getItem('star-stack')
+ if(['0','2','5','10'].includes(savedTime))$('seconds').value=savedTime
+}catch{}
+$('native').onclick=()=>{stop();$('still').click()}
+$('still').onchange=e=>{if(e.target.files.length)photo(e.target.files[0]);e.target.value=''}
+$('clean').onclick=()=>source.toBlob(b=>download(b,'png'))
 $('camera').onclick=async()=>{
  if(stream){stop();say('Camera stopped.');return}
  stop()
  const id=epoch
+ opening=true;controls()
  try{
   const s=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:2560},height:{ideal:1440}}})
   if(id!==epoch){s.getTracks().forEach(t=>t.stop());return}
@@ -204,21 +220,66 @@ $('camera').onclick=async()=>{
   feed.hidden=$('reticle').hidden=false
   await feed.play()
   if(id!==epoch)return
-  show(null);say('Hold still. Capture a frame or start live solving.')
+  opening=false
+  show(null);say('Hold still. Use a stack for faint stars or a single frame for live solving.')
  }catch{if(id===epoch){stop();say('Camera unavailable. Check camera permission or open a photo.')}}
 }
 function fail(message){
  reset();stop();show(null);say(message)
 }
-function solve(){
+async function stack(seconds,id){
+ // Sample distinct video frames at up to 10 Hz. Use one fixed accumulator
+ // and commit only the finished image, preserving the old photo on cancel.
+ const canvas=document.createElement('canvas')
+ const ctx=canvas.getContext('2d',{willReadFrequently:true})
+ const scale=Math.min(1,+$('resolution').value/Math.max(feed.videoWidth,feed.videoHeight))
+ const w=canvas.width=Math.round(feed.videoWidth*scale),h=canvas.height=Math.round(feed.videoHeight*scale)
+ if(!w||!h)throw Error('Camera is not ready.')
+ const sums=new Uint16Array(w*h*3),start=performance.now()
+ let count=0,last=-1
+ do{
+  if(id!==epoch)return
+  if(feed.currentTime!==last){
+   last=feed.currentTime
+   ctx.drawImage(feed,0,0,w,h)
+   const a=ctx.getImageData(0,0,w,h).data
+   for(let i=0,j=0;i<a.length;i+=4){
+    sums[j++]+=a[i];sums[j++]+=a[i+1];sums[j++]+=a[i+2]
+   }
+   count++
+  }
+  say('Hold still · '+Math.max(0,seconds-(performance.now()-start)/1000).toFixed(1)+' s · '+count+' frames')
+  await new Promise(resolve=>setTimeout(resolve,100))
+ }while(performance.now()-start<seconds*1000&&count<120)
+ if(id!==epoch)return
+ if(count<2)throw Error('Camera stalled. Try Open photo.')
+ const image=ctx.createImageData(w,h),a=image.data
+ for(let i=0,j=0;i<a.length;i+=4){
+  a[i]=sums[j++]/count;a[i+1]=sums[j++]/count;a[i+2]=sums[j++]/count;a[i+3]=255
+ }
+ source.width=w;source.height=h;pixels.putImageData(image,0,0)
+ ready=true
+ $('filename').textContent=seconds+' s stack · '+count+' frames'
+}
+async function solve(){
  if(busy)return
- if(!catalogs.has(mode())){manage();return}
+ if((!stream||live)&&!catalogs.has(mode())){manage();return}
  try{
   started=performance.now()
   if(stream){
-   capture(feed,feed.videoWidth,feed.videoHeight,+$('resolution').value)
-   $('filename').textContent='Camera frame'
-   if(!live)stop()
+   const seconds=+$('seconds').value
+   if(seconds&&!live){
+    const id=epoch
+    busy=true;controls()
+    await stack(seconds,id)
+    if(id!==epoch)return
+    busy=false
+   }else{
+    capture(feed,feed.videoWidth,feed.videoHeight,+$('resolution').value)
+    $('filename').textContent='Camera frame'
+   }
+   if(!live){stop();show(null)}
+   if(!catalogs.has(mode())){say('Capture ready. Save the unmarked PNG or add a catalog to solve.');return}
   }
   const w=source.width,h=source.height,rgba=pixels.getImageData(0,0,w,h).data
   const file=worker?undefined:catalogs.get(mode())
@@ -243,6 +304,7 @@ function solve(){
 $('solve').onclick=solve
 $('live').onclick=()=>{
  if(live){stop();say('Live capture stopped.');return}
+ if(!catalogs.has(mode())){manage();return}
  live=true;solve()
 }
 $('cancel').onclick=()=>{stop();say('Canceled.')}
@@ -264,4 +326,3 @@ for(const n of ['hipparcos.bin','deep.bin']){
   if(blob){saved.add(n);catalogs.set(n,blob);library()}
  }catch{}
 }
-

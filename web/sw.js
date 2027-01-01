@@ -1,4 +1,4 @@
-const version='starsolve-shell-v2'
+const version='starsolve-shell-v3'
 const urls=['./','index.html','style.css','app.js','worker.js','core.js','core.wasm','app.webmanifest','icon.png','icon.svg','orion.jpg','orion.json','catalogs.json','NOTICE.txt','Emscripten.txt','Eigen.txt'].map(p=>new URL(p,self.registration.scope).href)
 self.oninstall=e=>e.waitUntil((async()=>{
  const cache=await caches.open(version)
@@ -15,4 +15,3 @@ self.onfetch=e=>{
  if(e.request.method==='GET'&&urls.includes(url.href))
   e.respondWith(caches.open(version).then(c=>c.match(url.href)).then(r=>r||fetch(e.request)))
 }
-

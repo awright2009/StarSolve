@@ -6,7 +6,8 @@
 <main class="wrap">
 <div class="tools">
 <button id="open" class="primary"><svg viewBox="0 0 24 24"><path d="M3 5h7l2 3h9v12H3zM3 11h18"/></svg>Open photo</button><input id="photo" type="file" accept="image/*" hidden>
-<button id="camera"><svg viewBox="0 0 24 24"><path d="M2 7h5l2-3h6l2 3h5v13H2z"/><circle cx="12" cy="13" r="4"/></svg>Camera</button>
+<button id="camera"><svg viewBox="0 0 24 24"><path d="M2 7h5l2-3h6l2 3h5v13H2z"/><circle cx="12" cy="13" r="4"/></svg>Stack / Live</button>
+<button id="native">Take photo</button><input id="still" type="file" accept="image/*" capture="environment" hidden>
 <button id="demo">Example</button><span class="spacer"></span>
 <label><input type="checkbox" checked id="rings">Matches</label><label><input type="checkbox" checked id="labels">Names</label></div>
 <div class="layout">
@@ -19,8 +20,10 @@
 <select id="mode"><option value="hipparcos.bin">Wide field · Hipparcos</option><option value="deep.bin">Narrow field · Deep</option></select>
 <div class="bar"><span id="storage"></span><button id="manage">Manage</button></div>
 <label id="lensRow"><input type="checkbox" id="lens" checked>Fit lens distortion</label>
-<div id="cameraOptions" hidden><label for="resolution">Camera long edge</label><select id="resolution"><option value="960">960 px · Fast</option><option value="1440" selected>1440 px · Balanced</option><option value="2560">2560 px · Detail</option></select></div>
-<div class="run"><button id="solve" class="primary">Solve image</button><button id="live" hidden>Start live</button><button id="cancel" hidden>Cancel</button></div>
+<div id="cameraOptions" hidden><label for="seconds">Night capture</label><select id="seconds"><option value="0">Single video frame</option><option value="2">2 seconds · Stack</option><option value="5" selected>5 seconds · Stack</option><option value="10">10 seconds · Stack</option></select>
+<p>Keep the phone still. Stacking averages video frames. For a longer shutter use iPhone Camera in Night mode and Open photo.</p>
+<label for="resolution">Maximum image size</label><select id="resolution"><option value="960">960 px · Fast</option><option value="1440" selected>1440 px · Balanced</option><option value="2560">2560 px · Detail</option></select></div>
+<button id="clean" hidden>Save unmarked PNG</button><div class="run"><button id="solve" class="primary">Solve image</button><button id="live" hidden>Start live</button><button id="cancel" hidden>Cancel</button></div>
 <p id="status" role="status"></p></div>
 <div class="readout"><div class="bar"><b class="eyebrow">Solution · J2000</b><span id="badge"></span></div>
 <div id="stats"></div><div class="bar"><span id="timing"></span><button id="json">Save JSON</button></div></div>
@@ -38,4 +41,3 @@
 <p>The preview uses a saved desktop solution. Solve image runs a new blind search. Measurements are approximate. For experimentation only.</p>
 <p>Orion by Taavi Niittee, CC0. HYG and AT-HYG data by David Nash / Astronexus and contributors, adapted under CC BY-SA 4.0. <a href="NOTICE.txt">Data notices</a> · <a href="Eigen.txt">Eigen</a> · <a href="Emscripten.txt">Emscripten</a></p></details>
 </dialog><script type="module" src="app.js"></script></body></html>
-
