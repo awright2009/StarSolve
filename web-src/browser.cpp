@@ -3,6 +3,8 @@
  */
 #include "astronomy.h"
 #include "deep.h"
+#include "objects.h"
+#include <opencv2/imgproc.hpp>
 #include <emscripten.h>
 #include <algorithm>
 #include <fstream>
@@ -11,83 +13,10 @@
 #include <iomanip>
 using namespace sky;
 namespace {
-/** @brief Approximate a Gaussian background by three separable box passes.
- * @param[in,out] a Row-major luminance samples.
- * @param[in] w,h Frame dimensions in pixels.
- * @return Nothing.
- */
-void smooth(std::vector<float>& a,int w,int h){
-    std::vector<float> tmp(a.size());
-    for(int pass=0;pass<6;pass++){
-        int n=pass%2?h:w, step=pass%2?w:1;
-        for(int line=0;line<(pass%2?w:h);line++){
-            int base=pass%2?line:line*w;
-            auto sample=[&](int i){return a[base+std::clamp(i,0,n-1)*step];};
-            double sum=0;
-            for(int i=-14;i<=14;i++)sum+=sample(i);
-            for(int i=0;i<n;i++){
-                tmp[base+i*step]=float(sum/29);
-                sum+=sample(i+15)-sample(i-14);
-            }
-        }
-        a.swap(tmp);
-    }
-}
-/** @brief Find flux-weighted centroids using islands for wide fields or local maxima for deep fields.
- * @param[in] a Background-subtracted luminance.
- * @param[in] w,h Pixel dimensions.
- * @param[in] deep Use the narrow-field detector.
- * @return Brightest valid observations in descending order.
- */
-Observations detect(const std::vector<float>& a,int w,int h,bool deep){
-    Observations out;
-    if(deep){
-        for(int y=12;y<h-12;y++)for(int x=12;x<w-12;x++){
-            int k=y*w+x; double peak=a[k];
-            if(peak<=12)continue;
-            bool top=true;
-            for(int i=-4;i<=4&&top;i++)for(int j=-4;j<=4;j++)
-                if(a[k+i*w+j]>peak){top=false;break;}
-            if(!top)continue;
-            double sum=0,dx=0,dy=0;
-            for(int i=-5;i<=5;i++)for(int j=-5;j<=5;j++){
-                double v=std::max(0.,a[k+i*w+j]-std::max(6.,peak*.08));
-                dx+=v*j;dy+=v*i;sum+=v;
-            }
-            if(sum>=120&&dx*dx+dy*dy<=5*sum*sum)out.push_back({x+dx/sum,y+dy/sum,sum,3});
-        }
-    }else{
-        std::vector<float> sample;
-        for(int y=0;y<h;y+=3)for(int x=0;x<w;x+=3)sample.push_back(a[y*w+x]);
-        auto median=[&](){auto i=sample.begin()+sample.size()/2;std::nth_element(sample.begin(),i,sample.end());return *i;};
-        double bg=median();
-        for(auto& v:sample)v=std::abs(v-bg);
-        double threshold=bg+5*std::max(.5,1.4826*median());
-        std::vector<unsigned char> mask(a.size());
-        for(size_t i=0;i<a.size();i++)mask[i]=a[i]>threshold;
-        std::vector<int> queue;
-        for(int k=0;k<w*h;k++)if(mask[k]){
-            queue.clear();queue.push_back(k);mask[k]=0;
-            double sum=0,xs=0,ys=0,xx=0,yy=0,xy=0;
-            int l=w,r=0,t=h,b=0;
-            for(size_t n=0;n<queue.size();n++){
-                int p=queue[n],x=p%w,y=p/w;
-                l=std::min(l,x);r=std::max(r,x);t=std::min(t,y);b=std::max(b,y);
-                double v=a[p]-bg;
-                sum+=v;xs+=x*v;ys+=y*v;xx+=x*x*v;yy+=y*y*v;xy+=x*y*v;
-                for(int i=std::max(0,y-1);i<=std::min(h-1,y+1);i++)
-                    for(int j=std::max(0,x-1);j<=std::min(w-1,x+1);j++)
-                        if(mask[i*w+j]){mask[i*w+j]=0;queue.push_back(i*w+j);}
-            }
-            if(queue.size()<3||queue.size()>1200||!l||!t||r==w-1||b==h-1)continue;
-            if(r-l+1>3*(b-t+1)||b-t+1>3*(r-l+1))continue;
-            xs/=sum;ys/=sum;xx=xx/sum-xs*xs;yy=yy/sum-ys*ys;xy=xy/sum-xs*ys;
-            if(hypot(xx-yy,2*xy)<=.87*(xx+yy))out.push_back({xs,ys,sum,sqrt(queue.size()/pi)});
-        }
-    }
-    std::sort(out.begin(),out.end(),[](auto& a,auto& b){return a.brightness>b.brightness;});
-    if(out.size()>(deep?1200:1000))out.resize(deep?1200:1000);
-    return out;
+cv::Mat decode(const unsigned char* pixels,int w,int h){
+    cv::Mat bgr;
+    cv::cvtColor(cv::Mat(h,w,CV_8UC4,const_cast<unsigned char*>(pixels)),bgr,cv::COLOR_RGBA2BGR);
+    return bgr;
 }
 std::unique_ptr<Solver> wide;
 std::string result;
@@ -97,18 +26,17 @@ std::string result;
  * @param[in] w,h Frame size.
  * @param[in] deep Nonzero for the deep catalog.
  * @param[in] lens Fit lens distortion in wide mode.
+ * @param[in] flags Bit mask for planets (1), unknowns (2), aircraft (4),
+ * supplied midpoint (8) and camera clock (16).
+ * @param[in] utcMs Exposure midpoint in Unix milliseconds when bit 8 is set.
+ * @param[in] prior Earlier RGBA8 frame of the same size or nullptr.
  * @return Pointer to JSON valid until the next call.
  */
-extern "C" EMSCRIPTEN_KEEPALIVE const char* solve_frame(const unsigned char* pixels,int w,int h,int deep,int lens){
+extern "C" EMSCRIPTEN_KEEPALIVE const char* solve_frame(const unsigned char* pixels,int w,int h,int deep,int lens,int flags,double utcMs,const unsigned char* prior){
     try{
         if(w<32||h<32||w>4096||h>4096||w*h>9000000)throw std::runtime_error("size");
-        std::vector<float> a(w*h);
-        auto gray=[&](int i){auto p=pixels+4*i;return (77*p[0]+150*p[1]+29*p[2])/256.f;};
-        for(int i=0;i<w*h;i++)a[i]=gray(i);
-        smooth(a,w,h);
-        for(int i=0;i<w*h;i++)a[i]=gray(i)-a[i];
-        auto obs=detect(a,w,h,deep);
-        a.clear();a.shrink_to_fit();
+        Photo image(decode(pixels,w,h));
+        auto obs=deep?detectPeaks(image.gray):image.detect();
         Solution s;DeepResult narrow;
         if(obs.size()>=12){
             if(deep){
@@ -145,6 +73,34 @@ extern "C" EMSCRIPTEN_KEEPALIVE const char* solve_frame(const unsigned char* pix
                 if(!first)out<<",";
                 first=false;
                 out<<"{\"x\":"<<o.x<<",\"y\":"<<o.y<<",\"id\":"<<star.id<<",\"name\":"<<std::quoted(star.name)<<",\"mag\":"<<star.magnitude<<",\"residual\":"<<m.residual<<"}";
+            }
+            double jd=0;
+            const char* source="disabled";
+            if(flags&1){
+                if(flags&8){
+                    jd=2440587.5+utcMs/86400000.;
+                    source=(flags&16)?"camera":"explicit";
+                }else{
+                    jd=photoTime("/frame.jpg");
+                    source=jd?"EXIF":"unavailable";
+                }
+            }
+            auto markers=identifyRaster(image,s,obs,jd,flags&2,
+                            (flags&4)&&prior?decode(prior,w,h):cv::Mat(),flags&4);
+            out<<"],\"planet_time_source\":"<<std::quoted(source)<<",\"planet_jd\":";
+            if(jd)out<<std::setprecision(16)<<jd;else out<<"null";
+            out<<",\"objects\":[";
+            first=true;
+            for(const auto& m:markers){
+                if(!first)out<<",";
+                first=false;
+                out<<"{\"kind\":"<<std::quoted(m.kind)<<",\"name\":"<<std::quoted(m.name)
+                   <<",\"source_x\":"<<m.point.x<<",\"source_y\":"<<m.point.y
+                   <<",\"radius\":"<<m.radius;
+                if(m.flashes)out<<",\"flash_count\":"<<m.flashes<<",\"trail_segment_px\":["
+                               <<m.start.x<<","<<m.start.y<<","<<m.end.x<<","<<m.end.y<<"]";
+                if(m.error>=0)out<<",\"projection_error_px\":"<<m.error;
+                out<<"}";
             }
             out<<"]";
         }

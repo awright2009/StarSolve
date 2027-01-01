@@ -9,7 +9,9 @@
 #include "objects.h"
 #include "astronomy.h"
 #include <opencv2/imgproc.hpp>
+#ifndef __EMSCRIPTEN__
 #include <opencv2/imgcodecs.hpp>
+#endif
 #include <fstream>
 #include <map>
 #include <sstream>
@@ -42,6 +44,7 @@ Observations detectPeaks(const cv::Mat& gray){
     if(peaks.size()>1200)peaks.resize(1200);
     return peaks;
 }
+#ifndef __EMSCRIPTEN__
 /**
  * @brief Write the image to disk and report encoding failures.
  *
@@ -82,6 +85,7 @@ void render(const Frame& frame,unsigned seed,const std::string& path,double nois
     img.convertTo(img,CV_16U);
     writePNG(path,img);
 }
+#endif
 /**
  * @brief Select a sample quantile by partitioning the input in place.
  *
@@ -124,8 +128,11 @@ cv::Point2f Photo::sourcePoint(double u,double v)const{
  * @param[in] path (`const std::string&`) Input image path.
  * @param[in] preprocess (`bool`) Rectify the central field of a 5568 by 4872 HERO13 image for detection.
  */
-Photo::Photo(const std::string& path,bool preprocess):goPro(preprocess){
-    cv::Mat raw=cv::imread(path,cv::IMREAD_UNCHANGED);
+#ifndef __EMSCRIPTEN__
+Photo::Photo(const std::string& path,bool preprocess)
+    :Photo(cv::imread(path,cv::IMREAD_UNCHANGED),preprocess){}
+#endif
+Photo::Photo(cv::Mat raw,bool preprocess):goPro(preprocess){
     if(raw.empty())throw std::runtime_error("Unreadable image");
     if(raw.channels()==4)cv::cvtColor(raw,raw,cv::COLOR_BGRA2BGR);
     if(raw.channels()==1)cv::cvtColor(raw,raw,cv::COLOR_GRAY2BGR);
@@ -235,6 +242,7 @@ bool Photo::expand(Solution& seed,const Catalog& cat,Observations& obs,double th
  * @par Return value
  * None (void).
  */
+#ifndef __EMSCRIPTEN__
 void Photo::annotate(const std::string& path,const Solution& s,const Catalog& cat,const Observations& obs,
                      int limit,bool mag,bool unnamed,const std::string& lines,std::vector<std::string> panel,const std::vector<Marker>& markers)const{
     cv::Mat img=color.clone();
@@ -317,7 +325,5 @@ void Photo::annotate(const std::string& path,const Solution& s,const Catalog& ca
     for(auto& line:panel)text(line,{10,y+=step},white);
     writePNG(path,img);
 }
+#endif
 }
-
-
-

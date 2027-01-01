@@ -20,6 +20,13 @@
 <select id="mode"><option value="hipparcos.bin">Wide field · Hipparcos</option><option value="deep.bin">Narrow field · Deep</option></select>
 <div class="bar"><span id="storage"></span><button id="manage">Manage</button></div>
 <label id="lensRow"><input type="checkbox" id="lens" checked>Fit lens distortion</label>
+<fieldset id="objects"><legend>Object annotations</legend>
+<label><input id="planets" type="checkbox" checked><i style="background:#439aff"></i>Planets</label>
+<label><input id="planes" type="checkbox"><i style="background:#ff5353"></i>Suspected aircraft</label>
+<label><input id="unknowns" type="checkbox"><i style="background:#aaa"></i>Unknown objects</label>
+<div id="motion" hidden><label for="previous">Earlier fixed-camera photo (optional)</label><input id="previous" type="file" accept="image/*"><button type="button" id="forget">Clear earlier photo</button><p>Use matching framing and dimensions. Without an earlier photo, only strobed trails are checked.</p></div>
+<details id="when"><summary>Override capture time · UTC</summary><input type="datetime-local" id="utc" step="1" aria-label="Mid-exposure in UTC"><p>Leave blank to use the camera clock or time-zone-qualified JPEG metadata.</p></details>
+</fieldset><p id="objectStatus" aria-live="polite"></p>
 <div id="cameraOptions" hidden><label for="seconds">Night capture</label><select id="seconds"><option value="0">Single video frame</option><option value="2">2 seconds · Stack</option><option value="5" selected>5 seconds · Stack</option><option value="10">10 seconds · Stack</option></select>
 <p>Keep the phone still. Stacking averages video frames. For a longer shutter use iPhone Camera in Night mode and Open photo.</p>
 <label for="resolution">Maximum image size</label><select id="resolution"><option value="960">960 px · Fast</option><option value="1440" selected>1440 px · Balanced</option><option value="2560">2560 px · Detail</option></select></div>
@@ -39,5 +46,5 @@
 <details id="help"><summary>Offline setup &amp; credits</summary><p>On iPhone, open this page in Safari and use Share → Add to Home Screen. Launch the installed app online, import the catalog from Files and wait for “Offline ready” and “Saved on device”. Test in airplane mode. Keep the original files in On My iPhone in case browser storage is cleared.</p>
 <p>Use Wide for phone photos and Deep for telescope fields. Live mode uses the rear camera and the wide catalog. Hold still with a clear view of the stars. For faint stars try a Night mode photo in Camera, then use Open photo. The deep index needs several hundred MB of free memory.</p>
 <p>The preview uses a saved desktop solution. Solve image runs a new blind search. Measurements are approximate. For experimentation only.</p>
-<p>Orion by Taavi Niittee, CC0. HYG and AT-HYG data by David Nash / Astronexus and contributors, adapted under CC BY-SA 4.0. <a href="NOTICE.txt">Data notices</a> · <a href="Eigen.txt">Eigen</a> · <a href="Emscripten.txt">Emscripten</a></p></details>
+<p>Orion by Taavi Niittee, CC0. HYG and AT-HYG data by David Nash / Astronexus and contributors, adapted under CC BY-SA 4.0. <a href="NOTICE.txt">Data notices</a> · <a href="Eigen.txt">Eigen</a> · <a href="Emscripten.txt">Emscripten</a> · <a href="OpenCV.txt">OpenCV</a> · <a href="Astronomy.txt">Astronomy Engine</a> · <a href="SoftFloat.txt">SoftFloat</a></p></details>
 </dialog><script type="module" src="app.js"></script></body></html>

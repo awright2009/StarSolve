@@ -30,10 +30,22 @@ onmessage=async({data})=>{
   if(mode!==name)throw Error('Catalog changed. Retry the solve.')
   const p=core._malloc(rgba.byteLength)
   if(!p)throw Error('Insufficient memory. Try a smaller image.')
+  let previous=0
   try{
+   if(data.previous){
+    if(data.previous.byteLength!==rgba.byteLength)throw Error('Earlier image size differs.')
+    previous=core._malloc(rgba.byteLength)
+    if(!previous)throw Error('Insufficient memory for earlier image.')
+    core.HEAPU8.set(data.previous,previous)
+   }
+   if(data.exif)core.FS.writeFile('/frame.jpg',new Uint8Array(await data.exif.arrayBuffer()))
    core.HEAPU8.set(rgba,p)
-   const result=JSON.parse(core.UTF8ToString(core._solve_frame(p,w,h,+(name==='deep.bin'),+lens)))
+   const result=JSON.parse(core.UTF8ToString(core._solve_frame(p,w,h,+(name==='deep.bin'),+lens,data.flags,data.time||0,previous)))
    postMessage(result)
-  }finally{core._free(p)}
+  }finally{
+   core._free(p)
+   if(previous)core._free(previous)
+   if(data.exif&&core.FS.analyzePath('/frame.jpg').exists)core.FS.unlink('/frame.jpg')
+  }
  }catch(e){postMessage({error:e.message||'Browser memory limit reached. Try the wide catalog.'})}
 }

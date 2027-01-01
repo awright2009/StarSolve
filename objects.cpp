@@ -200,8 +200,15 @@ double photoTime(const std::string& path){
     }catch(const std::exception&){return 0;}
     return 0;
 }
+#ifndef __EMSCRIPTEN__
 std::vector<Marker> identify(const Photo& image,const Solution& s,const Observations& obs,
                              double jd,bool unknown,const std::string& previous,bool trails){
+    if(!s.solved||s.ambiguous)return {};
+    return identifyRaster(image,s,obs,jd,unknown,previous.empty()?cv::Mat():Photo(previous).color,trails);
+}
+#endif
+std::vector<Marker> identifyRaster(const Photo& image,const Solution& s,const Observations& obs,
+                                   double jd,bool unknown,const cv::Mat& previous,bool trails){
     std::vector<Marker> marks;
     if(!s.solved||s.ambiguous)return marks;
     std::vector<bool> used(obs.size());
@@ -229,11 +236,10 @@ std::vector<Marker> identify(const Photo& image,const Solution& s,const Observat
         }
     }
     if(!previous.empty()){
-        Photo prior(previous);
-        if(prior.color.size()!=image.color.size())throw std::invalid_argument("Previous frame dimensions differ");
-        findTrails(image.color,prior.color,marks);
+        if(previous.size()!=image.color.size())throw std::invalid_argument("Previous frame dimensions differ");
+        findTrails(image.color,previous,marks);
         for(int c:{2,1}){
-            auto past=lights(prior.color,c),now=lights(image.color,c);
+            auto past=lights(previous,c),now=lights(image.color,c);
             for(auto p:now){
                 int possible=0;
                 bool fixed=false;

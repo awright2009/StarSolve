@@ -22,6 +22,9 @@ double photoTime(const std::string& path);
  * @param trails Search for strobed tracks within one exposure.
  * @param previous Earlier fixed-camera image, or empty to skip motion.
  */
+std::vector<Marker> identifyRaster(const Photo& image,const Solution& s,const Observations& obs,
+                                   double jd,bool unknown,const cv::Mat& previous,bool trails);
+/** @brief File adapter for a previous frame on desktop. */
 std::vector<Marker> identify(const Photo& image,const Solution& s,const Observations& obs,
                              double jd,bool unknown,const std::string& previous,bool trails=false);
 }

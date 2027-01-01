@@ -5,6 +5,7 @@ const wide=()=>mode()==='hipparcos.bin'
 const catalogs=new Map(),saved=new Set()
 const chart=$('chart'),feed=$('feed'),source=document.createElement('canvas')
 const pixels=source.getContext('2d',{willReadFrequently:true})
+let inputPhoto,captureTime=null,priorLive
 let result,worker,busy=false,live=false,stream,timer,epoch=0,started,ready=false,opening=false
 const offlineError=()=>$('offline').textContent='Offline cache unavailable'
 if('serviceWorker' in navigator){
@@ -36,6 +37,7 @@ function controls(){
  $('storage').textContent=state(mode())
  $('storage').className=catalogs.has(mode())?'good':''
  $('solve').textContent=stream?(catalogs.has(mode())?'Capture & solve':'Capture'):'Solve image'
+ $('objects').disabled=busy||live
  $('camera').disabled=opening
  $('solve').disabled=opening||busy||live||(!stream&&!ready)
  $('cancel').hidden=!busy||live
@@ -139,10 +141,36 @@ function draw(){
   g.lineWidth=3;g.strokeStyle='#06101a';g.fillStyle='white'
   g.strokeText(m.name,left,y+5);g.fillText(m.name,left,y+5)
  }
+ for(const m of result?.objects||[]){
+  const x=m.source_x/unit,y=m.source_y/unit
+  const color={planet:'#439aff',suspected_plane:'#ff5353',unknown:'#aaa'}[m.kind]
+  g.strokeStyle=color;g.lineWidth=m.kind==='unknown'?1.2:2.8
+  g.beginPath();g.arc(x,y,Math.max(m.kind==='unknown'?5:12,m.radius/unit),0,2*Math.PI);g.stroke()
+  if(m.trail_segment_px){
+   const [a,b,c,d]=m.trail_segment_px
+   g.beginPath();g.moveTo(a/unit,b/unit);g.lineTo(c/unit,d/unit);g.stroke()
+  }
+  if(m.name&&$('labels').checked){
+   const left=Math.max(3,Math.min(x+14,w/unit-g.measureText(m.name).width-4)),top=Math.max(font,y-12)
+   g.lineWidth=4;g.strokeStyle='#09121d';g.fillStyle=color
+   g.strokeText(m.name,left,top);g.fillText(m.name,left,top)
+  }
+ }
  g.restore()
 }
 function show(r,elapsed){
  result=r
+ const info=[]
+ if(r?.planet_time_source==='unavailable')info.push('Planets skipped. Set the UTC capture time and solve again.')
+ if(r?.objects){
+  const names=r.objects.filter(m=>m.kind==='planet').map(m=>m.name)
+  if(r.planet_jd)info.push((names.join(', ')||'No planet matches')+' · '+r.planet_time_source)
+  for(const [kind,label] of [['suspected_plane','suspected aircraft'],['unknown','unknown']]){
+   const n=r.objects.filter(m=>m.kind===kind).length
+   if(n)info.push(n+' '+label)
+  }
+ }
+ $('objectStatus').textContent=info.join(' · ')
  $('badge').textContent=r?.status||'—'
  $('timing').textContent=elapsed?Math.round(elapsed)+' ms · '+r.detected+' detections':''
  const deg=v=>v==null?'—':v.toFixed(4)+'°'
@@ -161,6 +189,7 @@ function capture(img,w,h,max){
  const x=Math.round(w*scale),y=Math.round(h*scale)
  if(Math.min(x,y)<32)throw Error('Frame too small or camera not ready.')
  if(source.width!==x||source.height!==y){source.width=x;source.height=y}
+ source.dataset.width=w;source.dataset.height=h
  pixels.drawImage(img,0,0,x,y)
  ready=true
 }
@@ -172,7 +201,7 @@ function stop(){
  opening=false
  epoch++
  if(busy){reset();show(null)}
- live=false;clearTimeout(timer)
+ priorLive=null;live=false;clearTimeout(timer)
  stream?.getTracks().forEach(t=>t.stop())
  stream=null;feed.srcObject=null;feed.hidden=$('reticle').hidden=true
  feed.style.opacity=1
@@ -187,6 +216,7 @@ async function photo(file){
   await img.decode()
   const solution=file?null:await fetch('orion.json').then(r=>r.json())
   if(id!==epoch)return
+  inputPhoto=file;captureTime=null;$('utc').value='';$('previous').value=''
   capture(img,img.naturalWidth,img.naturalHeight,3000)
   $('filename').textContent=file?.name||'Orion · saved example'
   show(solution)
@@ -221,6 +251,7 @@ $('camera').onclick=async()=>{
   await feed.play()
   if(id!==epoch)return
   opening=false
+  $('utc').value='';$('previous').value=''
   show(null);say('Hold still. Use a stack for faint stars or a single frame for live solving.')
  }catch{if(id===epoch){stop();say('Camera unavailable. Check camera permission or open a photo.')}}
 }
@@ -261,12 +292,27 @@ async function stack(seconds,id){
  ready=true
  $('filename').textContent=seconds+' s stack · '+count+' frames'
 }
+$('planes').onchange=()=>{$('motion').hidden=!$('planes').checked}
+$('forget').onclick=()=>{$('previous').value=''}
+$('objects').onchange=()=>{if(ready&&!stream){show(null);say('Solve again to update annotations.')}}
+
+async function priorPixels(file,w,h){
+ const url=URL.createObjectURL(file),img=new Image()
+ try{
+  img.src=url;await img.decode()
+  if(img.naturalWidth!==source.dataset.width*1||img.naturalHeight!==source.dataset.height*1)throw Error('Choose an earlier photo with matching dimensions.')
+  const cv=document.createElement('canvas');cv.width=w;cv.height=h
+  const ctx=cv.getContext('2d');ctx.drawImage(img,0,0,w,h)
+  return ctx.getImageData(0,0,w,h).data
+ }finally{URL.revokeObjectURL(url)}
+}
 async function solve(){
  if(busy)return
  if((!stream||live)&&!catalogs.has(mode())){manage();return}
  try{
   started=performance.now()
   if(stream){
+   const began=Date.now()
    const seconds=+$('seconds').value
    if(seconds&&!live){
     const id=epoch
@@ -278,6 +324,8 @@ async function solve(){
     capture(feed,feed.videoWidth,feed.videoHeight,+$('resolution').value)
     $('filename').textContent='Camera frame'
    }
+   captureTime=(Date.now()+began)/2;inputPhoto=null
+   source.dataset.width=feed.videoWidth;source.dataset.height=feed.videoHeight
    if(!live){stop();show(null)}
    if(!catalogs.has(mode())){say('Capture ready. Save the unmarked PNG or add a catalog to solve.');return}
   }
@@ -298,7 +346,21 @@ async function solve(){
   }
   if(!live||file){show(null);say(file?'Loading local index and solving…':'Solving…')}
   controls()
-  worker.postMessage({file,name:mode(),rgba,w,h,lens:$('lens').checked},[rgba.buffer])
+  const explicit=$('utc').value,time=explicit?Date.parse(explicit+'Z'):captureTime
+  if(explicit&&!Number.isFinite(time))throw Error('Invalid UTC time.')
+  const planes=$('planes').checked
+  const flags=+$('planets').checked+2*$('unknowns').checked+4*planes+8*(time!=null)+16*(!explicit&&captureTime!=null)
+  const exif=flags&1&&time==null?inputPhoto?.slice(0,8388608):undefined
+  let previous
+  if(planes&&live){
+   if(priorLive?.w===w&&priorLive.h===h)previous=priorLive.rgba
+   priorLive={w,h,rgba:rgba.slice()}
+  }else if(planes&&$('previous').files.length){
+   const id=epoch
+   previous=await priorPixels($('previous').files[0],w,h)
+   if(id!==epoch)return
+  }
+  worker.postMessage({file,name:mode(),rgba,w,h,lens:$('lens').checked,flags,time,exif,previous},previous?[rgba.buffer,previous.buffer]:[rgba.buffer])
  }catch(e){fail(e.message)}
 }
 $('solve').onclick=solve

@@ -43,4 +43,16 @@ with tempfile.TemporaryDirectory() as tmp:
         assert not solve('--planes', 'still.png')['objects']
         detected = solve('--trails')['objects']
         assert len(detected) == 1 and detected[0]['flash_count'] == 3, detected
+    if len(sys.argv)>2:
+        # Venus projected into the Orion fixture at 2025-07-10 00:00 UTC.
+        img=base.copy()
+        cv2.circle(img,(1182,85),4,(250,250,250),-1)
+        assert cv2.imwrite(str(Path(tmp)/'venus.png'),img)
+        assert cv2.imwrite(str(Path(tmp)/'trail.png'),cv2.imread(str(Path(tmp)/'still.png')))
+        img=base.copy()
+        cv2.circle(img,(200,120),4,(0,0,255),-1)
+        cv2.circle(img,(500,320),4,(0,255,0),-1)
+        assert cv2.imwrite(str(Path(tmp)/'now.png'),img)
+        subprocess.run(['node',str(Path(__file__).with_name('browser_objects.cjs')),
+                        sys.argv[2],str(exe.parent/'hipparcos.bin'),tmp],check=True)
     print('Object and trail controls passed')

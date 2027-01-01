@@ -15,6 +15,8 @@ struct Marker;
 struct Photo {
     cv::Mat gray,color;
     explicit Photo(const std::string& path,bool preprocess=false);
+    /** @brief Prepare a decoded BGR raster with the same pipeline as a photo file. */
+    explicit Photo(cv::Mat raw,bool preprocess=false);
     // Solver pixels to the original raster. Identity for ordinary photos.
     cv::Point2f sourcePoint(double x,double y)const;
     bool goPro=false,fullFrame=false;

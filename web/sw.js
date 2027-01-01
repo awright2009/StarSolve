@@ -1,5 +1,5 @@
-const version='starsolve-shell-v3'
-const urls=['./','index.html','style.css','app.js','worker.js','core.js','core.wasm','app.webmanifest','icon.png','icon.svg','orion.jpg','orion.json','catalogs.json','NOTICE.txt','Emscripten.txt','Eigen.txt'].map(p=>new URL(p,self.registration.scope).href)
+const version='starsolve-shell-v4'
+const urls=['./','index.html','style.css','app.js','worker.js','core.js','core.wasm','app.webmanifest','icon.png','icon.svg','orion.jpg','orion.json','catalogs.json','NOTICE.txt','OpenCV.txt','Astronomy.txt','SoftFloat.txt','Emscripten.txt','Eigen.txt'].map(p=>new URL(p,self.registration.scope).href)
 self.oninstall=e=>e.waitUntil((async()=>{
  const cache=await caches.open(version)
  await cache.addAll(urls.map(url=>new Request(url,{cache:'reload'})))
